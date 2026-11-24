@@ -1,0 +1,19 @@
+__pycache__/
+.venv/
+*.gz
+*.img
+build/sonic/work/
+lab/images/mirswitch/debs/
+.pytest_cache/
+# VM-only build and test work dirs (never committed, never deleted: build/superseded-e1 holds the only
+# copy of the pre-IPv6-fix E1 runs); ignored so run-all.sh's clean-tree check means "no code change"
+build/logs/
+build/m3fix/
+build/mirswitch/
+build/superseded-e1/
+build/t5/
+build/t6/
+build/t8/
+# Raw captures of the final runs stay on the VM; run-all.sh's console log
+docs/results/final/**/raw/
+lab/bench/run-all.log
