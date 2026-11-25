@@ -1,0 +1,10 @@
+sonic-buildimage=a6e63eae42f3ec8936edeeedb3c107f963d552df
+sonic-platform-vpp=ba7ae9b1d97a9c2d5b671e6b15de0f17b3696459
+# vpp-container: ok
+# docker-sonic-vs: built here at pin 2026-12-01 23:22 build_version=master.0-a6e63eae4 sha256(gz)=fb336286f23e14fb179419338bb2314003c0e32c98673bcc4f418dd2e39446a9
+# docker-sonic-vpp: built here 2026-12-01 20:55 sonic-platform-vpp=ba7ae9b sha256(gz)=18a540d75bc66a4402ec2a78cc4ac4ff6d63c267f9cbd3c42a88ed72d6424d72
+# pinned tags (:latest kept as an alias of the same image): docker-sonic-vs:a6e63eae4 id=sha256:f14774c519ad1ecf8cb7d18fb6a6d2656bed5b9ec84ae91ecf7a7af11cfbd9d2
+# pinned tags (:latest kept as an alias of the same image): docker-sonic-vpp:a6e63eae4-ba7ae9b id=sha256:a63f7fd17610b3ccaf3e138dea1dab66971e620138ead2427a070409e67e7ac6
+# mlab uses only the pinned tags: VsRuntime.image, lab/images/sonic-vpp/Dockerfile (BASE, FRR_TEMPLATES). After a rebuild, re-tag and update these lines.
+# mlab-sonic-vpp: derived from docker-sonic-vpp:a6e63eae4-ba7ae9b by lab/images/sonic-vpp/Dockerfile 2026-12-03 id=sha256:605570ec01b80c110c5c206018ffd21a51e169dfb2a09fa5e7457268678baf23 (local tag mlab-sonic-vpp:latest, built by `mlab deploy`; not pulled from anywhere)
+# mlab-mirswitch:m5: derived from mlab-sonic-vpp:latest by build/sonic/build-mir.sh: libsaivs + syncd-vs from src/sonic-sairedis ffba5a17e6f6a541bf765a88b9c77b35e2e2e28d + patches/sairedis/series [0000-mirsw-version-banner.patch, 0001-mirsw-semantic-adaptor-hooks.patch, 0002-mirsw-platform-hash-set.patch, 0003-mirsw-vlanif-opplan.patch, 0004-mirsw-port-poll.patch] (source stamp 22a5b7f930d757ec), VPP debs (VPP source stamp e9a6a9109bd56980), both in sonic-slave-trixie:346967bb42d; then lab/images/mirswitch/build.sh. 2026-12-07 id=sha256:83f3592ac51a334c24570aa21cd940dea10056602d924aed69ed4d6b438419c3 (local tag mlab-mirswitch:m5; not pulled from anywhere)
