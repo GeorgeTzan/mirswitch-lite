@@ -1,0 +1,20 @@
+# Copy of fabric.yml under another name, so a second fabric (e.g. the other
+# platform) can run beside it: mlab names containers <name>-<platform>-<node>
+# and veths <name[:3]><link><side>, so two topologies named "fab" collide.
+# Each switch has its own netns, so the same addresses are reused safely.
+name: fbb
+switches:
+  - {name: spine1, role: spine, asn: 65000, loopback: 10.255.0.1/32, mac: "52:54:00:aa:00:01"}
+  - {name: spine2, role: spine, asn: 65000, loopback: 10.255.0.2/32, mac: "52:54:00:aa:00:02"}
+  - {name: leaf1,  role: leaf,  asn: 65001, loopback: 10.255.1.1/32, mac: "52:54:00:aa:01:01"}
+  - {name: leaf2,  role: leaf,  asn: 65002, loopback: 10.255.1.2/32, mac: "52:54:00:aa:01:02"}
+hosts:
+  - {name: h1, ip: 192.168.11.10/24, gateway: 192.168.11.1}
+  - {name: h2, ip: 192.168.12.10/24, gateway: 192.168.12.1}
+links:
+  - {a: spine1:0, b: leaf1:0, subnet: 10.0.0.0/31}
+  - {a: spine1:1, b: leaf2:0, subnet: 10.0.0.2/31}
+  - {a: spine2:0, b: leaf1:1, subnet: 10.0.0.4/31}
+  - {a: spine2:1, b: leaf2:1, subnet: 10.0.0.6/31}
+  - {a: leaf1:2,  b: h1:0,    subnet: 192.168.11.0/24}
+  - {a: leaf2:2,  b: h2:0,    subnet: 192.168.12.0/24}
