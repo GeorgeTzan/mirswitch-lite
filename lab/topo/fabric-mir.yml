@@ -1,0 +1,26 @@
+# fabric.yml on the mir platform: spines are MirLab Beta16, leaves MirLab Alpha32.
+# Each switch's `hardware` block is what its system EEPROM holds (mlab writes eeprom.bin
+# before boot); the EEPROM's platform picks the BSP, and its base MAC is the system MAC,
+# so there is no separate `mac`. Base MACs are fabric.yml's.
+# Same name, nodes and links as fabric.yml, so the two cannot be deployed together; the
+# side-by-side comparison with vs pairs this file with fabric-b.yml (fbb).
+name: fab
+switches:
+  - {name: spine1, role: spine, asn: 65000, loopback: 10.255.0.1/32,
+     hardware: {platform: x86_64-mirlab_beta16-r0, serial: MLB16-0001, base_mac: "52:54:00:aa:00:01"}}
+  - {name: spine2, role: spine, asn: 65000, loopback: 10.255.0.2/32,
+     hardware: {platform: x86_64-mirlab_beta16-r0, serial: MLB16-0002, base_mac: "52:54:00:aa:00:02"}}
+  - {name: leaf1,  role: leaf,  asn: 65001, loopback: 10.255.1.1/32,
+     hardware: {platform: x86_64-mirlab_alpha32-r0, serial: MLA32-0001, base_mac: "52:54:00:aa:01:01"}}
+  - {name: leaf2,  role: leaf,  asn: 65002, loopback: 10.255.1.2/32,
+     hardware: {platform: x86_64-mirlab_alpha32-r0, serial: MLA32-0002, base_mac: "52:54:00:aa:01:02"}}
+hosts:
+  - {name: h1, ip: 192.168.11.10/24, gateway: 192.168.11.1}
+  - {name: h2, ip: 192.168.12.10/24, gateway: 192.168.12.1}
+links:
+  - {a: spine1:0, b: leaf1:0, subnet: 10.0.0.0/31}
+  - {a: spine1:1, b: leaf2:0, subnet: 10.0.0.2/31}
+  - {a: spine2:0, b: leaf1:1, subnet: 10.0.0.4/31}
+  - {a: spine2:1, b: leaf2:1, subnet: 10.0.0.6/31}
+  - {a: leaf1:2,  b: h1:0,    subnet: 192.168.11.0/24}
+  - {a: leaf2:2,  b: h2:0,    subnet: 192.168.12.0/24}

@@ -1,0 +1,40 @@
+# Production reference fabric on the mir platform (NSDI '26 MirSwitch Fig. 11):
+# 2 MirLab Beta16 spines (16x200G) and 4 MirLab Alpha32 leaves (32x100G). Each spine splits
+# its ports 0 and 1 into 2x100G (Ethernet0/Ethernet4 and Ethernet8/Ethernet12, DPB naming),
+# and each subport goes to a different leaf: 4 leaf links per spine on 2 physical ports.
+# Leaf port 0 goes to spine1, port 1 to spine2, port 2 to the leaf's host.
+# Endpoints name a subport as node:port/sub; a split port has no plain node:port.
+name: production-ref
+switches:
+  - {name: spine1, role: spine, asn: 65000, loopback: 10.255.0.1/32,
+     breakout: {0: 2x100G, 1: 2x100G},
+     hardware: {platform: x86_64-mirlab_beta16-r0, serial: MLB16-0101, base_mac: "52:54:00:bb:00:01"}}
+  - {name: spine2, role: spine, asn: 65000, loopback: 10.255.0.2/32,
+     breakout: {0: 2x100G, 1: 2x100G},
+     hardware: {platform: x86_64-mirlab_beta16-r0, serial: MLB16-0102, base_mac: "52:54:00:bb:00:02"}}
+  - {name: leaf1, role: leaf, asn: 65001, loopback: 10.255.1.1/32,
+     hardware: {platform: x86_64-mirlab_alpha32-r0, serial: MLA32-0101, base_mac: "52:54:00:bb:01:01"}}
+  - {name: leaf2, role: leaf, asn: 65002, loopback: 10.255.1.2/32,
+     hardware: {platform: x86_64-mirlab_alpha32-r0, serial: MLA32-0102, base_mac: "52:54:00:bb:01:02"}}
+  - {name: leaf3, role: leaf, asn: 65003, loopback: 10.255.1.3/32,
+     hardware: {platform: x86_64-mirlab_alpha32-r0, serial: MLA32-0103, base_mac: "52:54:00:bb:01:03"}}
+  - {name: leaf4, role: leaf, asn: 65004, loopback: 10.255.1.4/32,
+     hardware: {platform: x86_64-mirlab_alpha32-r0, serial: MLA32-0104, base_mac: "52:54:00:bb:01:04"}}
+hosts:
+  - {name: h1, ip: 192.168.21.10/24, gateway: 192.168.21.1}
+  - {name: h2, ip: 192.168.22.10/24, gateway: 192.168.22.1}
+  - {name: h3, ip: 192.168.23.10/24, gateway: 192.168.23.1}
+  - {name: h4, ip: 192.168.24.10/24, gateway: 192.168.24.1}
+links:
+  - {a: spine1:0/0, b: leaf1:0, subnet: 10.1.0.0/31}
+  - {a: spine1:0/1, b: leaf2:0, subnet: 10.1.0.2/31}
+  - {a: spine1:1/0, b: leaf3:0, subnet: 10.1.0.4/31}
+  - {a: spine1:1/1, b: leaf4:0, subnet: 10.1.0.6/31}
+  - {a: spine2:0/0, b: leaf1:1, subnet: 10.1.0.8/31}
+  - {a: spine2:0/1, b: leaf2:1, subnet: 10.1.0.10/31}
+  - {a: spine2:1/0, b: leaf3:1, subnet: 10.1.0.12/31}
+  - {a: spine2:1/1, b: leaf4:1, subnet: 10.1.0.14/31}
+  - {a: leaf1:2, b: h1:0, subnet: 192.168.21.0/24}
+  - {a: leaf2:2, b: h2:0, subnet: 192.168.22.0/24}
+  - {a: leaf3:2, b: h3:0, subnet: 192.168.23.0/24}
+  - {a: leaf4:2, b: h4:0, subnet: 192.168.24.0/24}
