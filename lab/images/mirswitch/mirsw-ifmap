@@ -1,0 +1,27 @@
+#!/bin/bash
+# mlab-mirswitch replacement for start_sonic.sh's create_if_mapping.
+#
+# saivpp finds a SONiC port's VPP interface through port_config.ini (lanes -> name),
+# then sonic_vpp_ifmap.ini (name -> host-<veth>). Stock create_if_mapping names the
+# ports Ethernet0, 1, 2, ... by position, which only matches the kvm hwsku as mlab
+# rewrites it. MirLab ports are Ethernet<first lane> (Ethernet0, 8, 16 on Beta16), so
+# here each veth in VPP_DPDK_PORTS maps to the port whose lanes lanemap.ini gives it:
+# the same lanes -> name lookup saivpp does. Veth (af_packet) ports only.
+set -u
+H=/usr/share/sonic/hwsku
+PC=$H/port_config.ini.orig
+[ -f "$PC" ] || PC=$H/port_config.ini
+OUT=$H/sonic_vpp_ifmap.ini
+
+IFS=, read -ra ports <<< "${VPP_DPDK_PORTS:-}"
+[ ${#ports[@]} -ge 1 ] || { echo "mirsw-ifmap: VPP_DPDK_PORTS is empty" >&2; exit 1; }
+tmp=$(mktemp)
+for p in "${ports[@]}"; do
+    lanes=$(awk -F: -v p="$p" '$1 == p {print $2; exit}' "$H/lanemap.ini")
+    [ -n "$lanes" ] || { echo "mirsw-ifmap: $p is not in $H/lanemap.ini" >&2; rm -f "$tmp"; exit 1; }
+    name=$(awk -v l="$lanes" '!/^#/ && $2 == l {print $1; exit}' "$PC")
+    [ -n "$name" ] || { echo "mirsw-ifmap: no port with lanes $lanes in $PC" >&2; rm -f "$tmp"; exit 1; }
+    echo "$name host-$p" >> "$tmp"
+done
+mv "$tmp" "$OUT"
+chmod 644 "$OUT"
