@@ -1,0 +1,8 @@
+{
+  "start": {"test_start": {"protocol": "UDP", "blksize": 128, "duration": 10}},
+  "end": {
+    "sum": {"start": 0, "end": 10.0001, "seconds": 10.0001, "bytes": 128000,
+            "bits_per_second": 102400, "jitter_ms": 0.01, "lost_packets": 100,
+            "packets": 1000, "lost_percent": 10, "sender": true}
+  }
+}
