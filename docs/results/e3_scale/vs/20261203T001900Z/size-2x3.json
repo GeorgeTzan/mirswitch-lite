@@ -1,0 +1,135 @@
+{
+  "size": [
+    2,
+    3
+  ],
+  "status": "ok",
+  "n_switches": 5,
+  "n_hosts": 3,
+  "free_mib_before": {
+    "total": 15757,
+    "free": 13376,
+    "available": 14996
+  },
+  "ram_need_mb": 1760,
+  "ram_have_mb": 14992,
+  "deploy": {
+    "destroy_s": 0.4826025139991543,
+    "links_s": 0.1990300670004217,
+    "nodes_s": 51.897303145997284,
+    "ready_s": 46.470918970997445,
+    "total_s": 52.096333212997706
+  },
+  "bgp_timeout": false,
+  "bgp_up_s": 6.7,
+  "bgp_wait_s": 6.7,
+  "ping_s": 3.1,
+  "idle_stats": [
+    {
+      "fab-vs-spine1": {
+        "cpu_pct": 0.69,
+        "mem_mib": 235.2
+      },
+      "fab-vs-spine2": {
+        "cpu_pct": 0.88,
+        "mem_mib": 235.3
+      },
+      "fab-vs-leaf1": {
+        "cpu_pct": 0.82,
+        "mem_mib": 235.2
+      },
+      "fab-vs-leaf2": {
+        "cpu_pct": 0.63,
+        "mem_mib": 234.3
+      },
+      "fab-vs-leaf3": {
+        "cpu_pct": 0.67,
+        "mem_mib": 235.5
+      }
+    },
+    {
+      "fab-vs-spine1": {
+        "cpu_pct": 0.84,
+        "mem_mib": 235.2
+      },
+      "fab-vs-spine2": {
+        "cpu_pct": 0.6,
+        "mem_mib": 235.3
+      },
+      "fab-vs-leaf1": {
+        "cpu_pct": 0.66,
+        "mem_mib": 235.4
+      },
+      "fab-vs-leaf2": {
+        "cpu_pct": 0.63,
+        "mem_mib": 233.6
+      },
+      "fab-vs-leaf3": {
+        "cpu_pct": 0.62,
+        "mem_mib": 235.5
+      }
+    },
+    {
+      "fab-vs-spine1": {
+        "cpu_pct": 0.64,
+        "mem_mib": 235.2
+      },
+      "fab-vs-spine2": {
+        "cpu_pct": 0.79,
+        "mem_mib": 235.4
+      },
+      "fab-vs-leaf1": {
+        "cpu_pct": 0.81,
+        "mem_mib": 235.4
+      },
+      "fab-vs-leaf2": {
+        "cpu_pct": 0.81,
+        "mem_mib": 233.5
+      },
+      "fab-vs-leaf3": {
+        "cpu_pct": 0.82,
+        "mem_mib": 235.9
+      }
+    }
+  ],
+  "idle_mean": {
+    "cpu_pct": 0.73,
+    "mem_mib": 235.1
+  },
+  "flow": {
+    "seconds": 30,
+    "length": 128,
+    "bitrate": "20M",
+    "from": "h1",
+    "to": "h3",
+    "rx_pps": 19530.4,
+    "lost_pct": 0.0
+  },
+  "load_stats": {
+    "fab-vs-spine1": {
+      "cpu_pct": 64.93,
+      "mem_mib": 235.3
+    },
+    "fab-vs-spine2": {
+      "cpu_pct": 0.59,
+      "mem_mib": 235.4
+    },
+    "fab-vs-leaf1": {
+      "cpu_pct": 71.72,
+      "mem_mib": 235.2
+    },
+    "fab-vs-leaf2": {
+      "cpu_pct": 1.78,
+      "mem_mib": 238.8
+    },
+    "fab-vs-leaf3": {
+      "cpu_pct": 65.95,
+      "mem_mib": 235.1
+    }
+  },
+  "load_mean": {
+    "cpu_pct": 40.99,
+    "mem_mib": 236.0
+  },
+  "stats_at_s": 15
+}
