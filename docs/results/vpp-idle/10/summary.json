@@ -1,0 +1,40 @@
+{
+  "complete": true,
+  "cpu_pct_samples": {
+    "fab-vpp-leaf1": [
+      25.36,
+      24.9,
+      24.89
+    ],
+    "fab-vpp-leaf2": [
+      28.65,
+      25.34,
+      25.99
+    ],
+    "fab-vpp-spine1": [
+      25.18,
+      25.33,
+      24.94
+    ],
+    "fab-vpp-spine2": [
+      25.49,
+      25.09,
+      25.22
+    ]
+  },
+  "git_rev": "unknown",
+  "idle_cpu_pct_per_switch": 25.53,
+  "mem_free_mib": {
+    "available": 10506,
+    "free": 8944,
+    "total": 15757
+  },
+  "ping_ready_s": 29.6,
+  "poll_sleep_usec": 10,
+  "settle_s": 60,
+  "tcp_error": null,
+  "tcp_mbps": 1493.8,
+  "udp128_pps": 256386,
+  "udp_error": null,
+  "value": "10"
+}

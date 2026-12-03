@@ -1,0 +1,56 @@
+{
+  "complete": true,
+  "cpu_pct_samples": {
+    "fab-vpp-leaf1": [
+      79.92,
+      79.61,
+      80.31
+    ],
+    "fab-vpp-leaf2": [
+      79.25,
+      79.05,
+      78.75
+    ],
+    "fab-vpp-spine1": [
+      81.37,
+      79.19,
+      78.64
+    ],
+    "fab-vpp-spine2": [
+      79.7,
+      79.67,
+      80.33
+    ]
+  },
+  "errors": [],
+  "git_rev": "b111e5a",
+  "idle_cpu_pct_per_sample": [
+    80.06,
+    79.38,
+    79.51
+  ],
+  "mem_free_mib": {
+    "available": 10507,
+    "free": 8932,
+    "total": 15757
+  },
+  "ping_ready_s": 29.6,
+  "poll_sleep_usec": null,
+  "settle_s": 60,
+  "tcp_mbps": [
+    1607.5,
+    1761.8,
+    1763.1
+  ],
+  "udp128_loss_pct": [
+    0.2,
+    0.3,
+    0.3
+  ],
+  "udp128_pps": [
+    267195,
+    250833,
+    252853
+  ],
+  "value": "unset"
+}

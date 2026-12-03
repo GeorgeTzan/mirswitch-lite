@@ -1,0 +1,65 @@
+[
+  {
+    "t": "2026-12-02T22:32:38Z",
+    "stats": {
+      "fab-vpp-spine1": {
+        "cpu_pct": 6.07,
+        "mem_mib": 776.9
+      },
+      "fab-vpp-spine2": {
+        "cpu_pct": 6.37,
+        "mem_mib": 776.9
+      },
+      "fab-vpp-leaf1": {
+        "cpu_pct": 6.52,
+        "mem_mib": 779.5
+      },
+      "fab-vpp-leaf2": {
+        "cpu_pct": 6.79,
+        "mem_mib": 779.8
+      }
+    }
+  },
+  {
+    "t": "2026-12-02T22:32:45Z",
+    "stats": {
+      "fab-vpp-spine1": {
+        "cpu_pct": 6.08,
+        "mem_mib": 776.9
+      },
+      "fab-vpp-spine2": {
+        "cpu_pct": 6.26,
+        "mem_mib": 776.9
+      },
+      "fab-vpp-leaf1": {
+        "cpu_pct": 6.47,
+        "mem_mib": 779.5
+      },
+      "fab-vpp-leaf2": {
+        "cpu_pct": 6.24,
+        "mem_mib": 779.8
+      }
+    }
+  },
+  {
+    "t": "2026-12-02T22:32:52Z",
+    "stats": {
+      "fab-vpp-spine1": {
+        "cpu_pct": 6.27,
+        "mem_mib": 776.8
+      },
+      "fab-vpp-spine2": {
+        "cpu_pct": 6.27,
+        "mem_mib": 776.9
+      },
+      "fab-vpp-leaf1": {
+        "cpu_pct": 6.55,
+        "mem_mib": 779.5
+      },
+      "fab-vpp-leaf2": {
+        "cpu_pct": 6.34,
+        "mem_mib": 779.7
+      }
+    }
+  }
+]

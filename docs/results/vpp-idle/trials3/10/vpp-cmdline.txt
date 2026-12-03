@@ -1,0 +1,12 @@
+== fab-vpp-spine1
+vpp -c /tmp/vppcetqCx.conf
+16:  poll-sleep-usec 10
+== fab-vpp-spine2
+vpp -c /tmp/vppFteMx6.conf
+16:  poll-sleep-usec 10
+== fab-vpp-leaf1
+vpp -c /tmp/vppveDalO.conf
+16:  poll-sleep-usec 10
+== fab-vpp-leaf2
+vpp -c /tmp/vpp8eXDvq.conf
+16:  poll-sleep-usec 10
