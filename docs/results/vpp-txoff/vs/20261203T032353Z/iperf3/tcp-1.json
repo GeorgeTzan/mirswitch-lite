@@ -1,0 +1,38 @@
+{
+  "start": {
+    "connected": [],
+    "version": "iperf 3.12",
+    "system_info": "Linux 9881414f7735 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64"
+  },
+  "intervals": [],
+  "end": {
+    "streams": [],
+    "sum_sent": {
+      "start": 0,
+      "end": 0,
+      "seconds": 0,
+      "bytes": 0,
+      "bits_per_second": 0,
+      "retransmits": 0,
+      "sender": true
+    },
+    "sum_received": {
+      "start": 0,
+      "end": 0,
+      "seconds": 0,
+      "bytes": 0,
+      "bits_per_second": 0,
+      "sender": true
+    },
+    "cpu_utilization_percent": {
+      "host_total": 1.0993857247623928e-05,
+      "host_user": 3.667037174974527e-06,
+      "host_system": 7.334074349949054e-06,
+      "remote_total": 0,
+      "remote_user": 0,
+      "remote_system": 0
+    }
+  },
+  "error": "interrupt - the client has terminated",
+  "stderr": ""
+}

@@ -1,0 +1,29 @@
+{
+  "complete": true,
+  "deploy": {
+    "destroy_s": 0.3748650080015068,
+    "links_s": 0.13023635400168132,
+    "nodes_s": 39.51746087399806,
+    "ready_s": 36.46149462199901,
+    "total_s": 39.64769722799974
+  },
+  "exp": "vpp-txoff",
+  "finished": "2026-12-03T03:26:19Z",
+  "git_rev": "02a93a6",
+  "host_tx_offload": true,
+  "median_rx_mbps": null,
+  "ping_error": null,
+  "platform": "vs",
+  "quick": false,
+  "run_id": "20261203T032353Z",
+  "seconds": 30,
+  "started": "2026-12-03T03:23:53Z",
+  "status": "tcp_not_carried",
+  "trials": [
+    {
+      "error": "interrupt - the client has terminated",
+      "stderr": "",
+      "trial": 1
+    }
+  ]
+}

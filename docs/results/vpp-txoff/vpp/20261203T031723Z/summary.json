@@ -1,0 +1,37 @@
+{
+  "complete": true,
+  "deploy": {
+    "destroy_s": 0.38471129500248935,
+    "links_s": 0.1133910479984479,
+    "nodes_s": 41.06926730900159,
+    "ready_s": 38.66763602900028,
+    "total_s": 41.18265835700004
+  },
+  "exp": "vpp-txoff",
+  "finished": "2026-12-03T03:20:38Z",
+  "git_rev": "02a93a6",
+  "host_tx_offload": false,
+  "median_rx_mbps": 1194.8,
+  "ping_error": null,
+  "platform": "vpp",
+  "poll_sleep_usec": 100,
+  "quick": false,
+  "run_id": "20261203T031723Z",
+  "seconds": 30,
+  "started": "2026-12-03T03:17:23Z",
+  "status": "ok",
+  "trials": [
+    {
+      "rx_mbps": 1194.8,
+      "trial": 1
+    },
+    {
+      "rx_mbps": 1203.8,
+      "trial": 2
+    },
+    {
+      "rx_mbps": 1164.2,
+      "trial": 3
+    }
+  ]
+}
