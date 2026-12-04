@@ -1,0 +1,7 @@
+$ vppctl show bfd sessions
+   Index               Property                  Local value         Remote value    
+Number of configured BFD sessions: 0
+
+$ sonic-db-cli APPL_DB KEYS BFD_SESSION_TABLE*
+
+

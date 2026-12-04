@@ -1,0 +1,34 @@
+[
+  {
+    "multihop":false,
+    "peer":"10.0.0.0",
+    "local":"10.0.0.1",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "id":3949157868,
+    "control-packet-input":205,
+    "controlPacketBadInput":0,
+    "control-packet-output":204,
+    "echo-packet-input":0,
+    "echo-packet-output":0,
+    "session-up":1,
+    "session-down":0,
+    "zebra-notifications":2
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.4",
+    "local":"10.0.0.5",
+    "vrf":"default",
+    "interface":"Ethernet4",
+    "id":3204175988,
+    "control-packet-input":201,
+    "controlPacketBadInput":0,
+    "control-packet-output":202,
+    "echo-packet-input":0,
+    "echo-packet-output":0,
+    "session-up":1,
+    "session-down":0,
+    "zebra-notifications":2
+  }
+]
