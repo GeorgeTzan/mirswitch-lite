@@ -1,0 +1,38 @@
+{
+    "Ethernet0": {
+        "admin_status": "up",
+        "alias": "Eth1/1",
+        "index": "0",
+        "lanes": "0,1,2,3",
+        "mtu": "9100",
+        "speed": "100000",
+        "subport": "1"
+    },
+    "Ethernet12": {
+        "admin_status": "up",
+        "alias": "Eth2/2",
+        "index": "1",
+        "lanes": "12,13,14,15",
+        "mtu": "9100",
+        "speed": "100000",
+        "subport": "2"
+    },
+    "Ethernet4": {
+        "admin_status": "up",
+        "alias": "Eth1/2",
+        "index": "0",
+        "lanes": "4,5,6,7",
+        "mtu": "9100",
+        "speed": "100000",
+        "subport": "2"
+    },
+    "Ethernet8": {
+        "admin_status": "up",
+        "alias": "Eth2/1",
+        "index": "1",
+        "lanes": "8,9,10,11",
+        "mtu": "9100",
+        "speed": "100000",
+        "subport": "1"
+    }
+}

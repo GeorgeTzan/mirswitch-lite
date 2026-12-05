@@ -1,0 +1,7 @@
+Interface    Master    IPv4 address/mask    Admin/Oper    BGP Neighbor    Neighbor IP
+-----------  --------  -------------------  ------------  --------------  -------------
+Ethernet0              10.1.0.7/31          up/up         spine1          10.1.0.6
+Ethernet4              10.1.0.15/31         up/up         spine2          10.1.0.14
+Loopback0              10.255.1.4/32        up/up         N/A             N/A
+Vlan1002               192.168.24.1/24      up/up         N/A             N/A
+lo                     127.0.0.1/8          up/up         N/A             N/A

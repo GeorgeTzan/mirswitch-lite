@@ -1,0 +1,86 @@
+{
+  "nodes": [
+    {
+      "name": "leaf1",
+      "mac": "52:54:00:bb:01:01"
+    },
+    {
+      "name": "leaf2",
+      "mac": "52:54:00:bb:01:02"
+    },
+    {
+      "name": "leaf3",
+      "mac": "52:54:00:bb:01:03"
+    },
+    {
+      "name": "leaf4",
+      "mac": "52:54:00:bb:01:04"
+    },
+    {
+      "name": "spine1",
+      "mac": "52:54:00:bb:00:01"
+    },
+    {
+      "name": "spine2",
+      "mac": "52:54:00:bb:00:02"
+    }
+  ],
+  "edges": [
+    {
+      "a": "leaf1",
+      "a_port": "Ethernet0",
+      "b": "spine1",
+      "b_port": "Ethernet0",
+      "speed_g": 100
+    },
+    {
+      "a": "leaf1",
+      "a_port": "Ethernet4",
+      "b": "spine2",
+      "b_port": "Ethernet0",
+      "speed_g": 100
+    },
+    {
+      "a": "leaf2",
+      "a_port": "Ethernet0",
+      "b": "spine1",
+      "b_port": "Ethernet4",
+      "speed_g": 100
+    },
+    {
+      "a": "leaf2",
+      "a_port": "Ethernet4",
+      "b": "spine2",
+      "b_port": "Ethernet4",
+      "speed_g": 100
+    },
+    {
+      "a": "leaf3",
+      "a_port": "Ethernet0",
+      "b": "spine1",
+      "b_port": "Ethernet8",
+      "speed_g": 100
+    },
+    {
+      "a": "leaf3",
+      "a_port": "Ethernet4",
+      "b": "spine2",
+      "b_port": "Ethernet8",
+      "speed_g": 100
+    },
+    {
+      "a": "leaf4",
+      "a_port": "Ethernet0",
+      "b": "spine1",
+      "b_port": "Ethernet12",
+      "speed_g": 100
+    },
+    {
+      "a": "leaf4",
+      "a_port": "Ethernet4",
+      "b": "spine2",
+      "b_port": "Ethernet12",
+      "speed_g": 100
+    }
+  ]
+}

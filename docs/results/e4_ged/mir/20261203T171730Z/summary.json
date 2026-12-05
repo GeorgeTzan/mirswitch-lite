@@ -1,0 +1,63 @@
+{
+  "bgp_up_s": 29.1,
+  "by_name": {
+    "all": 0,
+    "mac": 0,
+    "ports": 0,
+    "speed": 0
+  },
+  "complete": true,
+  "deploy": {
+    "destroy_s": 0.9669290150050074,
+    "links_s": 0.2875685000035446,
+    "nodes_s": 59.578168356994865,
+    "ready_s": 55.66382742401038,
+    "total_s": 59.86573685699841
+  },
+  "ee": 8,
+  "ep": 8,
+  "exp": "e4_ged",
+  "finished": "2026-12-03T17:19:22Z",
+  "ged": 0,
+  "ged_seconds": 0.47,
+  "git_rev": "d138f4d",
+  "graphs": {
+    "observed": "graph-observed.json",
+    "reference": "graph-reference.json"
+  },
+  "neighbors_s": 5.3,
+  "norm": 14,
+  "paper_comparable": {
+    "ee": 8,
+    "ep": 8,
+    "ged": 0,
+    "measure": "structure (GED with no attributes)",
+    "similarity": 1.0,
+    "timeout_hit": false,
+    "variant": "production",
+    "ve": 6,
+    "vp": 6
+  },
+  "platform": "mir",
+  "poll_sleep_usec": 100,
+  "quick": false,
+  "reference": "lab/topo/production-ref.yml",
+  "run_id": "20261203T171730Z",
+  "similarity": 1.0,
+  "started": "2026-12-03T17:17:30Z",
+  "status": "ok",
+  "structure": {
+    "ged": 0,
+    "seconds": 0.002,
+    "similarity": 1.0,
+    "timeout_hit": false,
+    "timeout_s": 300
+  },
+  "timeout_hit": false,
+  "timeout_s": 300,
+  "topo": "production-ref",
+  "unmatched": [],
+  "variant": "production",
+  "ve": 6,
+  "vp": 6
+}

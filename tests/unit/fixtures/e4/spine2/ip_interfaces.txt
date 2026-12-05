@@ -1,0 +1,8 @@
+Interface    Master    IPv4 address/mask    Admin/Oper    BGP Neighbor    Neighbor IP
+-----------  --------  -------------------  ------------  --------------  -------------
+Ethernet0              10.1.0.8/31          up/up         leaf1           10.1.0.9
+Ethernet4              10.1.0.10/31         up/up         leaf2           10.1.0.11
+Ethernet8              10.1.0.12/31         up/up         leaf3           10.1.0.13
+Ethernet12             10.1.0.14/31         up/up         leaf4           10.1.0.15
+Loopback0              10.255.0.2/32        up/up         N/A             N/A
+lo                     127.0.0.1/8          up/up         N/A             N/A
