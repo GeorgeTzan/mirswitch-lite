@@ -1,0 +1,8 @@
+# Patches to src/sonic-sairedis (SAI-VPP), applied in this order by build/sonic/build-mir.sh
+# with `git apply --index` to the pinned submodule commit (build/sonic/PINNED). One file
+# name per line, relative to this directory; blank lines and #-comments are ignored.
+0000-mirsw-version-banner.patch
+0001-mirsw-semantic-adaptor-hooks.patch
+0002-mirsw-platform-hash-set.patch
+0003-mirsw-vlanif-opplan.patch
+0004-mirsw-port-poll.patch

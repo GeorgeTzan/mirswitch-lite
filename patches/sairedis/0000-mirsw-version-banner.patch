@@ -1,0 +1,28 @@
+mirsw: log "mirsw-semantic: enabled" when SAI-VPP creates a switch
+
+A no-op marker: it shows that the running syncd is the one
+build/sonic/build-mir.sh built from patches/sairedis/series. No behaviour
+change. Both SwitchVpp constructors (cold and warm boot) log it once, after
+the VPP data plane is initialised.
+
+diff --git a/vslib/vpp/SwitchVpp.cpp b/vslib/vpp/SwitchVpp.cpp
+--- a/vslib/vpp/SwitchVpp.cpp
++++ b/vslib/vpp/SwitchVpp.cpp
+@@ -68,6 +68,8 @@ SwitchVpp::SwitchVpp(
+     loadPortConfig();
+
+     vpp_dp_initialize();
++
++    SWSS_LOG_NOTICE("mirsw-semantic: enabled");
+ }
+
+ SwitchVpp::SwitchVpp(
+@@ -91,6 +93,8 @@ SwitchVpp::SwitchVpp(
+     loadPortConfig();
+
+     vpp_dp_initialize();
++
++    SWSS_LOG_NOTICE("mirsw-semantic: enabled");
+ }
+
+ SwitchVpp::~SwitchVpp()
