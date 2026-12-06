@@ -1,0 +1,12 @@
+Dec  6 15:21:42.023209 leaf1 ERR #orchagent: :- addRoutePost: Failed to create route 10.200.3.0/24 with next hop(s) 10.0.0.0@Ethernet0
+Dec  6 15:21:42.024196 leaf1 ERR #orchagent: :- addRoutePost: Failed to create route 10.200.3.0/24 with next hop(s) 10.0.0.0@Ethernet0
+Dec  6 15:21:42.123582 leaf1 ERR #orchagent: :- addRoutePost: Failed to create route 10.200.3.0/24 with next hop(s) 10.0.0.0@Ethernet0
+Dec  6 15:21:42.123594 leaf1 ERR #orchagent: :- addRoutePost: Failed to create route 10.200.4.0/24 with next hop(s) 10.0.0.0@Ethernet0
+Dec  6 15:21:42.124676 leaf1 ERR #orchagent: :- addRoutePost: Failed to create route 10.200.3.0/24 with next hop(s) 10.0.0.0@Ethernet0
+Dec  6 15:21:42.124685 leaf1 ERR #orchagent: :- addRoutePost: Failed to create route 10.200.4.0/24 with next hop(s) 10.0.0.0@Ethernet0
+Dec  6 15:21:42.227081 leaf1 ERR #orchagent: :- addRoutePost: Failed to create route 10.200.3.0/24 with next hop(s) 10.0.0.0@Ethernet0
+Dec  6 15:21:42.227094 leaf1 ERR #orchagent: :- addRoutePost: Failed to create route 10.200.4.0/24 with next hop(s) 10.0.0.0@Ethernet0
+Dec  6 15:21:42.227110 leaf1 ERR #orchagent: :- addRoutePost: Failed to create route 10.200.5.0/24 with next hop(s) 10.0.0.0@Ethernet0
+Dec  6 15:21:42.228313 leaf1 ERR #orchagent: :- addRoutePost: Failed to create route 10.200.3.0/24 with next hop(s) 10.0.0.0@Ethernet0
+Dec  6 15:21:42.228326 leaf1 ERR #orchagent: :- addRoutePost: Failed to create route 10.200.4.0/24 with next hop(s) 10.0.0.0@Ethernet0
+Dec  6 15:21:42.228334 leaf1 ERR #orchagent: :- addRoutePost: Failed to create route 10.200.5.0/24 with next hop(s) 10.0.0.0@Ethernet0

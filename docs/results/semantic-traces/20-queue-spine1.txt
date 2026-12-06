@@ -1,0 +1,8 @@
+total 8
+-rw-r--r-- 1 root root 2493 Dec  6 15:20 sai2vpp.jsonl
+-rw-r--r-- 1 root root 1133 Dec  6 15:20 tables.json
+15 /var/run/mirswitch/semantic/sai2vpp.jsonl
+0
+0
+parked 0
+2

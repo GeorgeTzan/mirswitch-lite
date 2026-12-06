@@ -1,0 +1,2 @@
+Dec  6 15:20:07.790206 leaf1 NOTICE #syncd: :- mirswInit: mirsw-semantic: TCAM capacity 4096 routes, introspection in /var/run/mirswitch/semantic
+Dec  6 15:20:07.790339 leaf1 NOTICE #syncd: :- SwitchVpp: mirsw-semantic: enabled

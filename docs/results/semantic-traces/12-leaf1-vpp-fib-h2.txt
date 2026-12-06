@@ -1,0 +1,15 @@
+ipv4-VRF:0, fib_index:0, flow hash:[src dst sport dport proto peek_inner ] epoch:0 flags:none locks:[adjacency:1, default-route:1, ]
+192.168.12.0/24 fib:0 index:32 locks:2
+  API refs:1 src-flags:added,contributing,active,
+    path-list:[53] locks:4 flags:shared, uPRF-list:41 len:2 itfs:[1, 2, ]
+      path:[79] pl-index:53 ip4 weight=1 pref=0 attached-nexthop:  oper-flags:resolved,
+        10.0.0.0 host-eth1
+      [@0]: ipv4 via 10.0.0.0 host-eth1: mtu:9100 next:7 flags:[] 525400aa0001525400aa01010800
+      path:[80] pl-index:53 ip4 weight=1 pref=0 attached-nexthop:  oper-flags:resolved,
+        10.0.0.4 host-eth2
+      [@0]: ipv4 via 10.0.0.4 host-eth2: mtu:9100 next:8 flags:[] 525400aa0002525400aa01010800
+
+ forwarding:   unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:33 buckets:2 uRPF:41 to:[0:0]]
+    [0] [@5]: ipv4 via 10.0.0.0 host-eth1: mtu:9100 next:7 flags:[] 525400aa0001525400aa01010800
+    [1] [@5]: ipv4 via 10.0.0.4 host-eth2: mtu:9100 next:8 flags:[] 525400aa0002525400aa01010800

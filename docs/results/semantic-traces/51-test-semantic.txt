@@ -1,0 +1,20 @@
+# build/sonic/test-semantic.sh on the VM at 3ee14ea (tail), and pytest tests/unit
+1
+42/47 Test #42: ShadowFib.TableFullAtCapacity ....................................   Passed    0.00 sec
+      Start 43: ShadowFib.RouteFlapKeepsCountExact
+43/47 Test #43: ShadowFib.RouteFlapKeepsCountExact ...............................   Passed    0.01 sec
+      Start 44: ShadowFib.CapacityLoweredBelowUsage
+44/47 Test #44: ShadowFib.CapacityLoweredBelowUsage ..............................   Passed    0.00 sec
+      Start 45: ShadowFib.SnapshotShowsTwoLevels
+45/47 Test #45: ShadowFib.SnapshotShowsTwoLevels .................................   Passed    0.00 sec
+      Start 46: ShadowFib.NextHopIndexIsDenseAndReused
+46/47 Test #46: ShadowFib.NextHopIndexIsDenseAndReused ...........................   Passed    0.00 sec
+      Start 47: ShadowFib.PathsSortByNumericAddress
+47/47 Test #47: ShadowFib.PathsSortByNumericAddress ..............................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 47
+
+Total Test time (real) =   1.83 sec
+........................................................................ [ 84%]
+.................................................................        [100%]
+410 passed, 15 skipped in 8.65s

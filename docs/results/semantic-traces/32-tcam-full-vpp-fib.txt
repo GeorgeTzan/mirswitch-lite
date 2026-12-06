@@ -1,0 +1,72 @@
+--- vppctl show ip fib 10.200.1.0/24
+ipv4-VRF:0, fib_index:0, flow hash:[src dst sport dport proto peek_inner ] epoch:0 flags:none locks:[adjacency:1, default-route:1, ]
+10.200.1.0/24 fib:0 index:33 locks:2
+  API refs:1 src-flags:added,contributing,active,
+    path-list:[41] locks:7 flags:shared, uPRF-list:30 len:1 itfs:[1, ]
+      path:[61] pl-index:41 ip4 weight=1 pref=0 attached-nexthop:  oper-flags:resolved,
+        10.0.0.0 host-eth1
+      [@0]: ipv4 via 10.0.0.0 host-eth1: mtu:9100 next:7 flags:[] 525400aa0001525400aa01010800
+
+ forwarding:   unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:34 buckets:1 uRPF:30 to:[0:0]]
+    [0] [@5]: ipv4 via 10.0.0.0 host-eth1: mtu:9100 next:7 flags:[] 525400aa0001525400aa01010800
+--- vppctl show ip fib 10.200.2.0/24
+ipv4-VRF:0, fib_index:0, flow hash:[src dst sport dport proto peek_inner ] epoch:0 flags:none locks:[adjacency:1, default-route:1, ]
+10.200.2.0/24 fib:0 index:34 locks:2
+  API refs:1 src-flags:added,contributing,active,
+    path-list:[41] locks:7 flags:shared, uPRF-list:30 len:1 itfs:[1, ]
+      path:[61] pl-index:41 ip4 weight=1 pref=0 attached-nexthop:  oper-flags:resolved,
+        10.0.0.0 host-eth1
+      [@0]: ipv4 via 10.0.0.0 host-eth1: mtu:9100 next:7 flags:[] 525400aa0001525400aa01010800
+
+ forwarding:   unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:35 buckets:1 uRPF:30 to:[0:0]]
+    [0] [@5]: ipv4 via 10.0.0.0 host-eth1: mtu:9100 next:7 flags:[] 525400aa0001525400aa01010800
+--- vppctl show ip fib 10.200.3.0/24
+ipv4-VRF:0, fib_index:0, flow hash:[src dst sport dport proto peek_inner ] epoch:0 flags:none locks:[adjacency:1, default-route:1, ]
+0.0.0.0/0 fib:0 index:0 locks:3
+  API refs:1 src-flags:added,contributing,active,
+    path-list:[12] locks:2 flags:shared, uPRF-list:6 len:0 itfs:[]
+      path:[12] pl-index:12 ip4 weight=1 pref=0 special:  cfg-flags:drop,
+        [@0]: dpo-drop ip4
+
+  default-route refs:1 entry-flags:drop, src-flags:added,
+    path-list:[0] locks:1 flags:drop, uPRF-list:0 len:0 itfs:[]
+      path:[0] pl-index:0 ip4 weight=1 pref=0 special:  cfg-flags:drop,
+        [@0]: dpo-drop ip4
+
+ forwarding:   unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:1 buckets:1 uRPF:6 to:[0:0]]
+    [0] [@0]: dpo-drop ip4
+--- vppctl show ip fib 10.200.4.0/24
+ipv4-VRF:0, fib_index:0, flow hash:[src dst sport dport proto peek_inner ] epoch:0 flags:none locks:[adjacency:1, default-route:1, ]
+0.0.0.0/0 fib:0 index:0 locks:3
+  API refs:1 src-flags:added,contributing,active,
+    path-list:[12] locks:2 flags:shared, uPRF-list:6 len:0 itfs:[]
+      path:[12] pl-index:12 ip4 weight=1 pref=0 special:  cfg-flags:drop,
+        [@0]: dpo-drop ip4
+
+  default-route refs:1 entry-flags:drop, src-flags:added,
+    path-list:[0] locks:1 flags:drop, uPRF-list:0 len:0 itfs:[]
+      path:[0] pl-index:0 ip4 weight=1 pref=0 special:  cfg-flags:drop,
+        [@0]: dpo-drop ip4
+
+ forwarding:   unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:1 buckets:1 uRPF:6 to:[0:0]]
+    [0] [@0]: dpo-drop ip4
+--- vppctl show ip fib 10.200.5.0/24
+ipv4-VRF:0, fib_index:0, flow hash:[src dst sport dport proto peek_inner ] epoch:0 flags:none locks:[adjacency:1, default-route:1, ]
+0.0.0.0/0 fib:0 index:0 locks:3
+  API refs:1 src-flags:added,contributing,active,
+    path-list:[12] locks:2 flags:shared, uPRF-list:6 len:0 itfs:[]
+      path:[12] pl-index:12 ip4 weight=1 pref=0 special:  cfg-flags:drop,
+        [@0]: dpo-drop ip4
+
+  default-route refs:1 entry-flags:drop, src-flags:added,
+    path-list:[0] locks:1 flags:drop, uPRF-list:0 len:0 itfs:[]
+      path:[0] pl-index:0 ip4 weight=1 pref=0 special:  cfg-flags:drop,
+        [@0]: dpo-drop ip4
+
+ forwarding:   unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:1 buckets:1 uRPF:6 to:[0:0]]
+    [0] [@0]: dpo-drop ip4

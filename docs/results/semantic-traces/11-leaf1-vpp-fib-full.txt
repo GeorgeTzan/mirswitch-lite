@@ -1,0 +1,79 @@
+ipv4-VRF:0, fib_index:0, flow hash:[src dst sport dport proto peek_inner ] epoch:0 flags:none locks:[adjacency:1, default-route:1, ]
+0.0.0.0/0
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:1 buckets:1 uRPF:6 to:[0:0]]
+    [0] [@0]: dpo-drop ip4
+0.0.0.0/32
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:2 buckets:1 uRPF:1 to:[0:0]]
+    [0] [@0]: dpo-drop ip4
+10.0.0.0/32
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:18 buckets:1 uRPF:25 to:[0:0]]
+    [0] [@5]: ipv4 via 10.0.0.0 host-eth1: mtu:9100 next:7 flags:[] 525400aa0001525400aa01010800
+10.0.0.0/31
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:17 buckets:1 uRPF:24 to:[0:0]]
+    [0] [@4]: ipv4-glean: [src:10.0.0.0/31] host-eth1: mtu:9100 next:1 flags:[] ffffffffffff525400aa01010806
+10.0.0.1/32
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:16 buckets:1 uRPF:23 to:[24:1856]]
+    [0] [@12]: dpo-receive: 10.0.0.1 on host-eth1
+10.0.0.4/32
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:21 buckets:1 uRPF:28 to:[0:0]]
+    [0] [@5]: ipv4 via 10.0.0.4 host-eth2: mtu:9100 next:8 flags:[] 525400aa0002525400aa01010800
+10.0.0.4/31
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:20 buckets:1 uRPF:27 to:[0:0]]
+    [0] [@4]: ipv4-glean: [src:10.0.0.4/31] host-eth2: mtu:9100 next:2 flags:[] ffffffffffff525400aa01010806
+10.0.0.5/32
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:19 buckets:1 uRPF:26 to:[26:2063]]
+    [0] [@12]: dpo-receive: 10.0.0.5 on host-eth2
+10.255.0.1/32
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:30 buckets:1 uRPF:30 to:[0:0]]
+    [0] [@5]: ipv4 via 10.0.0.0 host-eth1: mtu:9100 next:7 flags:[] 525400aa0001525400aa01010800
+10.255.0.2/32
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:31 buckets:1 uRPF:40 to:[0:0]]
+    [0] [@5]: ipv4 via 10.0.0.4 host-eth2: mtu:9100 next:8 flags:[] 525400aa0002525400aa01010800
+10.255.1.1/32
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:22 buckets:1 uRPF:29 to:[0:0]]
+    [0] [@12]: dpo-receive: 10.255.1.1 on loop0
+10.255.1.2/32
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:32 buckets:2 uRPF:41 to:[0:0]]
+    [0] [@5]: ipv4 via 10.0.0.0 host-eth1: mtu:9100 next:7 flags:[] 525400aa0001525400aa01010800
+    [1] [@5]: ipv4 via 10.0.0.4 host-eth2: mtu:9100 next:8 flags:[] 525400aa0002525400aa01010800
+192.168.11.0/32
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:28 buckets:1 uRPF:37 to:[0:0]]
+    [0] [@0]: dpo-drop ip4
+192.168.11.0/24
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:27 buckets:1 uRPF:36 to:[0:0]]
+    [0] [@4]: ipv4-glean: [src:192.168.11.0/24] bvi1002: mtu:9100 next:4 flags:[] ffffffffffff525400aa01010806
+192.168.11.1/32
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:26 buckets:1 uRPF:35 to:[0:0]]
+    [0] [@12]: dpo-receive: 192.168.11.1 on bvi1002
+192.168.11.255/32
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:29 buckets:1 uRPF:38 to:[0:0]]
+    [0] [@5]: ipv4 via 255.255.255.255 bvi1002: mtu:9100 next:11 flags:[] ffffffffffff525400aa01010800
+192.168.12.0/24
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:33 buckets:2 uRPF:41 to:[0:0]]
+    [0] [@5]: ipv4 via 10.0.0.0 host-eth1: mtu:9100 next:7 flags:[] 525400aa0001525400aa01010800
+    [1] [@5]: ipv4 via 10.0.0.4 host-eth2: mtu:9100 next:8 flags:[] 525400aa0002525400aa01010800
+224.0.0.0/4
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:3 buckets:1 uRPF:2 to:[0:0]]
+    [0] [@0]: dpo-drop ip4
+255.255.255.255/32
+  unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:4 buckets:1 uRPF:22 to:[0:0]]
+    [0] [@12]: dpo-receive

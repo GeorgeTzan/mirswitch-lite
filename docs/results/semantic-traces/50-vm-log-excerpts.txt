@@ -1,0 +1,79 @@
+# Copied from the VM's build/logs/ (not in git) on 2026-12-06: step-time blocks of the build-mir.sh runs and the tails of the test logs.
+# build1 = cold ccache; build2 = nothing changed; build3 = FORCE=1 warm ccache (all three: banner-only series); t5-build1/2 = Task 5 builds with 0001.
+# The t5-build2 image (28835af0daf4) is the one the recorded results use.
+# The 36-passed suite results (m4-t5-int-mir2, m4-t5-int-vpp2) were run at commit 14947e1.
+
+== m4-t5-int-mir2
+PASSED
+
+=============== 36 passed, 425 deselected in 1180.75s (0:19:40) ================
+== m4-t5-int-vpp2
+
+=============== 36 passed, 425 deselected in 1288.37s (0:21:28) ================
+ALLDONE
+== m4-t5-semantic2
+PASSED
+
+======================== 8 passed in 221.71s (0:03:41) =========================
+== m4-t1-build1.log
+--- step times
+step 1 pins: 3s
+step 2 reset sairedis: 1s
+step 3 copy semantic sources: 0s (0 files)
+step 4 apply patches: 0s (1 patches)
+step 5 make sairedis debs: 1272s (make 1265s)
+step 6 copy debs: 1s
+step 7 image mlab-mirswitch:m4: 56s
+total: 1333s
+=== 2026-12-05T08:40:14+00:00 BUILD OK: mlab-mirswitch:m4 (sha256:50609fee4d253943d26adc483b4b5a55425f12061e101f89cd98e13d7864c4c7) ===
+== m4-t1-build2.log
+--- step times
+step 1 pins: 3s
+step 2 reset sairedis: 0s
+step 3 copy semantic sources: 0s (0 files)
+step 4 apply patches: 0s (1 patches)
+step 5 make sairedis debs: 0s (up to date: debs in work/mir-sairedis-debs are from source 3ee45e587644366d)
+step 6 copy debs: 0s
+step 7 image mlab-mirswitch:m4: 1s
+total: 4s
+=== 2026-12-05T08:41:10+00:00 BUILD OK: mlab-mirswitch:m4 (sha256:50609fee4d253943d26adc483b4b5a55425f12061e101f89cd98e13d7864c4c7) ===
+== m4-t1-build3.log
+--- step times
+step 1 pins: 3s
+step 2 reset sairedis: 0s
+step 3 copy semantic sources: 0s (0 files)
+step 4 apply patches: 0s (1 patches)
+step 5 make sairedis debs: 570s (make 570s)
+step 6 copy debs: 0s
+step 7 image mlab-mirswitch:m4: 33s
+total: 606s
+=== 2026-12-05T08:51:21+00:00 BUILD OK: mlab-mirswitch:m4 (sha256:a88be7897cbd0a643f57cda8d66ef5e0e7518d8b361ecdf24385bc7e6bb09328) ===
+== m4-t5-build1.log
+--- step times
+step 1 pins: 4s
+step 2 reset sairedis: 0s
+step 3 copy semantic sources: 0s (8 files)
+step 4 apply patches: 0s (2 patches)
+step 5 make sairedis debs: 810s (make 810s)
+step 6 copy debs: 0s
+step 7 image mlab-mirswitch:m4: 56s
+total: 872s
+=== 2026-12-05T10:31:32+00:00 BUILD OK: mlab-mirswitch:m4 (sha256:ba6802bef740d044bc773b4c56fd5b358e42bee0ed23d2a7e6f09d98a42f0d0c) ===
+== m4-t5-build2.log
+--- step times
+step 1 pins: 5s
+step 2 reset sairedis: 0s
+step 3 copy semantic sources: 0s (8 files)
+step 4 apply patches: 0s (2 patches)
+step 5 make sairedis debs: 700s (make 700s)
+step 6 copy debs: 0s
+step 7 image mlab-mirswitch:m4: 46s
+total: 751s
+=== 2026-12-06T14:29:05+00:00 BUILD OK: mlab-mirswitch:m4 (sha256:28835af0daf44fa7c45ccd49bebc69d7647247388efd2734e196fd1b9a607bb1) ===
+
+== BUILD-INFO of the image used (docker run --rm --entrypoint cat mlab-mirswitch:m4 /usr/share/mirswitch/sairedis-build-info, 2026-12-06)
+source-stamp: 3bf365ad716ecb8f
+sonic-sairedis: ffba5a17e6f6a541bf765a88b9c77b35e2e2e28d (src/sonic-sairedis gitlink of sonic-buildimage a6e63eae42f3ec8936edeeedb3c107f963d552df)
+patches: 0000-mirsw-version-banner.patch 0001-mirsw-semantic-adaptor-hooks.patch
+semantic-sources: Introspect.h OpPlan.h PendingQueue.h ShadowFib.h Introspect.cpp OpPlan.cpp PendingQueue.cpp ShadowFib.cpp
+built: 2026-12-06T14:28:12+00:00 with sonic-slave-trixie:346967bb42d by build/sonic/build-mir.sh

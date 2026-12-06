@@ -1,0 +1,153 @@
+{
+  "capacity": 17,
+  "groups": [
+    {
+      "id": "oid:0x500000000",
+      "members": [
+        {
+          "id": "oid:0x2d00000002",
+          "nh": "oid:0x400000000",
+          "nh_index": 2
+        },
+        {
+          "id": "oid:0x2d00000003",
+          "nh": "oid:0x400000001",
+          "nh_index": 3
+        }
+      ]
+    }
+  ],
+  "nexthops": [
+    {
+      "id": "oid:0xff00000000000001",
+      "index": 0,
+      "ip": "drop",
+      "rif": "oid:0x0"
+    },
+    {
+      "id": "oid:0x100000000",
+      "index": 1,
+      "ip": "cpu",
+      "rif": "oid:0x100000000"
+    },
+    {
+      "id": "oid:0x400000000",
+      "index": 2,
+      "ip": "10.0.0.0",
+      "rif": "oid:0x600000001"
+    },
+    {
+      "id": "oid:0x400000001",
+      "index": 3,
+      "ip": "10.0.0.4",
+      "rif": "oid:0x600000002"
+    },
+    {
+      "id": "oid:0x600000001",
+      "index": 4,
+      "ip": "connected",
+      "rif": "oid:0x600000001"
+    },
+    {
+      "id": "oid:0x600000002",
+      "index": 5,
+      "ip": "connected",
+      "rif": "oid:0x600000002"
+    },
+    {
+      "id": "oid:0x600000003",
+      "index": 6,
+      "ip": "connected",
+      "rif": "oid:0x600000003"
+    }
+  ],
+  "parked": 0,
+  "prefixes": [
+    {
+      "nh_index": 0,
+      "prefix": "0.0.0.0/0",
+      "vrf": 0
+    },
+    {
+      "nh_index": 4,
+      "prefix": "10.0.0.0/31",
+      "vrf": 0
+    },
+    {
+      "nh_index": 1,
+      "prefix": "10.0.0.1/32",
+      "vrf": 0
+    },
+    {
+      "nh_index": 5,
+      "prefix": "10.0.0.4/31",
+      "vrf": 0
+    },
+    {
+      "nh_index": 1,
+      "prefix": "10.0.0.5/32",
+      "vrf": 0
+    },
+    {
+      "nh_index": 2,
+      "prefix": "10.200.1.0/24",
+      "vrf": 0
+    },
+    {
+      "nh_index": 2,
+      "prefix": "10.200.2.0/24",
+      "vrf": 0
+    },
+    {
+      "nh_index": 2,
+      "prefix": "10.255.0.1/32",
+      "vrf": 0
+    },
+    {
+      "nh_index": 3,
+      "prefix": "10.255.0.2/32",
+      "vrf": 0
+    },
+    {
+      "nh_index": 1,
+      "prefix": "10.255.1.1/32",
+      "vrf": 0
+    },
+    {
+      "group": "oid:0x500000000",
+      "prefix": "10.255.1.2/32",
+      "vrf": 0
+    },
+    {
+      "nh_index": 6,
+      "prefix": "192.168.11.0/24",
+      "vrf": 0
+    },
+    {
+      "nh_index": 1,
+      "prefix": "192.168.11.1/32",
+      "vrf": 0
+    },
+    {
+      "group": "oid:0x500000000",
+      "prefix": "192.168.12.0/24",
+      "vrf": 0
+    },
+    {
+      "nh_index": 0,
+      "prefix": "::/0",
+      "vrf": 0
+    },
+    {
+      "nh_index": 1,
+      "prefix": "fe80::/10",
+      "vrf": 0
+    },
+    {
+      "nh_index": 1,
+      "prefix": "fe80::5054:ff:feaa:101/128",
+      "vrf": 0
+    }
+  ],
+  "used": 17
+}

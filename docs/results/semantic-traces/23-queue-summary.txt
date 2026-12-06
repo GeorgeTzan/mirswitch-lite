@@ -1,0 +1,4 @@
+leaf1: log_lines=20 MissingDependency_lines=0 replay_lines=0 parked 0 syslog_mirsw_lines=2
+leaf2: log_lines=20 MissingDependency_lines=0 replay_lines=0 parked 0 syslog_mirsw_lines=2
+spine1: log_lines=15 MissingDependency_lines=0 replay_lines=0 parked 0 syslog_mirsw_lines=2
+spine2: log_lines=15 MissingDependency_lines=0 replay_lines=0 parked 0 syslog_mirsw_lines=2

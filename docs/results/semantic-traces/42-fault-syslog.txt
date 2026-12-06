@@ -1,0 +1,4 @@
+Dec  6 15:22:19.136358 leaf1 ERR #syncd: :- mirswUpstreamCall: mirsw-semantic: upstream create of {"dest":"10.201.1.0/24","switch_id":"oid:0x2100000000","vr":"oid:0x300000000"} threw: injected fault (/etc/mirswitch/semantic-fault)
+Dec  6 15:22:19.137078 leaf1 ERR #orchagent: :- addRoutePost: Failed to create route 10.201.1.0/24 with next hop(s) 10.0.0.0@Ethernet0
+Dec  6 15:22:19.137247 leaf1 ERR #orchagent: :- handleSaiFailure: Encountered failure in create operation, SAI API: SAI_API_ROUTE, status: SAI_STATUS_FAILURE
+Dec  6 15:22:19.243364 leaf1 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_ROUTE, status: SAI_STATUS_FAILURE

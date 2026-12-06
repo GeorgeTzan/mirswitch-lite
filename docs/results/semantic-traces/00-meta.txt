@@ -1,0 +1,10 @@
+2026-12-06T15:19:37Z
+HEAD 14947e1; image:
+rc=0 deploy_seconds=41
+leaf1 container: fab-mir-leaf1
+CAPTURE1_DONE
+CAPTURE2_DONE
+mir image under test: mlab-mirswitch:m4 (id 28835af0daf4, from 'docker images' on the VM)
+note: the "image:" field above was left empty by the capture script (a grep on the tag format failed). The line
+"mir image under test ..." was appended by hand afterwards from `docker images` on the VM. 01-deploy.txt is empty
+because `mlab deploy` printed nothing on success.

@@ -1,0 +1,4 @@
+used_before=15 fault_file=/etc/mirswitch/semantic-fault contents: create ROUTE_ENTRY 10.201.1.0/24
+during_fault used 15 parked 0 prefix_present False
+after_clear used 16 prefix_present True
+after_cleanup used 15
