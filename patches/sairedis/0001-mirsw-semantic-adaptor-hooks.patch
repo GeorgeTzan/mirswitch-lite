@@ -1,0 +1,1546 @@
+mirsw: the semantic adaptor in front of SAI-VPP's routes, next hops and groups
+
+Part of mirswitch-lite (NSDI '26 MirSwitch §3.3, App. A). Create, set and remove of
+SAI_OBJECT_TYPE_ROUTE_ENTRY, NEXT_HOP, NEXT_HOP_GROUP and NEXT_HOP_GROUP_MEMBER reach the
+adaptor at the top of create_dispatch, set_dispatch and remove_dispatch. It applies them to
+the shadow hardware tables (mirsw::ShadowFib: TCAM prefixes -> next-hop table and groups,
+with a capacity from /etc/mirswitch/semantic.json) and parks requests whose next hop or
+group does not exist yet (mirsw::PendingQueue). Only requests the tables accept go on to
+upstream's handler (the same dispatch, entered again with m_mirswUpstream set), so VPP is
+programmed by upstream's code as before; no VPP API call is added. Refusals map to
+SAI_STATUS_TABLE_FULL, OBJECT_IN_USE, ITEM_NOT_FOUND and ITEM_ALREADY_EXISTS, and leave VPP
+unchanged. The tables and a log of each request's VPP route ops are written under
+/var/run/mirswitch/semantic (mirsw::Introspect). An exception from upstream's handler is
+a failed request (SAI_STATUS_FAILURE): the shadow tables are put back as for any failure.
+A test can make chosen upstream calls throw by listing them in
+/etc/mirswitch/semantic-fault.
+
+The mirsw sources (ShadowFib, PendingQueue, OpPlan, Introspect) are copied into vslib/vpp by
+build/sonic/build-mir.sh from mirswitch/semantic; Makefile.am lists them here, with the hooks
+in the new SwitchVppSemantic.cpp. Platforms vs and vpp do not get this patch.
+
+diff --git a/vslib/Makefile.am b/vslib/Makefile.am
+index b46babd..dc05a72 100644
+--- a/vslib/Makefile.am
++++ b/vslib/Makefile.am
+@@ -107,6 +107,11 @@ libSaiVS_a_SOURCES +=\
+ 					  vpp/TunnelManager.cpp \
+ 					  vpp/VppTransaction.cpp \
+ 					  vpp/SaiVppLog.cpp \
++					  vpp/SwitchVppSemantic.cpp \
++					  vpp/ShadowFib.cpp \
++					  vpp/PendingQueue.cpp \
++					  vpp/OpPlan.cpp \
++					  vpp/Introspect.cpp \
+ 					  vpp/vppxlate/SaiVppXlate.c \
+ 					  vpp/vppxlate/SaiVppStats.c \
+ 					  vpp/vppxlate/SaiAclStats.c \
+diff --git a/vslib/vpp/SwitchVpp.cpp b/vslib/vpp/SwitchVpp.cpp
+index 307c203..8dc295b 100644
+--- a/vslib/vpp/SwitchVpp.cpp
++++ b/vslib/vpp/SwitchVpp.cpp
+@@ -69,6 +69,8 @@ SwitchVpp::SwitchVpp(
+ 
+     vpp_dp_initialize();
+ 
++    mirswInit();
++
+     SWSS_LOG_NOTICE("mirsw-semantic: enabled");
+ }
+ 
+@@ -94,6 +96,8 @@ SwitchVpp::SwitchVpp(
+ 
+     vpp_dp_initialize();
+ 
++    mirswInit();
++
+     SWSS_LOG_NOTICE("mirsw-semantic: enabled");
+ }
+ 
+@@ -1643,6 +1647,12 @@ sai_status_t SwitchVpp::create_dispatch(
+ {
+     SWSS_LOG_ENTER();
+ 
++    // routes, next hops and groups: the semantic adaptor decides first (SwitchVppSemantic.cpp)
++    if (!m_mirswUpstream && mirswHandles(object_type))
++    {
++        return mirswCreate(object_type, serializedObjectId, switch_id, attr_count, attr_list);
++    }
++
+     if (object_type == SAI_OBJECT_TYPE_DEBUG_COUNTER)
+     {
+         sai_object_id_t object_id;
+@@ -2247,6 +2257,12 @@ sai_status_t SwitchVpp::remove_dispatch(
+ {
+     SWSS_LOG_ENTER();
+ 
++    // routes, next hops and groups: the semantic adaptor decides first (SwitchVppSemantic.cpp)
++    if (!m_mirswUpstream && mirswHandles(object_type))
++    {
++        return mirswRemove(object_type, serializedObjectId);
++    }
++
+     if (object_type == SAI_OBJECT_TYPE_DEBUG_COUNTER)
+     {
+         sai_object_id_t objectId;
+@@ -2771,6 +2787,12 @@ sai_status_t SwitchVpp::set_dispatch(
+ {
+     SWSS_LOG_ENTER();
+ 
++    // routes, next hops and groups: the semantic adaptor decides first (SwitchVppSemantic.cpp)
++    if (!m_mirswUpstream && mirswHandles(objectType))
++    {
++        return mirswSet(objectType, serializedObjectId, attr);
++    }
++
+     if (objectType == SAI_OBJECT_TYPE_PORT)
+     {
+         sai_object_id_t objectId;
+diff --git a/vslib/vpp/SwitchVpp.h b/vslib/vpp/SwitchVpp.h
+index b8364ce..74a1ae9 100644
+--- a/vslib/vpp/SwitchVpp.h
++++ b/vslib/vpp/SwitchVpp.h
+@@ -21,6 +21,11 @@
+ #include "VppInterfaceRegistry.h"
+ #include "VppTransaction.h"
+ 
++// mirswitch-lite's semantic adaptor (mirswitch/semantic, copied here by build-mir.sh)
++#include "ShadowFib.h"
++#include "PendingQueue.h"
++#include "Introspect.h"
++
+ #include "vppxlate/SaiVppXlate.h"
+ #include "vppxlate/SaiRouteStats.h"
+ 
+@@ -28,6 +33,7 @@
+ #include <set>
+ #include <vector>
+ #include <map>
++#include <memory>
+ #include <unordered_map>
+ #include <mutex>
+ #include <atomic>
+@@ -2421,5 +2427,146 @@ namespace saivs
+             friend class SwitchVppNat;
+ 
+             SwitchVppNat m_nat;
++
++        private: // mirsw semantic adaptor (patches/sairedis/0001), SwitchVppSemantic.cpp
++
++            /*
++             * Create, set and remove of routes, next hops, next-hop groups and their
++             * members reach create_dispatch/set_dispatch/remove_dispatch first, and are
++             * handed to mirswCreate/mirswSet/mirswRemove. Those decide with the shadow
++             * hardware tables (fib_) and, only for what the tables accept, call the same
++             * dispatch again with m_mirswUpstream set, so upstream's handler runs as before.
++             *
++             * Locking: every SAI call into this switch is serialized by saivs::Sai's API
++             * mutex (MUTEX in Sai.cpp), which is held across create/set/remove and the
++             * bulk loops. m_mirswMutex is taken as well, because the introspection writer
++             * thread reads fib_ and m_mirswQueue to build tables.json.
++             */
++            struct MirswObject;
++            struct MirswTarget;
++
++            void mirswInit();
++
++            bool mirswHandles(
++                    _In_ sai_object_type_t object_type) const;
++
++            sai_status_t mirswCreate(
++                    _In_ sai_object_type_t object_type,
++                    _In_ const std::string &serializedObjectId,
++                    _In_ sai_object_id_t switch_id,
++                    _In_ uint32_t attr_count,
++                    _In_ const sai_attribute_t *attr_list);
++
++            sai_status_t mirswRemove(
++                    _In_ sai_object_type_t object_type,
++                    _In_ const std::string &serializedObjectId);
++
++            sai_status_t mirswSet(
++                    _In_ sai_object_type_t object_type,
++                    _In_ const std::string &serializedObjectId,
++                    _In_ const sai_attribute_t* attr);
++
++            sai_status_t mirswCreateRoute(
++                    _In_ std::shared_ptr<MirswObject> route,
++                    _In_ const char *op);
++
++            sai_status_t mirswRemoveRoute(
++                    _In_ const std::string &serializedObjectId);
++
++            sai_status_t mirswSetRoute(
++                    _In_ const std::string &serializedObjectId,
++                    _In_ const sai_attribute_t* attr);
++
++            sai_status_t mirswCreateNextHop(
++                    _In_ std::shared_ptr<MirswObject> nh);
++
++            sai_status_t mirswRemoveNextHop(
++                    _In_ const std::string &serializedObjectId);
++
++            sai_status_t mirswCreateGroup(
++                    _In_ std::shared_ptr<MirswObject> group);
++
++            sai_status_t mirswRemoveGroup(
++                    _In_ const std::string &serializedObjectId);
++
++            sai_status_t mirswCreateMember(
++                    _In_ std::shared_ptr<MirswObject> member);
++
++            sai_status_t mirswRemoveMember(
++                    _In_ const std::string &serializedObjectId);
++
++            // the request's text as in the sai2vpp log, without the op
++            std::string mirswObjectText(
++                    _In_ sai_object_type_t object_type,
++                    _In_ const std::string &serializedObjectId);
++
++            // runs upstream's handler in a savepoint; an exception from it is a failure
++            sai_status_t mirswUpstreamCall(
++                    _In_ const char *op,
++                    _In_ sai_object_type_t object_type,
++                    _In_ const std::string &serializedObjectId,
++                    _In_ const std::function<sai_status_t()> &dispatch);
++
++            sai_status_t mirswUpstreamCreate(
++                    _In_ const MirswObject &object);
++
++            sai_status_t mirswUpstreamRemove(
++                    _In_ sai_object_type_t object_type,
++                    _In_ const std::string &serializedObjectId);
++
++            sai_status_t mirswUpstreamSet(
++                    _In_ sai_object_type_t object_type,
++                    _In_ const std::string &serializedObjectId,
++                    _In_ const sai_attribute_t* attr);
++
++            // what the route's TCAM entry points at, from its PACKET_ACTION and NEXT_HOP_ID
++            MirswTarget mirswRouteTarget(
++                    _In_ const SaiObject &route);
++
++            mirsw::Prefix mirswPrefix(
++                    _In_ const std::string &serializedRouteId);
++
++            std::string mirswRouteText(
++                    _In_ const std::string &serializedRouteId);
++
++            void mirswEnsureTarget(
++                    _In_ const MirswTarget &target);
++
++            void mirswReleaseTarget(
++                    _In_ const MirswTarget &target);
++
++            void mirswResolved(
++                    _In_ mirsw::Oid id);
++
++            void mirswLog(
++                    _In_ const std::string &op,
++                    _In_ const std::string &object,
++                    _In_ const mirsw::Result &result);
++
++            void mirswChanged();
++
++            static const size_t MIRSW_DEFAULT_TCAM = 4096;
++
++            std::recursive_mutex m_mirswMutex;
++
++            // the shadow hardware FIB: TCAM prefixes -> next-hop table / groups
++            mirsw::ShadowFib fib_{MIRSW_DEFAULT_TCAM};
++
++            // requests waiting for an object they name (route -> next hop or group,
++            // member -> group or next hop), replayed when it is created
++            mirsw::PendingQueue m_mirswQueue;
++
++            // parked creates by queue key: a set on one changes it, a remove drops it
++            std::map<std::string, std::shared_ptr<MirswObject>> m_mirswParked;
++
++            uint64_t m_mirswSeq = 0;
++
++            mirsw::CapacityFile m_mirswCapacity;
++
++            // true while upstream's handler runs for a request the adaptor accepted
++            bool m_mirswUpstream = false;
++
++            // last: its writer thread reads the members above until it is destroyed
++            std::unique_ptr<mirsw::Introspect> m_mirswIntrospect;
+     };
+ }
+diff --git a/vslib/vpp/SwitchVppSemantic.cpp b/vslib/vpp/SwitchVppSemantic.cpp
+new file mode 100644
+index 0000000..7f32986
+--- /dev/null
++++ b/vslib/vpp/SwitchVppSemantic.cpp
+@@ -0,0 +1,1271 @@
++/*
++ * mirswitch-lite: the semantic adaptor's hooks in SAI-VPP (NSDI '26 MirSwitch §3.3, App. A).
++ *
++ * SAI-VPP already turned routes into VPP calls before this. What the hooks add is the ASIC's
++ * view in front of that: every create/set/remove of a route, next hop, next-hop group or
++ * group member is first applied to mirsw::ShadowFib, the shadow hardware tables (a TCAM of
++ * prefixes pointing into a next-hop table and groups, with a capacity). Only a request the
++ * tables accept goes on to upstream's handler, which programs VPP as before:
++ *   - TABLE_FULL, OBJECT_IN_USE, ITEM_NOT_FOUND and ITEM_ALREADY_EXISTS come from the
++ *     shadow tables, and VPP is left unchanged;
++ *   - a request naming an object not created yet is parked (mirsw::PendingQueue) and
++ *     answered SUCCESS; it is replayed when that object is created;
++ *   - if upstream's handler fails, the shadow tables are put back as they were.
++ * The ops each request turns into are logged to /var/run/mirswitch/semantic/sai2vpp.jsonl,
++ * and the tables are in tables.json there (mirsw::Introspect).
++ *
++ * The ops are carried out by upstream's handler for the request: route create, set and
++ * remove by addIpRoute, updateIpRoute and removeIpRoute; the Replace ops a member create or
++ * remove gives every prefix using the group, by createNexthopGroupMember and
++ * removeNexthopGroupMember, which update each such route path by path (IpRoutePathAddRemove).
++ * No VPP API call is added.
++ */
++
++#include "SwitchVpp.h"
++#include "SaiAttrWrap.h"
++
++#include "meta/sai_serialize.h"
++
++#include "swss/logger.h"
++
++#include <algorithm>
++#include <cstring>
++#include <exception>
++#include <fstream>
++#include <stdexcept>
++
++using namespace saivs;
++
++namespace
++{
++    const char *const MIRSW_SEMANTIC_DIR = "/var/run/mirswitch/semantic";
++
++    /*
++     * Routes that point at no next hop or group are held, as in an ASIC, by entries of the
++     * next-hop table: a connected route by a glean entry of its router interface, an IP2ME
++     * route by a punt to the CPU port, a drop route by a drop entry. They take a TCAM entry
++     * like any other route, so they count against the capacity. The router interface and
++     * the CPU port use their own object id; the others use these ids, which are no SAI
++     * object id (switch index 0xff).
++     */
++    const mirsw::Oid MIRSW_TARGET_DROP = 0xff00000000000001ULL;
++    const mirsw::Oid MIRSW_TARGET_TRAP = 0xff00000000000002ULL;
++    const mirsw::Oid MIRSW_TARGET_NONE = 0xff00000000000003ULL;
++
++    sai_status_t mirswStatus(
++            _In_ mirsw::Status status)
++    {
++        SWSS_LOG_ENTER();
++
++        switch (status)
++        {
++            case mirsw::Status::Ok: return SAI_STATUS_SUCCESS;
++            case mirsw::Status::TableFull: return SAI_STATUS_TABLE_FULL;
++            case mirsw::Status::InUse: return SAI_STATUS_OBJECT_IN_USE;
++            case mirsw::Status::NotFound: return SAI_STATUS_ITEM_NOT_FOUND;
++            case mirsw::Status::MissingDependency: return SAI_STATUS_SUCCESS; // parked, finished later
++            case mirsw::Status::Exists: return SAI_STATUS_ITEM_ALREADY_EXISTS;
++            case mirsw::Status::Error: return SAI_STATUS_FAILURE;
++        }
++
++        return SAI_STATUS_FAILURE;
++    }
++
++    /*
++     * Fault injection, for the integration test of the rollback when upstream's handler
++     * throws: each line of this file names a request ("create ROUTE_ENTRY 10.201.1.0/24",
++     * as in the sai2vpp log) whose upstream call throws instead of running. Absent in
++     * normal use; then the cost is one failed open per upstream call.
++     */
++    const char *const MIRSW_FAULT_PATH = "/etc/mirswitch/semantic-fault";
++
++    bool mirswFaultFileExists()
++    {
++        SWSS_LOG_ENTER();
++
++        std::ifstream file(MIRSW_FAULT_PATH);
++        return file.is_open();
++    }
++
++    bool mirswFaultListed(
++            _In_ const std::string &request)
++    {
++        SWSS_LOG_ENTER();
++
++        std::ifstream file(MIRSW_FAULT_PATH);
++        std::string line;
++        while (std::getline(file, line))
++        {
++            if (line == request)
++            {
++                return true;
++            }
++        }
++        return false;
++    }
++
++    mirsw::Result mirswResult(
++            _In_ mirsw::Status status)
++    {
++        SWSS_LOG_ENTER();
++
++        mirsw::Result result;
++        result.status = status;
++        return result;
++    }
++
++    mirsw::Oid mirswOid(
++            _In_ const std::string &serializedObjectId)
++    {
++        SWSS_LOG_ENTER();
++
++        sai_object_id_t oid;
++        sai_deserialize_object_id(serializedObjectId, oid);
++        return oid;
++    }
++
++    // what a next hop is in the next-hop table: its address and router interface (or tunnel)
++    mirsw::NextHop mirswNextHop(
++            _In_ const SaiObject &nh)
++    {
++        SWSS_LOG_ENTER();
++
++        mirsw::NextHop entry;
++        sai_attribute_t attr;
++
++        attr.id = SAI_NEXT_HOP_ATTR_IP;
++        if (nh.get_attr(attr) == SAI_STATUS_SUCCESS)
++        {
++            entry.ip = sai_serialize_ip_address(attr.value.ipaddr);
++        }
++
++        attr.id = SAI_NEXT_HOP_ATTR_ROUTER_INTERFACE_ID;
++        if (nh.get_attr(attr) == SAI_STATUS_SUCCESS)
++        {
++            entry.rif = attr.value.oid;
++        }
++        else
++        {
++            attr.id = SAI_NEXT_HOP_ATTR_TUNNEL_ID;
++            if (nh.get_attr(attr) == SAI_STATUS_SUCCESS)
++            {
++                entry.rif = attr.value.oid;
++            }
++        }
++
++        return entry;
++    }
++
++    bool mirswOidAttr(
++            _In_ const SaiObject &object,
++            _In_ sai_attr_id_t id,
++            _Out_ sai_object_id_t &oid)
++    {
++        SWSS_LOG_ENTER();
++
++        sai_attribute_t attr;
++        attr.id = id;
++        if (object.get_attr(attr) != SAI_STATUS_SUCCESS)
++        {
++            return false;
++        }
++        oid = attr.value.oid;
++        return true;
++    }
++
++    // restores a flag when the scope ends, also by an exception
++    class MirswFlag
++    {
++        public:
++
++            MirswFlag(bool &flag, bool value): m_flag(flag), m_old(flag) { m_flag = value; }
++
++            ~MirswFlag() { m_flag = m_old; }
++
++            MirswFlag(const MirswFlag&) = delete;
++            MirswFlag& operator=(const MirswFlag&) = delete;
++
++        private:
++
++            bool &m_flag;
++
++            bool m_old;
++    };
++}
++
++// A request's object with a deep copy of its attributes, so that a parked create can be
++// replayed after the caller's buffers are gone.
++struct SwitchVpp::MirswObject
++{
++    MirswObject(
++            _In_ sai_object_type_t objectType,
++            _In_ const std::string &serializedObjectId,
++            _In_ sai_object_id_t switchId,
++            _In_ uint32_t attrCount,
++            _In_ const sai_attribute_t *attrList):
++        type(objectType),
++        id(serializedObjectId),
++        switch_id(switchId)
++    {
++        SWSS_LOG_ENTER();
++
++        for (uint32_t i = 0; i < attrCount; i++)
++        {
++            attrs.push_back(std::make_shared<SaiAttrWrap>(objectType, &attrList[i]));
++        }
++        rebuild();
++    }
++
++    // replaces the attribute with attr's id, or adds it
++    void set(
++            _In_ const sai_attribute_t *attr)
++    {
++        SWSS_LOG_ENTER();
++
++        auto wrap = std::make_shared<SaiAttrWrap>(type, attr);
++        auto it = std::find_if(attrs.begin(), attrs.end(),
++                [attr](const std::shared_ptr<SaiAttrWrap> &a) { return a->getAttr()->id == attr->id; });
++        if (it == attrs.end())
++        {
++            attrs.push_back(wrap);
++        }
++        else
++        {
++            *it = wrap;
++        }
++        rebuild();
++    }
++
++    uint32_t count() const
++    {
++        SWSS_LOG_ENTER();
++
++        return static_cast<uint32_t>(list.size());
++    }
++
++    const sai_attribute_t *data() const
++    {
++        SWSS_LOG_ENTER();
++
++        return list.empty() ? nullptr : list.data();
++    }
++
++    sai_object_type_t type;
++
++    std::string id;
++
++    sai_object_id_t switch_id;
++
++    std::vector<std::shared_ptr<SaiAttrWrap>> attrs;
++
++    std::vector<sai_attribute_t> list; // shallow copies pointing into attrs
++
++private:
++
++    void rebuild()
++    {
++        SWSS_LOG_ENTER();
++
++        list.clear();
++        for (const auto &a: attrs)
++        {
++            list.push_back(*a->getAttr());
++        }
++    }
++};
++
++struct SwitchVpp::MirswTarget
++{
++    mirsw::Oid id = 0;
++
++    bool pseudo = false; // an entry the adaptor makes, not a SAI next hop or group
++
++    mirsw::NextHop nh;
++};
++
++void SwitchVpp::mirswInit()
++{
++    SWSS_LOG_ENTER();
++
++    std::lock_guard<std::recursive_mutex> lock(m_mirswMutex);
++
++    fib_.setCapacity(m_mirswCapacity.read());
++
++    try
++    {
++        m_mirswIntrospect.reset(new mirsw::Introspect(MIRSW_SEMANTIC_DIR));
++
++        // built by the writer thread at most once per 200 ms, not on the request path
++        m_mirswIntrospect->setSnapshotSource([this]() -> nlohmann::json
++        {
++            std::lock_guard<std::recursive_mutex> sourceLock(m_mirswMutex);
++
++            nlohmann::json tables = fib_.snapshot();
++            tables["parked"] = m_mirswQueue.parked();
++            tables["used"] = fib_.used();
++            tables["capacity"] = fib_.capacity();
++            return tables;
++        });
++
++        m_mirswIntrospect->snapshotChanged(); // this run's (empty) tables from the start
++    }
++    catch (const std::exception &e)
++    {
++        m_mirswIntrospect.reset();
++        SWSS_LOG_ERROR("mirsw-semantic: no introspection: %s", e.what());
++    }
++
++    SWSS_LOG_NOTICE("mirsw-semantic: TCAM capacity %zu routes, introspection in %s",
++            fib_.capacity(), MIRSW_SEMANTIC_DIR);
++}
++
++bool SwitchVpp::mirswHandles(
++        _In_ sai_object_type_t object_type) const
++{
++    SWSS_LOG_ENTER();
++
++    return object_type == SAI_OBJECT_TYPE_ROUTE_ENTRY ||
++        object_type == SAI_OBJECT_TYPE_NEXT_HOP ||
++        object_type == SAI_OBJECT_TYPE_NEXT_HOP_GROUP ||
++        object_type == SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER;
++}
++
++void SwitchVpp::mirswLog(
++        _In_ const std::string &op,
++        _In_ const std::string &object,
++        _In_ const mirsw::Result &result)
++{
++    SWSS_LOG_ENTER();
++
++    if (m_mirswIntrospect)
++    {
++        m_mirswIntrospect->logCall(op, object, result);
++    }
++}
++
++void SwitchVpp::mirswChanged()
++{
++    SWSS_LOG_ENTER();
++
++    if (m_mirswIntrospect)
++    {
++        m_mirswIntrospect->snapshotChanged();
++    }
++}
++
++mirsw::Prefix SwitchVpp::mirswPrefix(
++        _In_ const std::string &serializedRouteId)
++{
++    SWSS_LOG_ENTER();
++
++    sai_route_entry_t route_entry;
++    sai_deserialize_route_entry(serializedRouteId, route_entry);
++
++    mirsw::Prefix prefix;
++    auto vrf = vpp_get_ip_vrf(route_entry.vr_id);
++    prefix.vrf = vrf == nullptr ? 0 : vrf->m_vrf_id;
++    prefix.cidr = sai_serialize_ip_prefix(route_entry.destination);
++    return prefix;
++}
++
++std::string SwitchVpp::mirswRouteText(
++        _In_ const std::string &serializedRouteId)
++{
++    SWSS_LOG_ENTER();
++
++    const mirsw::Prefix prefix = mirswPrefix(serializedRouteId);
++    std::string text = "ROUTE_ENTRY " + prefix.cidr;
++    if (prefix.vrf != 0)
++    {
++        text += " vrf " + std::to_string(prefix.vrf);
++    }
++    return text;
++}
++
++SwitchVpp::MirswTarget SwitchVpp::mirswRouteTarget(
++        _In_ const SaiObject &route)
++{
++    SWSS_LOG_ENTER();
++
++    sai_attribute_t attr;
++
++    int32_t action = SAI_PACKET_ACTION_FORWARD;
++    attr.id = SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION;
++    if (route.get_attr(attr) == SAI_STATUS_SUCCESS)
++    {
++        action = attr.value.s32;
++    }
++
++    sai_object_id_t next_hop = SAI_NULL_OBJECT_ID;
++    mirswOidAttr(route, SAI_ROUTE_ENTRY_ATTR_NEXT_HOP_ID, next_hop);
++
++    MirswTarget target;
++    target.pseudo = true;
++
++    if (action == SAI_PACKET_ACTION_DROP)
++    {
++        target.id = MIRSW_TARGET_DROP;
++        target.nh.ip = "drop";
++        return target;
++    }
++
++    if (action != SAI_PACKET_ACTION_FORWARD)
++    {
++        target.id = MIRSW_TARGET_TRAP; // trap, log, ...: upstream programs nothing for these
++        target.nh.ip = "trap";
++        return target;
++    }
++
++    if (next_hop == SAI_NULL_OBJECT_ID)
++    {
++        target.id = MIRSW_TARGET_NONE; // forward without a next hop: upstream ignores it
++        target.nh.ip = "none";
++        return target;
++    }
++
++    target.id = next_hop;
++
++    switch (RealObjectIdManager::objectTypeQuery(next_hop))
++    {
++        case SAI_OBJECT_TYPE_NEXT_HOP:
++        case SAI_OBJECT_TYPE_NEXT_HOP_GROUP:
++            target.pseudo = false;
++            break;
++
++        case SAI_OBJECT_TYPE_ROUTER_INTERFACE:
++            target.nh.ip = "connected";
++            target.nh.rif = next_hop;
++            break;
++
++        case SAI_OBJECT_TYPE_PORT:
++            target.nh.ip = "cpu";
++            target.nh.rif = next_hop;
++            break;
++
++        default:
++            target.nh.ip = "other";
++            target.nh.rif = next_hop;
++            break;
++    }
++
++    return target;
++}
++
++void SwitchVpp::mirswEnsureTarget(
++        _In_ const MirswTarget &target)
++{
++    SWSS_LOG_ENTER();
++
++    if (target.pseudo)
++    {
++        fib_.addNextHop(target.id, target.nh); // Exists when there already is one: fine
++    }
++}
++
++void SwitchVpp::mirswReleaseTarget(
++        _In_ const MirswTarget &target)
++{
++    SWSS_LOG_ENTER();
++
++    if (target.pseudo)
++    {
++        fib_.removeNextHop(target.id); // InUse while another prefix uses it: kept
++    }
++}
++
++void SwitchVpp::mirswResolved(
++        _In_ mirsw::Oid id)
++{
++    SWSS_LOG_ENTER();
++
++    // Each replay logs itself (its attempt knows its request); one that fails stays out of
++    // the shadow tables and of VPP. Replays create no object others wait for, so there is
++    // nothing to resolve after them.
++    m_mirswQueue.resolved(id);
++}
++
++std::string SwitchVpp::mirswObjectText(
++        _In_ sai_object_type_t object_type,
++        _In_ const std::string &serializedObjectId)
++{
++    SWSS_LOG_ENTER();
++
++    if (object_type == SAI_OBJECT_TYPE_ROUTE_ENTRY)
++    {
++        return mirswRouteText(serializedObjectId);
++    }
++
++    return sai_serialize_object_type(object_type).substr(strlen("SAI_OBJECT_TYPE_")) + " " + serializedObjectId;
++}
++
++sai_status_t SwitchVpp::mirswUpstreamCall(
++        _In_ const char *op,
++        _In_ sai_object_type_t object_type,
++        _In_ const std::string &serializedObjectId,
++        _In_ const std::function<sai_status_t()> &dispatch)
++{
++    SWSS_LOG_ENTER();
++
++    MirswFlag upstream(m_mirswUpstream, true);
++
++    // a savepoint inside the request's transaction, or the transaction of a replay
++    TxnScope scope;
++
++    sai_status_t status = SAI_STATUS_FAILURE;
++
++    // An exception from upstream's handler is a failed request: caught here, so that the
++    // caller's undo of the shadow tables runs as for any other failure (before, it went
++    // past that undo, leaving fib_ ahead of VPP).
++    try
++    {
++        if (mirswFaultFileExists() &&
++            mirswFaultListed(std::string(op) + " " + mirswObjectText(object_type, serializedObjectId)))
++        {
++            throw std::runtime_error("injected fault (" + std::string(MIRSW_FAULT_PATH) + ")");
++        }
++
++        status = dispatch();
++    }
++    catch (const std::exception &e)
++    {
++        SWSS_LOG_ERROR("mirsw-semantic: upstream %s of %s threw: %s", op, serializedObjectId.c_str(), e.what());
++        status = SAI_STATUS_FAILURE;
++    }
++    catch (...)
++    {
++        SWSS_LOG_ERROR("mirsw-semantic: upstream %s of %s threw", op, serializedObjectId.c_str());
++        status = SAI_STATUS_FAILURE;
++    }
++
++    if (status == SAI_STATUS_SUCCESS)
++    {
++        scope.commit();
++    }
++    else if (scope.rollback() != SAI_STATUS_SUCCESS)
++    {
++        SWSS_LOG_ERROR("mirsw-semantic: incomplete VPP cleanup after failed %s of %s", op, serializedObjectId.c_str());
++    }
++
++    return status;
++}
++
++sai_status_t SwitchVpp::mirswUpstreamCreate(
++        _In_ const MirswObject &object)
++{
++    SWSS_LOG_ENTER();
++
++    return mirswUpstreamCall("create", object.type, object.id, [this, &object]()
++    {
++        return create_dispatch(object.type, object.id, object.switch_id, object.count(), object.data());
++    });
++}
++
++sai_status_t SwitchVpp::mirswUpstreamRemove(
++        _In_ sai_object_type_t object_type,
++        _In_ const std::string &serializedObjectId)
++{
++    SWSS_LOG_ENTER();
++
++    return mirswUpstreamCall("remove", object_type, serializedObjectId, [this, object_type, &serializedObjectId]()
++    {
++        return remove_dispatch(object_type, serializedObjectId);
++    });
++}
++
++sai_status_t SwitchVpp::mirswUpstreamSet(
++        _In_ sai_object_type_t object_type,
++        _In_ const std::string &serializedObjectId,
++        _In_ const sai_attribute_t* attr)
++{
++    SWSS_LOG_ENTER();
++
++    return mirswUpstreamCall("set", object_type, serializedObjectId, [this, object_type, &serializedObjectId, attr]()
++    {
++        return set_dispatch(object_type, serializedObjectId, attr);
++    });
++}
++
++sai_status_t SwitchVpp::mirswCreate(
++        _In_ sai_object_type_t object_type,
++        _In_ const std::string &serializedObjectId,
++        _In_ sai_object_id_t switch_id,
++        _In_ uint32_t attr_count,
++        _In_ const sai_attribute_t *attr_list)
++{
++    SWSS_LOG_ENTER();
++
++    std::lock_guard<std::recursive_mutex> lock(m_mirswMutex);
++
++    sai_status_t status = SAI_STATUS_FAILURE;
++
++    try
++    {
++        // a new TCAM size (mlab sai capacity) shows at the next request, even a remove
++        fib_.setCapacity(m_mirswCapacity.read());
++
++        auto object = std::make_shared<MirswObject>(object_type, serializedObjectId, switch_id, attr_count, attr_list);
++
++        if (object_type == SAI_OBJECT_TYPE_ROUTE_ENTRY)
++        {
++            const std::string key = "route:" + serializedObjectId;
++
++            if (m_mirswParked.count(key) != 0 || get_sai_object(object_type, serializedObjectId))
++            {
++                // created before (and maybe still parked): checked here, as a create with
++                // this key would replace the request parked under it
++                mirswLog("create", mirswRouteText(serializedObjectId), mirswResult(mirsw::Status::Exists));
++                status = SAI_STATUS_ITEM_ALREADY_EXISTS;
++            }
++            else
++            {
++                status = mirswCreateRoute(object, "create");
++            }
++        }
++        else if (object_type == SAI_OBJECT_TYPE_NEXT_HOP)
++        {
++            status = mirswCreateNextHop(object);
++        }
++        else if (object_type == SAI_OBJECT_TYPE_NEXT_HOP_GROUP)
++        {
++            status = mirswCreateGroup(object);
++        }
++        else
++        {
++            status = mirswCreateMember(object);
++        }
++    }
++    catch (const std::exception &e)
++    {
++        SWSS_LOG_ERROR("mirsw-semantic: create %s: %s", serializedObjectId.c_str(), e.what());
++        status = SAI_STATUS_FAILURE;
++    }
++    catch (...)
++    {
++        SWSS_LOG_ERROR("mirsw-semantic: create %s: unknown exception", serializedObjectId.c_str());
++        status = SAI_STATUS_FAILURE;
++    }
++
++    mirswChanged();
++
++    return status;
++}
++
++sai_status_t SwitchVpp::mirswRemove(
++        _In_ sai_object_type_t object_type,
++        _In_ const std::string &serializedObjectId)
++{
++    SWSS_LOG_ENTER();
++
++    std::lock_guard<std::recursive_mutex> lock(m_mirswMutex);
++
++    sai_status_t status = SAI_STATUS_FAILURE;
++
++    try
++    {
++        // a new TCAM size (mlab sai capacity) shows at the next request, even a remove
++        fib_.setCapacity(m_mirswCapacity.read());
++
++        if (object_type == SAI_OBJECT_TYPE_ROUTE_ENTRY)
++        {
++            status = mirswRemoveRoute(serializedObjectId);
++        }
++        else if (object_type == SAI_OBJECT_TYPE_NEXT_HOP)
++        {
++            status = mirswRemoveNextHop(serializedObjectId);
++        }
++        else if (object_type == SAI_OBJECT_TYPE_NEXT_HOP_GROUP)
++        {
++            status = mirswRemoveGroup(serializedObjectId);
++        }
++        else
++        {
++            status = mirswRemoveMember(serializedObjectId);
++        }
++    }
++    catch (const std::exception &e)
++    {
++        SWSS_LOG_ERROR("mirsw-semantic: remove %s: %s", serializedObjectId.c_str(), e.what());
++        status = SAI_STATUS_FAILURE;
++    }
++    catch (...)
++    {
++        SWSS_LOG_ERROR("mirsw-semantic: remove %s: unknown exception", serializedObjectId.c_str());
++        status = SAI_STATUS_FAILURE;
++    }
++
++    mirswChanged();
++
++    return status;
++}
++
++sai_status_t SwitchVpp::mirswSet(
++        _In_ sai_object_type_t object_type,
++        _In_ const std::string &serializedObjectId,
++        _In_ const sai_attribute_t* attr)
++{
++    SWSS_LOG_ENTER();
++
++    std::lock_guard<std::recursive_mutex> lock(m_mirswMutex);
++
++    sai_status_t status = SAI_STATUS_FAILURE;
++
++    try
++    {
++        // a new TCAM size (mlab sai capacity) shows at the next request, even a remove
++        fib_.setCapacity(m_mirswCapacity.read());
++
++        if (object_type == SAI_OBJECT_TYPE_ROUTE_ENTRY)
++        {
++            status = mirswSetRoute(serializedObjectId, attr);
++        }
++        else
++        {
++            const std::string text = mirswObjectText(object_type, serializedObjectId);
++
++            if (object_type == SAI_OBJECT_TYPE_NEXT_HOP &&
++                (attr->id == SAI_NEXT_HOP_ATTR_TYPE || attr->id == SAI_NEXT_HOP_ATTR_IP ||
++                 attr->id == SAI_NEXT_HOP_ATTR_ROUTER_INTERFACE_ID || attr->id == SAI_NEXT_HOP_ATTR_TUNNEL_ID))
++            {
++                // CREATE_ONLY in SAI, so sairedis's metadata check refuses it before here.
++                // Upstream would only restore the attribute, leaving VPP and the next-hop
++                // table at the old address: refused instead.
++                SWSS_LOG_ERROR("mirsw-semantic: set of a create-only attribute of %s", serializedObjectId.c_str());
++                mirswLog("set", text, mirswResult(mirsw::Status::Error));
++                status = SAI_STATUS_NOT_SUPPORTED;
++            }
++            else
++            {
++                // a group's or member's other attributes (e.g. a member's weight) are not
++                // part of the tables: upstream only, as before
++                status = mirswUpstreamSet(object_type, serializedObjectId, attr);
++                mirswLog("set", text, mirswResult(status == SAI_STATUS_SUCCESS ? mirsw::Status::Ok : mirsw::Status::Error));
++            }
++        }
++    }
++    catch (const std::exception &e)
++    {
++        SWSS_LOG_ERROR("mirsw-semantic: set %s: %s", serializedObjectId.c_str(), e.what());
++        status = SAI_STATUS_FAILURE;
++    }
++    catch (...)
++    {
++        SWSS_LOG_ERROR("mirsw-semantic: set %s: unknown exception", serializedObjectId.c_str());
++        status = SAI_STATUS_FAILURE;
++    }
++
++    mirswChanged();
++
++    return status;
++}
++
++sai_status_t SwitchVpp::mirswCreateRoute(
++        _In_ std::shared_ptr<MirswObject> route,
++        _In_ const char *op)
++{
++    SWSS_LOG_ENTER();
++
++    const std::string key = "route:" + route->id;
++    const std::string text = mirswRouteText(route->id);
++    const std::string first = op;
++    auto upstreamStatus = std::make_shared<sai_status_t>(SAI_STATUS_SUCCESS);
++    auto replay = std::make_shared<bool>(false);
++
++    mirsw::Request request;
++    request.seq = ++m_mirswSeq;
++    request.kind = "create ROUTE_ENTRY";
++    request.key = key;
++    auto attempt = [this, route, key, text, first, upstreamStatus, replay]() -> mirsw::Result
++    {
++        SaiCachedObject cached(this, SAI_OBJECT_TYPE_ROUTE_ENTRY, route->id, route->count(), route->data());
++        const MirswTarget target = mirswRouteTarget(cached);
++        const mirsw::Prefix prefix = mirswPrefix(route->id);
++
++        fib_.setCapacity(m_mirswCapacity.read());
++        mirswEnsureTarget(target);
++
++        mirsw::Result result = fib_.addPrefix(prefix, target.id);
++
++        if (result.status == mirsw::Status::Ok)
++        {
++            sai_status_t status = mirswUpstreamCreate(*route);
++
++            if (status != SAI_STATUS_SUCCESS)
++            {
++                // out of the shadow tables, as upstream left it out of VPP
++                fib_.removePrefix(prefix);
++                *upstreamStatus = status;
++                result = mirswResult(mirsw::Status::Error);
++                SWSS_LOG_ERROR("mirsw-semantic: %s %s: upstream failed, status %d",
++                        *replay ? "replay create" : first.c_str(), text.c_str(), status);
++            }
++        }
++
++        if (result.status != mirsw::Status::Ok)
++        {
++            mirswReleaseTarget(target);
++        }
++
++        if (result.status == mirsw::Status::MissingDependency)
++        {
++            m_mirswParked[key] = route;
++        }
++        else
++        {
++            m_mirswParked.erase(key);
++        }
++
++        mirswLog(*replay ? "replay create" : first, text, result);
++        *replay = true;
++        return result;
++    };
++
++    // A throw from the attempt (upstream's are caught in mirswUpstreamCall) fails the
++    // request. In a replay the queue forgets it, so it must not stay in m_mirswParked; in
++    // the first attempt the queue is left as it was, and so is m_mirswParked.
++    request.attempt = [this, attempt, key, text, first, replay]() -> mirsw::Result
++    {
++        try
++        {
++            return attempt();
++        }
++        catch (...)
++        {
++            if (*replay)
++            {
++                m_mirswParked.erase(key);
++            }
++            mirswLog(*replay ? "replay create" : first, text, mirswResult(mirsw::Status::Error));
++            *replay = true;
++            throw;
++        }
++    };
++
++    const mirsw::Result outcome = m_mirswQueue.submit(std::move(request));
++
++    if (outcome.status == mirsw::Status::Error)
++    {
++        return *upstreamStatus != SAI_STATUS_SUCCESS ? *upstreamStatus : SAI_STATUS_FAILURE;
++    }
++
++    return mirswStatus(outcome.status);
++}
++
++sai_status_t SwitchVpp::mirswRemoveRoute(
++        _In_ const std::string &serializedObjectId)
++{
++    SWSS_LOG_ENTER();
++
++    const std::string key = "route:" + serializedObjectId;
++    const std::string text = mirswRouteText(serializedObjectId);
++
++    auto parked = m_mirswParked.find(key);
++    if (parked != m_mirswParked.end())
++    {
++        // never got past the queue: dropping the create is the whole remove
++        m_mirswQueue.cancel(key);
++        m_mirswParked.erase(parked);
++        mirswLog("remove parked", text, mirswResult(mirsw::Status::Ok));
++        return SAI_STATUS_SUCCESS;
++    }
++
++    m_mirswQueue.cancel(key); // a set still waiting for its next hop goes with the route
++
++    auto db = get_sai_object(SAI_OBJECT_TYPE_ROUTE_ENTRY, serializedObjectId);
++    MirswTarget target;
++    if (db)
++    {
++        target = mirswRouteTarget(*db);
++    }
++
++    const mirsw::Prefix prefix = mirswPrefix(serializedObjectId);
++    mirsw::Result result = fib_.removePrefix(prefix);
++
++    if (result.status != mirsw::Status::Ok)
++    {
++        mirswLog("remove", text, result);
++        return mirswStatus(result.status);
++    }
++
++    sai_status_t status = mirswUpstreamRemove(SAI_OBJECT_TYPE_ROUTE_ENTRY, serializedObjectId);
++
++    if (status != SAI_STATUS_SUCCESS)
++    {
++        SWSS_LOG_ERROR("mirsw-semantic: remove %s: upstream failed, status %d", text.c_str(), status);
++
++        if (db)
++        {
++            // back in the tables, even if the capacity was lowered below their use meanwhile
++            const size_t capacity = fib_.capacity();
++            fib_.setCapacity(std::max(capacity, fib_.used() + 1));
++            mirswEnsureTarget(target);
++            fib_.addPrefix(prefix, target.id);
++            fib_.setCapacity(capacity);
++        }
++
++        mirswLog("remove", text, mirswResult(mirsw::Status::Error));
++        return status;
++    }
++
++    mirswReleaseTarget(target);
++    mirswLog("remove", text, result);
++    return SAI_STATUS_SUCCESS;
++}
++
++sai_status_t SwitchVpp::mirswSetRoute(
++        _In_ const std::string &serializedObjectId,
++        _In_ const sai_attribute_t* attr)
++{
++    SWSS_LOG_ENTER();
++
++    const std::string key = "route:" + serializedObjectId;
++    const std::string text = mirswRouteText(serializedObjectId);
++
++    auto parked = m_mirswParked.find(key);
++    if (parked != m_mirswParked.end())
++    {
++        // still waiting to be created: the set changes the create, which is tried again
++        // (and replaces the parked one)
++        auto route = std::make_shared<MirswObject>(*parked->second);
++        route->set(attr);
++        return mirswCreateRoute(route, "set");
++    }
++
++    if (attr->id != SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION && attr->id != SAI_ROUTE_ENTRY_ATTR_NEXT_HOP_ID)
++    {
++        // a counter, metadata, ...: not part of the tables, upstream only
++        sai_status_t status = mirswUpstreamSet(SAI_OBJECT_TYPE_ROUTE_ENTRY, serializedObjectId, attr);
++        mirswLog("set", text, mirswResult(status == SAI_STATUS_SUCCESS ? mirsw::Status::Ok : mirsw::Status::Error));
++        return status;
++    }
++
++    auto wrap = std::make_shared<SaiAttrWrap>(SAI_OBJECT_TYPE_ROUTE_ENTRY, attr);
++    auto upstreamStatus = std::make_shared<sai_status_t>(SAI_STATUS_SUCCESS);
++    auto replay = std::make_shared<bool>(false);
++    const std::string id = serializedObjectId;
++
++    mirsw::Request request;
++    request.seq = ++m_mirswSeq;
++    request.kind = "set ROUTE_ENTRY";
++    request.key = key;
++    request.attempt = [this, id, text, wrap, upstreamStatus, replay]() -> mirsw::Result
++    {
++        const char *op = *replay ? "replay set" : "set";
++        *replay = true;
++
++        auto db = get_sai_object(SAI_OBJECT_TYPE_ROUTE_ENTRY, id);
++        if (!db)
++        {
++            mirsw::Result result = mirswResult(mirsw::Status::NotFound);
++            mirswLog(op, text, result);
++            return result;
++        }
++
++        const MirswTarget before = mirswRouteTarget(*db);
++        SaiModDBObject modified(this, SAI_OBJECT_TYPE_ROUTE_ENTRY, id, 1, wrap->getAttr());
++        const MirswTarget after = mirswRouteTarget(modified);
++        const mirsw::Prefix prefix = mirswPrefix(id);
++
++        mirswEnsureTarget(after);
++
++        mirsw::Result result = fib_.setPrefix(prefix, after.id);
++
++        if (result.status == mirsw::Status::Ok)
++        {
++            sai_status_t status = mirswUpstreamSet(SAI_OBJECT_TYPE_ROUTE_ENTRY, id, wrap->getAttr());
++
++            if (status != SAI_STATUS_SUCCESS)
++            {
++                fib_.setPrefix(prefix, before.id);
++                *upstreamStatus = status;
++                result = mirswResult(mirsw::Status::Error);
++                SWSS_LOG_ERROR("mirsw-semantic: %s %s: upstream failed, status %d", op, text.c_str(), status);
++            }
++        }
++
++        mirswReleaseTarget(result.status == mirsw::Status::Ok ? before : after);
++        mirswLog(op, text, result);
++        return result;
++    };
++
++    const mirsw::Result outcome = m_mirswQueue.submit(std::move(request));
++
++    if (outcome.status == mirsw::Status::Error)
++    {
++        return *upstreamStatus != SAI_STATUS_SUCCESS ? *upstreamStatus : SAI_STATUS_FAILURE;
++    }
++
++    return mirswStatus(outcome.status);
++}
++
++sai_status_t SwitchVpp::mirswCreateNextHop(
++        _In_ std::shared_ptr<MirswObject> nh)
++{
++    SWSS_LOG_ENTER();
++
++    const mirsw::Oid oid = mirswOid(nh->id);
++    const std::string text = "NEXT_HOP " + nh->id;
++
++    SaiCachedObject cached(this, SAI_OBJECT_TYPE_NEXT_HOP, nh->id, nh->count(), nh->data());
++    mirsw::Result result = fib_.addNextHop(oid, mirswNextHop(cached));
++
++    if (result.status != mirsw::Status::Ok)
++    {
++        mirswLog("create", text, result);
++        return mirswStatus(result.status);
++    }
++
++    sai_status_t status = mirswUpstreamCreate(*nh);
++
++    if (status != SAI_STATUS_SUCCESS)
++    {
++        fib_.removeNextHop(oid);
++        mirswLog("create", text, mirswResult(mirsw::Status::Error));
++        return status;
++    }
++
++    mirswLog("create", text, result);
++    mirswResolved(oid);
++    return SAI_STATUS_SUCCESS;
++}
++
++sai_status_t SwitchVpp::mirswRemoveNextHop(
++        _In_ const std::string &serializedObjectId)
++{
++    SWSS_LOG_ENTER();
++
++    const mirsw::Oid oid = mirswOid(serializedObjectId);
++    const std::string text = "NEXT_HOP " + serializedObjectId;
++
++    auto db = get_sai_object(SAI_OBJECT_TYPE_NEXT_HOP, serializedObjectId);
++    mirsw::NextHop saved;
++    if (db)
++    {
++        saved = mirswNextHop(*db);
++    }
++
++    mirsw::Result result = fib_.removeNextHop(oid);
++
++    if (result.status != mirsw::Status::Ok)
++    {
++        mirswLog("remove", text, result);
++        return mirswStatus(result.status);
++    }
++
++    sai_status_t status = mirswUpstreamRemove(SAI_OBJECT_TYPE_NEXT_HOP, serializedObjectId);
++
++    if (status != SAI_STATUS_SUCCESS)
++    {
++        fib_.addNextHop(oid, saved);
++        mirswLog("remove", text, mirswResult(mirsw::Status::Error));
++        return status;
++    }
++
++    mirswLog("remove", text, result);
++    return SAI_STATUS_SUCCESS;
++}
++
++sai_status_t SwitchVpp::mirswCreateGroup(
++        _In_ std::shared_ptr<MirswObject> group)
++{
++    SWSS_LOG_ENTER();
++
++    const mirsw::Oid oid = mirswOid(group->id);
++    const std::string text = "NEXT_HOP_GROUP " + group->id;
++
++    mirsw::Result result = fib_.addGroup(oid);
++
++    if (result.status != mirsw::Status::Ok)
++    {
++        mirswLog("create", text, result);
++        return mirswStatus(result.status);
++    }
++
++    sai_status_t status = mirswUpstreamCreate(*group);
++
++    if (status != SAI_STATUS_SUCCESS)
++    {
++        fib_.removeGroup(oid);
++        mirswLog("create", text, mirswResult(mirsw::Status::Error));
++        return status;
++    }
++
++    mirswLog("create", text, result);
++    mirswResolved(oid);
++    return SAI_STATUS_SUCCESS;
++}
++
++sai_status_t SwitchVpp::mirswRemoveGroup(
++        _In_ const std::string &serializedObjectId)
++{
++    SWSS_LOG_ENTER();
++
++    const mirsw::Oid oid = mirswOid(serializedObjectId);
++    const std::string text = "NEXT_HOP_GROUP " + serializedObjectId;
++
++    mirsw::Result result = fib_.removeGroup(oid);
++
++    if (result.status != mirsw::Status::Ok)
++    {
++        mirswLog("remove", text, result);
++        return mirswStatus(result.status);
++    }
++
++    sai_status_t status = mirswUpstreamRemove(SAI_OBJECT_TYPE_NEXT_HOP_GROUP, serializedObjectId);
++
++    if (status != SAI_STATUS_SUCCESS)
++    {
++        fib_.addGroup(oid); // it had no members, or the shadow remove would have been InUse
++        mirswLog("remove", text, mirswResult(mirsw::Status::Error));
++        return status;
++    }
++
++    mirswLog("remove", text, result);
++    return SAI_STATUS_SUCCESS;
++}
++
++sai_status_t SwitchVpp::mirswCreateMember(
++        _In_ std::shared_ptr<MirswObject> member)
++{
++    SWSS_LOG_ENTER();
++
++    const std::string key = "member:" + member->id;
++    const std::string text = "NEXT_HOP_GROUP_MEMBER " + member->id;
++
++    if (m_mirswParked.count(key) != 0)
++    {
++        mirswLog("create", text, mirswResult(mirsw::Status::Exists));
++        return SAI_STATUS_ITEM_ALREADY_EXISTS;
++    }
++
++    SaiCachedObject cached(this, SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER, member->id, member->count(), member->data());
++    sai_object_id_t group = SAI_NULL_OBJECT_ID;
++    sai_object_id_t nh = SAI_NULL_OBJECT_ID;
++    if (!mirswOidAttr(cached, SAI_NEXT_HOP_GROUP_MEMBER_ATTR_NEXT_HOP_GROUP_ID, group) ||
++        !mirswOidAttr(cached, SAI_NEXT_HOP_GROUP_MEMBER_ATTR_NEXT_HOP_ID, nh))
++    {
++        mirswLog("create", text, mirswResult(mirsw::Status::Error));
++        return SAI_STATUS_MANDATORY_ATTRIBUTE_MISSING;
++    }
++
++    const mirsw::Oid oid = mirswOid(member->id);
++    auto upstreamStatus = std::make_shared<sai_status_t>(SAI_STATUS_SUCCESS);
++    auto replay = std::make_shared<bool>(false);
++
++    mirsw::Request request;
++    request.seq = ++m_mirswSeq;
++    request.kind = "create NEXT_HOP_GROUP_MEMBER";
++    request.key = key;
++    auto attempt = [this, member, key, text, oid, group, nh, upstreamStatus, replay]() -> mirsw::Result
++    {
++        mirsw::Result result = fib_.addGroupMember(group, oid, nh);
++
++        if (result.status == mirsw::Status::Ok)
++        {
++            // upstream adds the member's path to every route using the group: the Replace ops
++            sai_status_t status = mirswUpstreamCreate(*member);
++
++            if (status != SAI_STATUS_SUCCESS)
++            {
++                fib_.removeGroupMember(group, oid);
++                *upstreamStatus = status;
++                result = mirswResult(mirsw::Status::Error);
++                SWSS_LOG_ERROR("mirsw-semantic: create %s: upstream failed, status %d", text.c_str(), status);
++            }
++        }
++
++        if (result.status == mirsw::Status::MissingDependency)
++        {
++            m_mirswParked[key] = member;
++        }
++        else
++        {
++            m_mirswParked.erase(key);
++        }
++
++        mirswLog(*replay ? "replay create" : "create", text, result);
++        *replay = true;
++        return result;
++    };
++
++    // as for routes: a throw in a replay must not leave the key in m_mirswParked
++    request.attempt = [this, attempt, key, text, replay]() -> mirsw::Result
++    {
++        try
++        {
++            return attempt();
++        }
++        catch (...)
++        {
++            if (*replay)
++            {
++                m_mirswParked.erase(key);
++            }
++            mirswLog(*replay ? "replay create" : "create", text, mirswResult(mirsw::Status::Error));
++            *replay = true;
++            throw;
++        }
++    };
++
++    const mirsw::Result outcome = m_mirswQueue.submit(std::move(request));
++
++    if (outcome.status == mirsw::Status::Error)
++    {
++        return *upstreamStatus != SAI_STATUS_SUCCESS ? *upstreamStatus : SAI_STATUS_FAILURE;
++    }
++
++    return mirswStatus(outcome.status);
++}
++
++sai_status_t SwitchVpp::mirswRemoveMember(
++        _In_ const std::string &serializedObjectId)
++{
++    SWSS_LOG_ENTER();
++
++    const std::string key = "member:" + serializedObjectId;
++    const std::string text = "NEXT_HOP_GROUP_MEMBER " + serializedObjectId;
++
++    auto parked = m_mirswParked.find(key);
++    if (parked != m_mirswParked.end())
++    {
++        m_mirswQueue.cancel(key);
++        m_mirswParked.erase(parked);
++        mirswLog("remove parked", text, mirswResult(mirsw::Status::Ok));
++        return SAI_STATUS_SUCCESS;
++    }
++
++    auto db = get_sai_object(SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER, serializedObjectId);
++    sai_object_id_t group = SAI_NULL_OBJECT_ID;
++    sai_object_id_t nh = SAI_NULL_OBJECT_ID;
++
++    if (!db ||
++        !mirswOidAttr(*db, SAI_NEXT_HOP_GROUP_MEMBER_ATTR_NEXT_HOP_GROUP_ID, group) ||
++        !mirswOidAttr(*db, SAI_NEXT_HOP_GROUP_MEMBER_ATTR_NEXT_HOP_ID, nh))
++    {
++        // Not in the tables. Upstream answers SUCCESS for a member it no longer has (its
++        // remove is idempotent); that answer is kept.
++        mirswLog("remove", text, mirswResult(mirsw::Status::NotFound));
++        return mirswUpstreamRemove(SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER, serializedObjectId);
++    }
++
++    const mirsw::Oid oid = mirswOid(serializedObjectId);
++    mirsw::Result result = fib_.removeGroupMember(group, oid);
++
++    if (result.status != mirsw::Status::Ok)
++    {
++        mirswLog("remove", text, result);
++        return mirswStatus(result.status);
++    }
++
++    // upstream removes the member's path from every route using the group: the Replace ops
++    sai_status_t status = mirswUpstreamRemove(SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER, serializedObjectId);
++
++    if (status != SAI_STATUS_SUCCESS)
++    {
++        fib_.addGroupMember(group, oid, nh);
++        mirswLog("remove", text, mirswResult(mirsw::Status::Error));
++        return status;
++    }
++
++    mirswLog("remove", text, result);
++    return SAI_STATUS_SUCCESS;
++}
