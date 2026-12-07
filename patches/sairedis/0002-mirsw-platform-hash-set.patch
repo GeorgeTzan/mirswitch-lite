@@ -1,0 +1,573 @@
+mirsw: the platform's ECMP hash set (eVPP) and the SAI hash attributes
+
+Part of mirswitch-lite (NSDI '26 MirSwitch §3.4; docs/ecmp-hash.md sections 5,
+6 and 8). At switch create (initialize_default_objects), SAI-VPP reads the platform name
+from /etc/mirswitch/platform (the image's ONIE step writes it from the EEPROM), looks up its
+hash set in /usr/share/mirswitch/hash-sets.json and gives it to eVPP for FIB table 0; each
+VRF table gets it when vpp_add_ip_vrf creates the table. Log lines: "mirsw-hash: platform
+<p> algo <a> seed <s>", or "mirsw-hash: no hash set for <x>, using VPP default (<why>)",
+in which case every table is set to `algo none` (upstream VPP's hash).
+
+SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_SEED and _ALGORITHM replace the seed or the algorithm on
+every table (all or none), then are cached by set_internal as before; the platform set is
+cached too, so a get returns what is in effect. Algorithms other than CRC (crc32c) and
+CRC_CCITT (crc16_ccitt) are refused with SAI_STATUS_NOT_SUPPORTED. Without a platform set
+the seed keeps upstream's router-id path (vpp_ip_flow_hash_router_id_set) and the algorithm
+is only cached, as upstream does.
+
+eVPP is reached through its CLI, `set mirsw flow-hash table <id> algo ... seed ... fields
+...`, sent over SAI-VPP's existing binary API connection with vlib's cli_inband message
+(vpp_cli_inband, new in SaiVppXlate.c). The CLI calls the same mirsw_hash_set as eVPP's
+binary API message mirsw_flow_hash_set; that message is not used because libsaivs is built
+against the stock vpp-dev, which has no mirsw_hash.api headers. A set command's output is
+its error, so any output fails the call.
+
+The decisions (hash-set file validation, which algorithm a SAI value means, the all-or-none
+replace with rollback) are mirsw::HashTables' in MirswHash.{h,cpp}, which build-mir.sh copies
+from mirswitch/semantic like the other semantic sources and which is unit-tested there
+(tests/MirswHashTest.cpp, test-semantic.sh); SwitchVppHash.cpp gives it the tables and VPP.
+
+Only the hash path: the VLANIF work gets its own patch.
+
+diff --git a/vslib/Makefile.am b/vslib/Makefile.am
+index dc05a727..e5befe6f 100644
+--- a/vslib/Makefile.am
++++ b/vslib/Makefile.am
+@@ -108,6 +108,8 @@ libSaiVS_a_SOURCES +=\
+ 					  vpp/VppTransaction.cpp \
+ 					  vpp/SaiVppLog.cpp \
+ 					  vpp/SwitchVppSemantic.cpp \
++					  vpp/SwitchVppHash.cpp \
++					  vpp/MirswHash.cpp \
+ 					  vpp/ShadowFib.cpp \
+ 					  vpp/PendingQueue.cpp \
+ 					  vpp/OpPlan.cpp \
+diff --git a/vslib/vpp/SwitchVpp.cpp b/vslib/vpp/SwitchVpp.cpp
+index 8dc295b4..ae52195e 100644
+--- a/vslib/vpp/SwitchVpp.cpp
++++ b/vslib/vpp/SwitchVpp.cpp
+@@ -2897,8 +2897,23 @@ sai_status_t SwitchVpp::set_dispatch(
+                     }
+                     break;
+                 }
++            case SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_ALGORITHM:
++                {
++                    // mirsw: the platform hash set's algorithm on every table
++                    // (SwitchVppHash.cpp); cached by set_internal() below.
++                    CHECK_STATUS(mirswHashSetAlgorithm(attr->value.s32));
++                    break;
++                }
+             case SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_SEED:
+                 {
++                    sai_status_t mirsw_status = SAI_STATUS_SUCCESS;
++                    if (mirswHashSetSeed(attr->value.u32, mirsw_status))
++                    {
++                        // mirsw: the platform hash set's seed on every table
++                        // (SwitchVppHash.cpp); cached by set_internal() below.
++                        CHECK_STATUS(mirsw_status);
++                        break;
++                    }
+                     // VPP mixes a global "router id" into the IPv4/IPv6 ECMP
+                     // flow hash (ip4_inlines.h / ip6_inlines.h). Map the SAI
+                     // ECMP hash seed onto it so that changing the seed
+@@ -3745,6 +3760,9 @@ sai_status_t SwitchVpp::initialize_default_objects(
+ 
+     CHECK_STATUS(initialize_voq_switch_objects(attr_count, attr_list));
+ 
++    // mirsw: the platform's ECMP hash set on table 0 (SwitchVppHash.cpp)
++    CHECK_STATUS(mirswHashInit());
++
+     return SAI_STATUS_SUCCESS;
+ }
+ 
+@@ -3817,14 +3835,21 @@ sai_status_t SwitchVpp::querySwitchHashAlgorithmCapability(
+ {
+     SWSS_LOG_ENTER();
+ 
+-    if (enum_values_capability->count < 1)
++    // mirsw: with a platform hash set, eVPP also does CRC-16/CCITT (spec section 5)
++    const uint32_t n = m_mirswHash.current().active ? 2 : 1;
++
++    if (enum_values_capability->count < n)
+     {
+-        enum_values_capability->count = 1;
++        enum_values_capability->count = n;
+         return SAI_STATUS_BUFFER_OVERFLOW;
+     }
+ 
+-    enum_values_capability->count = 1;
++    enum_values_capability->count = n;
+     enum_values_capability->list[0] = SAI_HASH_ALGORITHM_CRC;
++    if (n == 2)
++    {
++        enum_values_capability->list[1] = SAI_HASH_ALGORITHM_CRC_CCITT;
++    }
+ 
+     return SAI_STATUS_SUCCESS;
+ }
+diff --git a/vslib/vpp/SwitchVpp.h b/vslib/vpp/SwitchVpp.h
+index 74a1ae93..fef477a5 100644
+--- a/vslib/vpp/SwitchVpp.h
++++ b/vslib/vpp/SwitchVpp.h
+@@ -25,6 +25,7 @@
+ #include "ShadowFib.h"
+ #include "PendingQueue.h"
+ #include "Introspect.h"
++#include "MirswHash.h"
+ 
+ #include "vppxlate/SaiVppXlate.h"
+ #include "vppxlate/SaiRouteStats.h"
+@@ -2566,6 +2567,52 @@ namespace saivs
+             // true while upstream's handler runs for a request the adaptor accepted
+             bool m_mirswUpstream = false;
+ 
++        private: // mirsw platform hash set (patches/sairedis/0002), SwitchVppHash.cpp
++
++            /*
++             * The ECMP hash set of the switch's platform (docs/ecmp-hash.md section
++             * 6), from /etc/mirswitch/platform and /usr/share/mirswitch/hash-sets.json at
++             * switch create. eVPP (patches/vpp) gets it per FIB table through the VPP CLI
++             * `set mirsw flow-hash` (vpp_cli_inband), for table 0 at switch create and for
++             * each VRF table when it is created. SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_SEED and
++             * _ALGORITHM replace its seed or algorithm on every table (spec section 5).
++             * Without a set (unknown platform, no file) every table stays at `algo none`,
++             * upstream VPP's hash, and the seed attribute keeps upstream's router-id path.
++             */
++            // the decisions are mirsw::HashTables' (MirswHash.{h,cpp}, unit-tested); this
++            // class gives it the tables and the VPP call
++            mirsw::HashTables m_mirswHash{[this](uint32_t table, const mirsw::HashSet &hs, std::string &error)
++                {
++                    return mirswHashApply(table, hs, error);
++                }};
++
++            bool m_mirswHashReady = false;  // mirswHashInit ran
++
++            sai_status_t mirswHashInit();
++
++            std::set<uint32_t> mirswHashTables() const;
++
++            bool mirswHashApply(
++                    _In_ uint32_t table_id,
++                    _In_ const mirsw::HashSet &hs,
++                    _Out_ std::string &error);
++
++            // NOT_SUPPORTED for an algorithm other than CRC / CRC_CCITT (spec 5)
++            sai_status_t mirswHashSetAlgorithm(
++                    _In_ int32_t algorithm);
++
++            // false: no platform set, the caller keeps upstream's router-id path
++            bool mirswHashSetSeed(
++                    _In_ uint32_t seed,
++                    _Out_ sai_status_t &status);
++
++            void mirswHashVrfCreated(
++                    _In_ uint32_t vrf_id);
++
++            // the set's seed and algorithm as the switch's cached attributes, so that a
++            // get returns what is in effect; overwrites any create-time values (spec 5)
++            void mirswHashCache();
++
+             // last: its writer thread reads the members above until it is destroyed
+             std::unique_ptr<mirsw::Introspect> m_mirswIntrospect;
+     };
+diff --git a/vslib/vpp/SwitchVppHash.cpp b/vslib/vpp/SwitchVppHash.cpp
+new file mode 100644
+index 00000000..aa033da2
+--- /dev/null
++++ b/vslib/vpp/SwitchVppHash.cpp
+@@ -0,0 +1,284 @@
++/*
++ * mirswitch-lite: the platform's ECMP hash set, loaded by SAI-VPP (eVPP).
++ *
++ * docs/ecmp-hash.md is the ground truth: section 6 gives each MirLab platform a hash
++ * set (algorithm, seed, key fields), section 8 the file that carries them
++ * (/usr/share/mirswitch/hash-sets.json), section 5 the SAI overrides. eVPP
++ * (patches/vpp/0001) picks the ECMP member with a set per FIB table; this file tells it
++ * which one:
++ *   - at switch create, the platform named in /etc/mirswitch/platform (written by the
++ *     image's ONIE step from the EEPROM) is looked up and its set goes on table 0;
++ *   - each VRF table gets it when SAI-VPP creates the table (vpp_add_ip_vrf);
++ *   - SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_SEED / _ALGORITHM replace the seed or the
++ *     algorithm on every table, and are cached for get like any switch attribute.
++ * No platform, no file entry or an invalid file: every table gets `algo none` (upstream
++ * VPP's hash), loudly, and the seed attribute keeps upstream's router-id path.
++ *
++ * The decisions (the file's validation, which algorithm a SAI value means, all-or-none
++ * replace with rollback) are mirsw::HashTables' (MirswHash.{h,cpp}, unit-tested by
++ * mirswitch/semantic/tests/MirswHashTest.cpp); this file gives it the tables and VPP.
++ *
++ * The set reaches VPP as the VPP CLI command `set mirsw flow-hash ...`, sent over the binary
++ * API connection SAI-VPP already has (vlib's cli_inband, vpp_cli_inband in SaiVppXlate.c).
++ * The CLI and eVPP's binary API message mirsw_flow_hash_set call the same function
++ * (mirsw_hash_set) in VPP. The message itself is not used: libsaivs is built against the
++ * stock vpp-dev, which has no mirsw_hash.api headers.
++ */
++
++#include "SwitchVpp.h"
++
++#include "meta/sai_serialize.h"
++
++#include "swss/logger.h"
++
++#include <cctype>
++#include <fstream>
++#include <set>
++#include <sstream>
++#include <stdexcept>
++#include <string>
++
++using namespace saivs;
++
++namespace
++{
++    const char *const MIRSW_PLATFORM_FILE = "/etc/mirswitch/platform";
++    const char *const MIRSW_HASH_SETS_FILE = "/usr/share/mirswitch/hash-sets.json";
++
++    std::string mirswTrim(
++            _In_ const std::string &s)
++    {
++        SWSS_LOG_ENTER();
++
++        size_t b = 0, e = s.size();
++        while (b < e && std::isspace(static_cast<unsigned char>(s[b]))) b++;
++        while (e > b && std::isspace(static_cast<unsigned char>(s[e - 1]))) e--;
++        return s.substr(b, e - b);
++    }
++
++    // false: the file cannot be read
++    bool mirswReadFile(
++            _In_ const char *path,
++            _Out_ std::string &text)
++    {
++        SWSS_LOG_ENTER();
++
++        std::ifstream f(path);
++        if (!f)
++        {
++            return false;
++        }
++        std::stringstream ss;
++        ss << f.rdbuf();
++        text = ss.str();
++        return true;
++    }
++}
++
++std::set<uint32_t> SwitchVpp::mirswHashTables() const
++{
++    SWSS_LOG_ENTER();
++
++    std::set<uint32_t> tables{0};
++
++    for (const auto &kv : vrf_objMap)
++    {
++        if (kv.second != nullptr)
++        {
++            tables.insert(kv.second->m_vrf_id);
++        }
++    }
++
++    return tables;
++}
++
++bool SwitchVpp::mirswHashApply(
++        _In_ uint32_t table_id,
++        _In_ const mirsw::HashSet &hs,
++        _Out_ std::string &error)
++{
++    SWSS_LOG_ENTER();
++
++    // no ip4|ip6: both protocols' table, all or nothing (eVPP checks both first)
++    const std::string cmd = mirsw::hashSetCommand(table_id, hs);
++
++    char reply[1024] = {0};
++    int rc = vpp_cli_inband(cmd.c_str(), reply, sizeof(reply));
++    std::string out = mirswTrim(reply);
++
++    if (rc != 0 || !out.empty())
++    {
++        error = "`" + cmd + "`: rc " + std::to_string(rc) + (out.empty() ? std::string() : ", " + out);
++        return false;
++    }
++
++    SWSS_LOG_INFO("mirsw-hash: %s", cmd.c_str());
++    return true;
++}
++
++sai_status_t SwitchVpp::mirswHashInit()
++{
++    SWSS_LOG_ENTER();
++
++    m_mirswHash.reset(mirsw::HashSet());
++    m_mirswHashReady = true;
++
++    std::string platform;
++    if (mirswReadFile(MIRSW_PLATFORM_FILE, platform))
++    {
++        platform = mirswTrim(platform);
++    }
++
++    mirsw::HashSet hs;
++    std::string why;
++
++    if (platform.empty())
++    {
++        why = std::string("no platform in ") + MIRSW_PLATFORM_FILE;
++    }
++    else
++    {
++        std::string json;
++        try
++        {
++            if (!mirswReadFile(MIRSW_HASH_SETS_FILE, json))
++            {
++                throw std::runtime_error("cannot read it");
++            }
++            hs = mirsw::hashSetFor(json, platform);  // spec 8: throws if any entry is invalid
++            if (!hs.active)
++            {
++                why = "no entry in " + std::string(MIRSW_HASH_SETS_FILE);
++            }
++        }
++        catch (const std::exception &e)
++        {
++            SWSS_LOG_ERROR("mirsw-hash: %s is invalid: %s", MIRSW_HASH_SETS_FILE, e.what());
++            hs = mirsw::HashSet();
++            why = std::string("invalid ") + MIRSW_HASH_SETS_FILE;
++        }
++    }
++
++    std::string error;
++
++    if (hs.active)
++    {
++        if (mirswHashApply(0, hs, error))
++        {
++            m_mirswHash.reset(hs);
++            SWSS_LOG_NOTICE("mirsw-hash: platform %s algo %s seed 0x%x",
++                    platform.c_str(), hs.algo.c_str(), hs.seed);
++            mirswHashCache();
++            return SAI_STATUS_SUCCESS;
++        }
++        SWSS_LOG_ERROR("mirsw-hash: table 0: %s", error.c_str());
++        why = "VPP refused it";
++    }
++
++    SWSS_LOG_WARN("mirsw-hash: no hash set for %s, using VPP default (%s)",
++            platform.empty() ? "(no platform)" : platform.c_str(), why.c_str());
++
++    // a syncd started again on a running VPP must not keep the earlier syncd's set
++    if (!mirswHashApply(0, mirsw::HashSet(), error))
++    {
++        SWSS_LOG_ERROR("mirsw-hash: table 0: %s", error.c_str());
++    }
++
++    return SAI_STATUS_SUCCESS;
++}
++
++void SwitchVpp::mirswHashCache()
++{
++    SWSS_LOG_ENTER();
++
++    // so that a get returns the set in effect (spec 5), as after a set; this overwrites
++    // whatever seed or algorithm the create request carried, which the set replaced
++    const mirsw::HashSet &hs = m_mirswHash.current();
++    const std::string sid = sai_serialize_object_id(m_switch_id);
++    sai_attribute_t attr;
++
++    attr.id = SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_SEED;
++    attr.value.u32 = hs.seed;
++    set_internal(SAI_OBJECT_TYPE_SWITCH, sid, &attr);
++
++    attr.id = SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_ALGORITHM;
++    attr.value.s32 = hs.algo == "crc16_ccitt" ? SAI_HASH_ALGORITHM_CRC_CCITT : SAI_HASH_ALGORITHM_CRC;
++    set_internal(SAI_OBJECT_TYPE_SWITCH, sid, &attr);
++}
++
++bool SwitchVpp::mirswHashSetSeed(
++        _In_ uint32_t seed,
++        _Out_ sai_status_t &status)
++{
++    SWSS_LOG_ENTER();
++
++    std::string log;
++    mirsw::HashResult r = m_mirswHash.setSeed(seed, mirswHashTables(), log);
++
++    status = SAI_STATUS_SUCCESS;
++
++    switch (r)
++    {
++        case mirsw::HashResult::NoSet:
++            return false;
++        case mirsw::HashResult::Ok:
++            SWSS_LOG_NOTICE("mirsw-hash: SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_SEED: %s", log.c_str());
++            return true;
++        default:
++            SWSS_LOG_ERROR("mirsw-hash: SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_SEED: %s", log.c_str());
++            status = SAI_STATUS_FAILURE;
++            return true;
++    }
++}
++
++sai_status_t SwitchVpp::mirswHashSetAlgorithm(
++        _In_ int32_t algorithm)
++{
++    SWSS_LOG_ENTER();
++
++    const std::string name = sai_serialize_enum(algorithm, &sai_metadata_enum_sai_hash_algorithm_t);
++    std::string log;
++
++    switch (m_mirswHash.setAlgorithm(name, mirswHashTables(), log))
++    {
++        case mirsw::HashResult::Ok:
++            SWSS_LOG_NOTICE("mirsw-hash: SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_ALGORITHM: %s", log.c_str());
++            return SAI_STATUS_SUCCESS;
++        case mirsw::HashResult::NoSet:
++            // no platform set, so no key fields: upstream's behaviour (cached only)
++            SWSS_LOG_NOTICE("mirsw-hash: %s, cached only", log.c_str());
++            return SAI_STATUS_SUCCESS;
++        case mirsw::HashResult::NotSupported:
++            // spec 5: refused, the previous algorithm stays
++            SWSS_LOG_ERROR("mirsw-hash: SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_ALGORITHM: %s", log.c_str());
++            return SAI_STATUS_NOT_SUPPORTED;
++        default:
++            SWSS_LOG_ERROR("mirsw-hash: SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_ALGORITHM: %s", log.c_str());
++            return SAI_STATUS_FAILURE;
++    }
++}
++
++void SwitchVpp::mirswHashVrfCreated(
++        _In_ uint32_t vrf_id)
++{
++    SWSS_LOG_ENTER();
++
++    if (!m_mirswHashReady)
++    {
++        return;  // table 0 at switch create, before mirswHashInit: it sets table 0 itself
++    }
++
++    const mirsw::HashSet &hs = m_mirswHash.current();
++    std::string error;
++
++    if (mirswHashApply(vrf_id, hs, error))
++    {
++        SWSS_LOG_NOTICE("mirsw-hash: VRF table %u: algo %s", vrf_id,
++                hs.active ? hs.algo.c_str() : "none");
++    }
++    else
++    {
++        // the table keeps what eVPP gave it at create (algo none): loud, not fatal
++        SWSS_LOG_ERROR("mirsw-hash: VRF table %u keeps the VPP default: %s", vrf_id, error.c_str());
++    }
++}
+diff --git a/vslib/vpp/SwitchVppRif.cpp b/vslib/vpp/SwitchVppRif.cpp
+index e30fa358..58008906 100644
+--- a/vslib/vpp/SwitchVppRif.cpp
++++ b/vslib/vpp/SwitchVppRif.cpp
+@@ -1789,6 +1789,9 @@ int SwitchVpp::vpp_add_ip_vrf (_In_ sai_object_id_t objectId, uint32_t vrf_id)
+     SWSS_LOG_NOTICE("ip6 flow hash set for VRF %s with vrf_id %u in VS, status %d",
+                     sai_serialize_object_id(objectId).c_str(), vrf_id, ret);
+ 
++    // mirsw: the platform's ECMP hash set on the new table (SwitchVppHash.cpp)
++    mirswHashVrfCreated(vrf_id);
++
+     return 0;
+ }
+ 
+diff --git a/vslib/vpp/vppxlate/SaiVppXlate.c b/vslib/vpp/vppxlate/SaiVppXlate.c
+index 47cbd167..1d486c05 100644
+--- a/vslib/vpp/vppxlate/SaiVppXlate.c
++++ b/vslib/vpp/vppxlate/SaiVppXlate.c
+@@ -2306,6 +2306,25 @@ static void vl_api_get_next_index_reply_t_handler(
+     }
+ }
+ 
++/*
++ * mirsw (patches/sairedis/0002): the text of the last cli_inband reply. Written by the
++ * reply handler while vpp_cli_inband() waits for it under VPP_LOCK, read there.
++ */
++static char mirsw_cli_reply[1024];
++
++static void vl_api_cli_inband_reply_t_handler(
++    vl_api_cli_inband_reply_t *msg)
++{
++    u32 len = ntohl(msg->reply.length);
++
++    if (len >= sizeof(mirsw_cli_reply)) {
++        len = sizeof(mirsw_cli_reply) - 1;
++    }
++    memcpy(mirsw_cli_reply, msg->reply.buf, len);
++    mirsw_cli_reply[len] = 0;
++    set_reply_status((int)ntohl((uint32_t)msg->retval));
++}
++
+ /* vlib API reply handler (add_node_next) */
+ 
+ static void vl_api_add_node_next_reply_t_handler(
+@@ -2520,7 +2539,8 @@ static void vpp_base_vpe_init(void)
+     _(CLASSIFY_MSG_ID(CLASSIFY_ADD_DEL_SESSION_REPLY), classify_add_del_session_reply) \
+     _(CLASSIFY_MSG_ID(CLASSIFY_SET_INTERFACE_L2_TABLES_REPLY), classify_set_interface_l2_tables_reply) \
+     _(VLIB_API_MSG_ID(GET_NEXT_INDEX_REPLY), get_next_index_reply) \
+-    _(VLIB_API_MSG_ID(ADD_NODE_NEXT_REPLY), add_node_next_reply)
++    _(VLIB_API_MSG_ID(ADD_NODE_NEXT_REPLY), add_node_next_reply) \
++    _(VLIB_API_MSG_ID(CLI_INBAND_REPLY), cli_inband_reply)
+ 
+ 
+ static u16 ip_msg_id_base, ip_nbr_msg_id_base, lcp_msg_id_base;
+@@ -6120,6 +6140,43 @@ int vpp_ip_flow_hash_router_id_set (uint32_t router_id)
+     return ret;
+ }
+ 
++/*
++ * mirsw (patches/sairedis/0002): run one VPP debug-CLI command over the binary API
++ * (vlib's cli_inband, the message vppctl's in-band mode uses) and copy its output to
++ * reply (NUL-terminated, cut at reply_size - 1). Returns the reply's retval, or -99 when
++ * no reply came. A command that fails prints its error, so callers treat any output of a
++ * `set` command as a failure.
++ */
++int vpp_cli_inband (const char *cmd, char *reply, size_t reply_size)
++{
++    vat_main_t *vam = &vat_main;
++    vl_api_cli_inband_t *mp;
++    size_t len = strlen(cmd);
++    int ret;
++
++    VPP_LOCK();
++
++    __plugin_msg_base = vlib_msg_id_base;
++
++    M22 (CLI_INBAND, mp, len);
++    mp->cmd.length = htonl((u32) len);
++    memcpy(mp->cmd.buf, cmd, len);
++    mirsw_cli_reply[0] = 0;
++
++    S (mp);
++    WR (ret);
++
++    if (reply && reply_size) {
++        snprintf(reply, reply_size, "%s", ret == -99 ? "(no reply from VPP)" : mirsw_cli_reply);
++    }
++    if (ret) { SAIVPP_ERROR("%s failed(%d): %s", __func__, ret, cmd); }
++    else { SAIVPP_INFO("%s: %s", __func__, cmd); }
++
++    VPP_UNLOCK();
++
++    return ret;
++}
++
+ int interface_ip_address_add_del (const char *hwif_name, vpp_ip_route_t *prefix, bool is_add)
+ {
+     vat_main_t *vam = &vat_main;
+diff --git a/vslib/vpp/vppxlate/SaiVppXlate.h b/vslib/vpp/vppxlate/SaiVppXlate.h
+index be8797fe..ea1c87df 100644
+--- a/vslib/vpp/vppxlate/SaiVppXlate.h
++++ b/vslib/vpp/vppxlate/SaiVppXlate.h
+@@ -544,6 +544,8 @@ typedef enum {
+     extern int ip_route_add_del_get_stats(vpp_ip_route_t *prefix, bool is_add, uint32_t *stats_index);
+     extern int vpp_ip_flow_hash_set(uint32_t vrf_id, uint32_t mask, int addr_family);
+     extern int vpp_ip_flow_hash_router_id_set(uint32_t router_id);
++    /* mirsw (patches/sairedis/0002): one VPP CLI command over the binary API */
++    extern int vpp_cli_inband(const char *cmd, char *reply, size_t reply_size);
+ 
+     extern int vpp_acl_add_replace(vpp_acl_t *in_acl, uint32_t *acl_index, bool is_replace);
+     extern int vpp_acl_del(uint32_t acl_index);
