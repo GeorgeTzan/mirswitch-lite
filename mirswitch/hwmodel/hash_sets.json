@@ -1,0 +1,12 @@
+{
+  "x86_64-mirlab_alpha32-r0": {
+    "algorithm": "crc32c",
+    "seed": "0x5A5A5A5A",
+    "fields": ["src_ip", "dst_ip", "proto", "src_port", "dst_port"]
+  },
+  "x86_64-mirlab_beta16-r0": {
+    "algorithm": "crc16_ccitt",
+    "seed": "0x1D0F",
+    "fields": ["src_ip", "dst_ip", "proto", "dst_port"]
+  }
+}
