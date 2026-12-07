@@ -1,0 +1,1353 @@
+From: mirswitch-lite
+Subject: [PATCH] mirsw: per-FIB-table hardware-style ECMP member selection (eVPP)
+
+MirSwitch-lite (NSDI 26 MirSwitch 3.2.2). Written from docs/ecmp-hash.md
+alone. Applies on VPP 12154beed + vppbld/plugins/src + vppbld/patches/series
+of the pinned sonic-platform-vpp (build/sonic/build-mir.sh step 4b).
+
+- vnet/fib/mirsw_hash.{h,c}: per (protocol, fib) config {algo none|crc32c|crc16_ccitt, seed,
+  field mask}; the spec CRCs (tables from its bit loops, self-tested at init against 3.3 and
+  A.1); key per spec 2 (ports 0 unless TCP/UDP and not a non-first IPv4 fragment; IPv6 base
+  Next Header); per-LB member index: distinct next-hop addresses (dedup by address) sorted
+  ascending as numbers, each with its first bucket. LBs whose buckets are not all neighbour
+  adjacencies are not indexed (upstream choice).
+- dpo/load_balance.c: drop the LB's index at the start of load_balance_multipath_update /
+  set_bucket and re-index at the end; drop on destroy. The pick also checks its bucket
+  against the live lb_n_buckets (upstream's choice if out of range), for workers.
+- fib/fib_table.c: fib_table_destroy drops the table's config (fib_index reuse).
+- ip4/ip6 lookup and load-balance nodes: after upstream picks a bucket of a multi-bucket LB,
+  mirsw_hash_override_ip4/6(); with no table set (algo none everywhere, the default) it returns
+  upstream's choice after one compare; else members[h % n] (n == 1: that member).
+- CLI: set mirsw flow-hash table <id> [ip4|ip6] algo <crc32c|crc16-ccitt|none> [seed <hex>]
+  [fields <list>]; show mirsw flow-hash; test mirsw flow-hash table <id> <src> <dst> <proto>
+  <sport> <dport> [fragment] (the member VPP picks, through the data path's functions).
+  A seed over 32 bits is refused; without ip4|ip6 both tables must exist (all or nothing).
+- API: mirsw_flow_hash_set (+ reply), vnet/fib/mirsw_hash.api.
+
+diff --git a/src/vnet/CMakeLists.txt b/src/vnet/CMakeLists.txt
+index 2573ec100..f1ec2d804 100644
+--- a/src/vnet/CMakeLists.txt
++++ b/src/vnet/CMakeLists.txt
+@@ -1052,6 +1052,8 @@ list(APPEND VNET_SOURCES
+   fib/fib_attached_export.c
+   fib/fib_api.c
+   fib/fib_bfd.c
++  fib/mirsw_hash.c
++  fib/mirsw_hash_api.c
+ )
+ 
+ list(APPEND VNET_HEADERS
+@@ -1075,11 +1077,13 @@ list(APPEND VNET_HEADERS
+   fib/fib_source.h
+   fib/fib_urpf_list.h
+   fib/fib_walk.h
++  fib/mirsw_hash.h
+ )
+ 
+ list(APPEND VNET_API_FILES
+   fib/fib_types.api
+   fib/fib.api
++  fib/mirsw_hash.api
+ )
+ 
+ ##############################################################################
+diff --git a/src/vnet/dpo/load_balance.c b/src/vnet/dpo/load_balance.c
+index 8bec28f4a..0610238ec 100644
+--- a/src/vnet/dpo/load_balance.c
++++ b/src/vnet/dpo/load_balance.c
+@@ -14,6 +14,7 @@
+ #include <vnet/fib/mpls_fib.h>
+ #include <vnet/ip/ip4_inlines.h>
+ #include <vnet/ip/ip6_inlines.h>
++#include <vnet/fib/mirsw_hash.h>
+ 
+ // clang-format off
+ 
+@@ -304,7 +305,9 @@ load_balance_set_bucket (index_t lbi,
+ 
+     ASSERT(bucket < lb->lb_n_buckets);
+ 
++    mirsw_hash_lb_invalidate(lbi);
+     load_balance_set_bucket_i(lb, bucket, buckets, next);
++    mirsw_hash_lb_update(lbi);
+ }
+ 
+ int
+@@ -664,6 +667,8 @@ load_balance_multipath_update (const dpo_id_t *dpo,
+     nhs = NULL;
+ 
+     ASSERT(DPO_LOAD_BALANCE == dpo->dpoi_type);
++    /* mirsw: no reader may pick by the old index while the buckets change */
++    mirsw_hash_lb_invalidate(dpo->dpoi_index);
+     lb = load_balance_get(dpo->dpoi_index);
+     lb->lb_flags = flags;
+     fixed_nhs = load_balance_multipath_next_hop_fixup(raw_nhs, lb->lb_proto);
+@@ -881,6 +886,9 @@ load_balance_multipath_update (const dpo_id_t *dpo,
+     vec_free(fixed_nhs);
+ 
+     load_balance_map_unlock(old_lbmi);
++
++    /* mirsw: re-index the members (sorted by next hop) of the new buckets */
++    mirsw_hash_lb_update(dpo->dpoi_index);
+ }
+ 
+ static void
+@@ -915,6 +923,7 @@ load_balance_destroy (load_balance_t *lb)
+ 
+     fib_urpf_list_unlock(lb->lb_urpf);
+     load_balance_map_unlock(lb->lb_map);
++    mirsw_hash_lb_free(load_balance_get_index(lb));
+ 
+     need_barrier_sync = pool_put_will_expand (load_balance_pool, lb);
+     if (PREDICT_FALSE (need_barrier_sync))
+diff --git a/src/vnet/fib/fib_table.c b/src/vnet/fib/fib_table.c
+index a928e77bb..0f2ecaa38 100644
+--- a/src/vnet/fib/fib_table.c
++++ b/src/vnet/fib/fib_table.c
+@@ -7,6 +7,7 @@
+ #include <vnet/dpo/drop_dpo.h>
+ 
+ #include <vnet/fib/fib_table.h>
++#include <vnet/fib/mirsw_hash.h>
+ #include <vnet/fib/fib_entry_cover.h>
+ #include <vnet/fib/fib_internal.h>
+ #include <vnet/fib/ip4_fib.h>
+@@ -1233,6 +1234,8 @@ fib_table_create_and_lock (fib_protocol_t proto,
+ static void
+ fib_table_destroy (fib_table_t *fib_table)
+ {
++    /* mirsw: the fib_index may be reused; its flow-hash config goes with the table */
++    mirsw_hash_table_free(fib_table->ft_proto, fib_table->ft_index);
+     vec_free(fib_table->ft_desc);
+ 
+     switch (fib_table->ft_proto)
+diff --git a/src/vnet/fib/mirsw_hash.api b/src/vnet/fib/mirsw_hash.api
+new file mode 100644
+index 000000000..fbb95df72
+--- /dev/null
++++ b/src/vnet/fib/mirsw_hash.api
+@@ -0,0 +1,33 @@
++/* SPDX-License-Identifier: Apache-2.0
++ * MirSwitch-lite eVPP: hardware-style ECMP member selection per FIB table.
++ */
++
++option version = "1.0.0";
++
++enum mirsw_flow_hash_algo : u8
++{
++  MIRSW_FLOW_HASH_ALGO_NONE = 0,
++  MIRSW_FLOW_HASH_ALGO_CRC32C = 1,
++  MIRSW_FLOW_HASH_ALGO_CRC16_CCITT = 2,
++};
++
++/** \brief Set the ECMP member-selection hash of one FIB table
++    @param client_index - opaque cookie to identify the sender
++    @param context - sender context, to match reply w/ request
++    @param table_id - FIB table ID
++    @param is_ip6 - the IPv6 table with that ID, else the IPv4 one
++    @param algo - none (upstream VPP's choice), crc32c or crc16_ccitt
++    @param seed - CRC seed (crc16_ccitt uses the low 16 bits)
++    @param fields - key fields: 0x01 src_ip, 0x02 dst_ip, 0x04 proto, 0x08 src_port,
++                    0x10 dst_port (ignored for none)
++*/
++autoreply define mirsw_flow_hash_set
++{
++  u32 client_index;
++  u32 context;
++  u32 table_id;
++  bool is_ip6;
++  vl_api_mirsw_flow_hash_algo_t algo;
++  u32 seed;
++  u8 fields;
++};
+diff --git a/src/vnet/fib/mirsw_hash.c b/src/vnet/fib/mirsw_hash.c
+new file mode 100644
+index 000000000..ad9989181
+--- /dev/null
++++ b/src/vnet/fib/mirsw_hash.c
+@@ -0,0 +1,822 @@
++/* SPDX-License-Identifier: Apache-2.0
++ * MirSwitch-lite eVPP: hardware-style ECMP member selection per FIB table.
++ * Written from the mirswitch-lite hash spec (docs/ecmp-hash.md) alone; section
++ * numbers below are the spec's.
++ */
++
++#include <vnet/fib/mirsw_hash.h>
++#include <vnet/ip/ip.h>
++#include <vnet/ip/format.h>
++#include <vnet/fib/fib_table.h>
++#include <vnet/fib/ip4_fib.h>
++#include <vnet/fib/ip6_fib.h>
++#include <vnet/dpo/load_balance.h>
++#include <vnet/dpo/load_balance_map.h>
++#include <vnet/adj/adj.h>
++#include <vnet/ip/ip4_inlines.h>
++#include <vnet/ip/ip6_inlines.h>
++
++mirsw_hash_main_t mirsw_hash_main;
++
++/* ---- 3. Algorithms. Bit loops exactly as written in the spec; the data path uses tables
++ * generated from them, and init checks both against the check values (3.3). */
++
++static u32
++mirsw_crc32c_bits (const u8 *data, u32 len, u32 seed)
++{
++  u32 reg = 0xFFFFFFFF ^ seed;
++  for (u32 i = 0; i < len; i++)
++    {
++      reg ^= data[i];
++      for (int k = 0; k < 8; k++)
++	reg = (reg & 1) ? (reg >> 1) ^ 0x82F63B78 : reg >> 1;
++    }
++  return reg ^ 0xFFFFFFFF;
++}
++
++static u32
++mirsw_crc16_bits (const u8 *data, u32 len, u32 seed)
++{
++  u32 reg = 0xFFFF ^ (seed & 0xFFFF);
++  for (u32 i = 0; i < len; i++)
++    {
++      reg ^= ((u32) data[i]) << 8;
++      for (int k = 0; k < 8; k++)
++	reg = (reg & 0x8000) ? ((reg << 1) ^ 0x1021) & 0xFFFF : (reg << 1) & 0xFFFF;
++    }
++  return reg;
++}
++
++u32
++mirsw_hash_crc32c (const u8 *data, u32 len, u32 seed)
++{
++  const u32 *t = mirsw_hash_main.crc32c_table;
++  u32 reg = 0xFFFFFFFF ^ seed;
++  for (u32 i = 0; i < len; i++)
++    reg = (reg >> 8) ^ t[(reg ^ data[i]) & 0xff];
++  return reg ^ 0xFFFFFFFF;
++}
++
++u32
++mirsw_hash_crc16_ccitt (const u8 *data, u32 len, u32 seed)
++{
++  const u16 *t = mirsw_hash_main.crc16_table;
++  u32 reg = 0xFFFF ^ (seed & 0xFFFF);
++  for (u32 i = 0; i < len; i++)
++    reg = ((reg << 8) & 0xFFFF) ^ t[((reg >> 8) ^ data[i]) & 0xff];
++  return reg;
++}
++
++static void
++mirsw_hash_tables_init (mirsw_hash_main_t *mm)
++{
++  for (u32 i = 0; i < 256; i++)
++    {
++      u32 r = i;
++      for (int k = 0; k < 8; k++)
++	r = (r & 1) ? (r >> 1) ^ 0x82F63B78 : r >> 1;
++      mm->crc32c_table[i] = r;
++
++      u32 s = i << 8;
++      for (int k = 0; k < 8; k++)
++	s = (s & 0x8000) ? ((s << 1) ^ 0x1021) & 0xFFFF : (s << 1) & 0xFFFF;
++      mm->crc16_table[i] = s;
++    }
++}
++
++/* ---- 2. The key. src_ip ‖ dst_ip ‖ proto ‖ src_port ‖ dst_port, only the fields in the
++ * mask, network order, no padding. */
++
++static u32
++mirsw_hash_key (const mirsw_hash_cfg_t *cfg, const u8 *src, const u8 *dst, u32 alen,
++		u8 proto, u16 sport, u16 dport)
++{
++  u8 key[16 + 16 + 1 + 2 + 2];
++  u32 n = 0;
++
++  if (cfg->field_mask & MIRSW_HASH_F_SRC_IP)
++    {
++      clib_memcpy (key + n, src, alen);
++      n += alen;
++    }
++  if (cfg->field_mask & MIRSW_HASH_F_DST_IP)
++    {
++      clib_memcpy (key + n, dst, alen);
++      n += alen;
++    }
++  if (cfg->field_mask & MIRSW_HASH_F_PROTO)
++    key[n++] = proto;
++  if (cfg->field_mask & MIRSW_HASH_F_SRC_PORT)
++    {
++      key[n++] = sport >> 8;
++      key[n++] = sport & 0xff;
++    }
++  if (cfg->field_mask & MIRSW_HASH_F_DST_PORT)
++    {
++      key[n++] = dport >> 8;
++      key[n++] = dport & 0xff;
++    }
++
++  if (cfg->algo == MIRSW_HASH_ALGO_CRC16_CCITT)
++    return mirsw_hash_crc16_ccitt (key, n, cfg->seed);
++  return mirsw_hash_crc32c (key, n, cfg->seed);
++}
++
++/* 2.2: real ports only for TCP/UDP that is not a non-first fragment */
++static_always_inline void
++mirsw_hash_ports (const u8 *l4, u8 proto, int non_first_fragment, u16 *sport, u16 *dport)
++{
++  *sport = *dport = 0;
++  if (!non_first_fragment &&
++      (proto == IP_PROTOCOL_TCP || proto == IP_PROTOCOL_UDP))
++    {
++      *sport = ((u16) l4[0] << 8) | l4[1];
++      *dport = ((u16) l4[2] << 8) | l4[3];
++    }
++}
++
++u32
++mirsw_hash_ip4 (const mirsw_hash_cfg_t *cfg, const ip4_header_t *ip)
++{
++  u16 sport, dport;
++  /* fragment: offset != 0 (the first fragment is an ordinary packet) */
++  int frag = 0 != ip4_get_fragment_offset (ip);
++
++  mirsw_hash_ports ((const u8 *) ip + ip4_header_bytes (ip), ip->protocol, frag,
++		    &sport, &dport);
++  return mirsw_hash_key (cfg, ip->src_address.as_u8, ip->dst_address.as_u8, 4,
++			 ip->protocol, sport, dport);
++}
++
++u32
++mirsw_hash_ip6 (const mirsw_hash_cfg_t *cfg, const ip6_header_t *ip)
++{
++  u16 sport, dport;
++  /* proto: the base header's Next Header, no extension-header walk; never a fragment */
++  mirsw_hash_ports ((const u8 *) (ip + 1), ip->protocol, 0, &sport, &dport);
++  return mirsw_hash_key (cfg, ip->src_address.as_u8, ip->dst_address.as_u8, 16,
++			 ip->protocol, sport, dport);
++}
++
++/* ---- per-table config */
++
++static_always_inline const mirsw_hash_cfg_t *
++mirsw_hash_cfg_get (fib_protocol_t proto, u32 fib_index)
++{
++  mirsw_hash_cfg_t *v = mirsw_hash_main.cfg_by_fib_index[proto];
++  if (fib_index >= vec_len (v) || v[fib_index].algo == MIRSW_HASH_ALGO_NONE)
++    return NULL;
++  return &v[fib_index];
++}
++
++int
++mirsw_hash_set_check (fib_protocol_t proto, u32 table_id, mirsw_hash_algo_t algo,
++		      u8 field_mask)
++{
++  if (proto != FIB_PROTOCOL_IP4 && proto != FIB_PROTOCOL_IP6)
++    return VNET_API_ERROR_INVALID_VALUE;
++  if (algo > MIRSW_HASH_ALGO_CRC16_CCITT)
++    return VNET_API_ERROR_INVALID_VALUE;
++  if (algo != MIRSW_HASH_ALGO_NONE)
++    {
++      if (0 == field_mask || (field_mask & ~MIRSW_HASH_F_ALL))
++	return VNET_API_ERROR_INVALID_VALUE_2;
++      if (!mirsw_hash_main.selftest_ok)
++	return VNET_API_ERROR_UNIMPLEMENTED;
++    }
++  if (~0 == fib_table_find (proto, table_id))
++    return VNET_API_ERROR_NO_SUCH_FIB;
++  return 0;
++}
++
++int
++mirsw_hash_set (fib_protocol_t proto, u32 table_id, mirsw_hash_algo_t algo, u32 seed,
++		u8 field_mask)
++{
++  mirsw_hash_main_t *mm = &mirsw_hash_main;
++  mirsw_hash_cfg_t *c;
++  u32 fib_index, old_len;
++  u8 need_barrier;
++  int rv;
++
++  if ((rv = mirsw_hash_set_check (proto, table_id, algo, field_mask)))
++    return rv;
++  fib_index = fib_table_find (proto, table_id);
++
++  /* growing may move the vector under the workers */
++  old_len = vec_len (mm->cfg_by_fib_index[proto]);
++  need_barrier = fib_index >= old_len &&
++		 vec_resize_will_expand (mm->cfg_by_fib_index[proto], fib_index + 1 - old_len);
++  if (PREDICT_FALSE (need_barrier))
++    vlib_worker_thread_barrier_sync (vlib_get_main ());
++  vec_validate (mm->cfg_by_fib_index[proto], fib_index);
++  if (PREDICT_FALSE (need_barrier))
++    vlib_worker_thread_barrier_release (vlib_get_main ());
++  c = &mm->cfg_by_fib_index[proto][fib_index];
++
++  if (c->algo != MIRSW_HASH_ALGO_NONE)
++    mm->n_active--;
++  c->seed = seed;
++  c->field_mask = field_mask;
++  c->algo = algo;
++  if (c->algo != MIRSW_HASH_ALGO_NONE)
++    mm->n_active++;
++  return 0;
++}
++
++void
++mirsw_hash_table_free (fib_protocol_t proto, u32 fib_index)
++{
++  mirsw_hash_main_t *mm = &mirsw_hash_main;
++  mirsw_hash_cfg_t *v;
++
++  if (proto != FIB_PROTOCOL_IP4 && proto != FIB_PROTOCOL_IP6)
++    return;
++  v = mm->cfg_by_fib_index[proto];
++  if (fib_index < vec_len (v) && v[fib_index].algo != MIRSW_HASH_ALGO_NONE)
++    {
++      v[fib_index].algo = MIRSW_HASH_ALGO_NONE;
++      mm->n_active--;
++    }
++}
++
++/* ---- 4. Member selection: the per-LB index */
++
++typedef struct
++{
++  ip46_address_t nh;
++  u16 bucket;
++} mirsw_hash_member_t;
++
++static int
++mirsw_hash_member_cmp (void *a1, void *a2)
++{
++  const mirsw_hash_member_t *m1 = a1, *m2 = a2;
++  /* ip46 in network order: memcmp is the numeric order (IPv4 as 32 bit, after the
++   * zero pad; all members of a route are one family) */
++  return memcmp (m1->nh.as_u8, m2->nh.as_u8, sizeof (m1->nh.as_u8));
++}
++
++/* The next-hop address behind a bucket, if the bucket is a neighbour adjacency. */
++static int
++mirsw_hash_dpo_nh (const dpo_id_t *dpo, ip46_address_t *nh)
++{
++  const ip_adjacency_t *adj;
++
++  if (!(dpo->dpoi_type == DPO_ADJACENCY ||
++	dpo->dpoi_type == DPO_ADJACENCY_INCOMPLETE))
++    return 0;
++  adj = adj_get (dpo->dpoi_index);
++  if (adj->lookup_next_index != IP_LOOKUP_NEXT_ARP &&
++      adj->lookup_next_index != IP_LOOKUP_NEXT_REWRITE)
++    return 0;
++  *nh = adj->sub_type.nbr.next_hop;
++  return 1;
++}
++
++static void
++mirsw_hash_lb_entry_validate (index_t lbi)
++{
++  mirsw_hash_main_t *mm = &mirsw_hash_main;
++  u32 old_len = vec_len (mm->lbs);
++  u8 need_barrier;
++
++  if (lbi < old_len)
++    return;
++  /* growing may move the vector under the workers: same as upstream's pool growth */
++  need_barrier = vec_resize_will_expand (mm->lbs, lbi + 1 - old_len);
++  if (PREDICT_FALSE (need_barrier))
++    vlib_worker_thread_barrier_sync (vlib_get_main ());
++  vec_validate (mm->lbs, lbi);
++  for (u32 i = old_len; i <= lbi; i++)
++    mm->lbs[i].n_members = 0;
++  if (PREDICT_FALSE (need_barrier))
++    vlib_worker_thread_barrier_release (vlib_get_main ());
++}
++
++void
++mirsw_hash_lb_update (index_t lbi)
++{
++  mirsw_hash_main_t *mm = &mirsw_hash_main;
++  mirsw_hash_member_t members[MIRSW_HASH_MAX_MEMBERS];
++  const load_balance_t *lb = load_balance_get (lbi);
++  mirsw_hash_lb_t *e;
++  u32 n = 0, b, i;
++
++  if (lb->lb_n_buckets <= 1)
++    {
++      /* the data path does not ask for single-bucket LBs */
++      if (lbi < vec_len (mm->lbs))
++	mm->lbs[lbi].n_members = 0;
++      return;
++    }
++
++  for (b = 0; b < lb->lb_n_buckets; b++)
++    {
++      ip46_address_t nh;
++
++      if (!mirsw_hash_dpo_nh (load_balance_get_bucket_i (lb, b), &nh))
++	{
++	  n = 0; /* not all buckets are neighbours: no index, upstream's choice */
++	  break;
++	}
++      /* 4.1: dedup by the address alone */
++      for (i = 0; i < n; i++)
++	if (ip46_address_is_equal (&members[i].nh, &nh))
++	  break;
++      if (i < n)
++	continue;
++      if (n == MIRSW_HASH_MAX_MEMBERS)
++	{
++	  n = 0;
++	  break;
++	}
++      members[n].nh = nh;
++      members[n].bucket = b;
++      n++;
++    }
++
++  /* 4.2: ascending as numbers */
++  if (n > 1)
++    qsort (members, n, sizeof (members[0]), (void *) mirsw_hash_member_cmp);
++
++  mirsw_hash_lb_entry_validate (lbi);
++  e = &mm->lbs[lbi];
++  /* in-flight readers see either the old index or none, never a half-written one */
++  e->n_members = 0;
++  CLIB_MEMORY_BARRIER ();
++  for (i = 0; i < n; i++)
++    e->bucket[i] = members[i].bucket;
++  CLIB_MEMORY_BARRIER ();
++  e->n_members = n;
++}
++
++void
++mirsw_hash_lb_invalidate (index_t lbi)
++{
++  if (lbi < vec_len (mirsw_hash_main.lbs))
++    {
++      mirsw_hash_main.lbs[lbi].n_members = 0;
++      CLIB_MEMORY_BARRIER ();
++    }
++}
++
++void
++mirsw_hash_lb_free (index_t lbi)
++{
++  mirsw_hash_lb_invalidate (lbi);
++}
++
++static_always_inline const mirsw_hash_lb_t *
++mirsw_hash_lb_get (index_t lbi)
++{
++  mirsw_hash_lb_t *v = mirsw_hash_main.lbs;
++  if (lbi >= vec_len (v) || 0 == v[lbi].n_members)
++    return NULL;
++  return &v[lbi];
++}
++
++/* 4.3/4.4: members[h % n]; with n == 1 the member, no hash. `n` is the member count read
++ * once by the caller. The bucket is checked against the live LB: if the control plane is
++ * between changing the buckets and re-indexing (workers), upstream's choice is used. */
++static_always_inline const dpo_id_t *
++mirsw_hash_pick (const dpo_id_t *upstream, const mirsw_hash_lb_t *e, u32 n, index_t lbi,
++		 u32 h)
++{
++  const load_balance_t *lb = load_balance_get (lbi);
++  u32 k = n > 1 ? h % n : 0;
++  u16 b = e->bucket[k];
++
++  if (PREDICT_FALSE (b >= lb->lb_n_buckets))
++    return upstream;
++  return load_balance_get_fwd_bucket (lb, b);
++}
++
++/* the LB's member count, read once; 0 = no index */
++static_always_inline u32
++mirsw_hash_lb_n (index_t lbi, const mirsw_hash_lb_t **ep)
++{
++  mirsw_hash_lb_t *v = mirsw_hash_main.lbs;
++  u32 n;
++
++  if (lbi >= vec_len (v))
++    return 0;
++  n = *(volatile u16 *) &v[lbi].n_members;
++  CLIB_MEMORY_BARRIER ();
++  *ep = &v[lbi];
++  return n;
++}
++
++const dpo_id_t *
++mirsw_hash_select_ip4 (const dpo_id_t *upstream, index_t lbi, u32 fib_index,
++		       const ip4_header_t *ip)
++{
++  const mirsw_hash_cfg_t *cfg = mirsw_hash_cfg_get (FIB_PROTOCOL_IP4, fib_index);
++  const mirsw_hash_lb_t *e = NULL;
++  u32 n;
++
++  if (!cfg || 0 == (n = mirsw_hash_lb_n (lbi, &e)))
++    return upstream;
++  return mirsw_hash_pick (upstream, e, n, lbi, n > 1 ? mirsw_hash_ip4 (cfg, ip) : 0);
++}
++
++const dpo_id_t *
++mirsw_hash_select_ip6 (const dpo_id_t *upstream, index_t lbi, u32 fib_index,
++		       const ip6_header_t *ip)
++{
++  const mirsw_hash_cfg_t *cfg = mirsw_hash_cfg_get (FIB_PROTOCOL_IP6, fib_index);
++  const mirsw_hash_lb_t *e = NULL;
++  u32 n;
++
++  if (!cfg || 0 == (n = mirsw_hash_lb_n (lbi, &e)))
++    return upstream;
++  return mirsw_hash_pick (upstream, e, n, lbi, n > 1 ? mirsw_hash_ip6 (cfg, ip) : 0);
++}
++
++/* ---- self-test (3.3 and appendix A.1) */
++
++static int
++mirsw_hash_selftest (void)
++{
++  static const u8 check[] = "123456789";
++  static const u8 a1_alpha[] = { 0x0a, 0x01, 0x01, 0x01, 0x0a, 0x02, 0x02,
++				 0x02, 0x11, 0x9c, 0x40, 0x00, 0x35 };
++  static const u8 a1_beta[] = { 0x0a, 0x01, 0x01, 0x01, 0x0a, 0x02,
++				0x02, 0x02, 0x11, 0x00, 0x35 };
++  int ok = 1;
++
++  ok &= mirsw_hash_crc32c (check, 9, 0) == 0xE3069283;
++  ok &= mirsw_crc32c_bits (check, 9, 0) == 0xE3069283;
++  ok &= mirsw_hash_crc16_ccitt (check, 9, 0) == 0x29B1;
++  ok &= mirsw_crc16_bits (check, 9, 0) == 0x29B1;
++  ok &= mirsw_hash_crc32c (a1_alpha, sizeof (a1_alpha), 0x5A5A5A5A) == 0x0c904bfe;
++  ok &= mirsw_crc32c_bits (a1_alpha, sizeof (a1_alpha), 0x5A5A5A5A) == 0x0c904bfe;
++  ok &= mirsw_hash_crc16_ccitt (a1_beta, sizeof (a1_beta), 0x1D0F) == 0xfecb;
++  ok &= mirsw_crc16_bits (a1_beta, sizeof (a1_beta), 0x1D0F) == 0xfecb;
++  /* table == bit loop over every one-byte key and a few seeds */
++  for (u32 i = 0; i < 256 && ok; i++)
++    {
++      u8 byte = i;
++      ok &= mirsw_hash_crc32c (&byte, 1, i * 0x01010101) ==
++	    mirsw_crc32c_bits (&byte, 1, i * 0x01010101);
++      ok &= mirsw_hash_crc16_ccitt (&byte, 1, i * 0x0101) ==
++	    mirsw_crc16_bits (&byte, 1, i * 0x0101);
++    }
++  return ok;
++}
++
++static clib_error_t *
++mirsw_hash_init (vlib_main_t *vm)
++{
++  mirsw_hash_main_t *mm = &mirsw_hash_main;
++
++  mirsw_hash_tables_init (mm);
++  mm->selftest_ok = mirsw_hash_selftest ();
++  if (!mm->selftest_ok)
++    clib_warning ("mirsw flow-hash: CRC self-test FAILED, algorithms disabled");
++  return 0;
++}
++
++VLIB_INIT_FUNCTION (mirsw_hash_init);
++
++/* ---- CLI */
++
++static const char *mirsw_hash_algo_names[] = {
++  [MIRSW_HASH_ALGO_NONE] = "none",
++  [MIRSW_HASH_ALGO_CRC32C] = "crc32c",
++  [MIRSW_HASH_ALGO_CRC16_CCITT] = "crc16_ccitt",
++};
++
++static const char *mirsw_hash_field_names[] = {
++  "src_ip", "dst_ip", "proto", "src_port", "dst_port",
++};
++
++static u8 *
++format_mirsw_hash_fields (u8 *s, va_list *args)
++{
++  u32 mask = va_arg (*args, u32);
++  int first = 1;
++  for (int i = 0; i < 5; i++)
++    if (mask & (1 << i))
++      {
++	s = format (s, "%s%s", first ? "" : ",", mirsw_hash_field_names[i]);
++	first = 0;
++      }
++  return s;
++}
++
++static u8 *
++format_mirsw_hash_cfg (u8 *s, va_list *args)
++{
++  const mirsw_hash_cfg_t *c = va_arg (*args, const mirsw_hash_cfg_t *);
++  return format (s, "algo %s seed 0x%08x fields %U", mirsw_hash_algo_names[c->algo],
++		 c->seed, format_mirsw_hash_fields, (u32) c->field_mask);
++}
++
++/* "src_ip,dst_ip,..." (or with '-'): mask, 0 on an unknown or repeated name */
++static u8
++mirsw_hash_parse_fields (u8 *list)
++{
++  u8 mask = 0;
++  u8 *p = list, *end = list + vec_len (list);
++
++  while (p < end)
++    {
++      u8 *q = p;
++      int i, len;
++      while (q < end && *q != ',' && *q != 0)
++	q++;
++      len = q - p;
++      for (i = 0; i < 5; i++)
++	{
++	  const char *f = mirsw_hash_field_names[i];
++	  int j;
++	  if ((int) strlen (f) != len)
++	    continue;
++	  for (j = 0; j < len; j++)
++	    if (!(p[j] == f[j] || (p[j] == '-' && f[j] == '_')))
++	      break;
++	  if (j == len)
++	    break;
++	}
++      if (i == 5 || (mask & (1 << i)))
++	return 0;
++      mask |= 1 << i;
++      if (q < end && *q == 0)
++	break;
++      p = q + 1;
++    }
++  return mask;
++}
++
++static clib_error_t *
++mirsw_hash_set_command_fn (vlib_main_t *vm, unformat_input_t *input,
++			   vlib_cli_command_t *cmd)
++{
++  u32 table_id = ~0, seed = 0, algo = ~0;
++  u64 seed64 = 0;
++  u8 mask = MIRSW_HASH_F_ALL, *fields = NULL;
++  int ip4 = 0, ip6 = 0, rv = 0;
++  clib_error_t *error = NULL;
++  unformat_input_t _line, *line = &_line;
++
++  /* one line: `exec` files and a piped vppctl hand the command the rest of the input */
++  if (!unformat_user (input, unformat_line_input, line))
++    return clib_error_return (0, "usage: set mirsw flow-hash table <id> [ip4|ip6] "
++				 "algo <crc32c|crc16-ccitt|none> [seed <hex>] [fields <list>]");
++  while (unformat_check_input (line) != UNFORMAT_END_OF_INPUT)
++    {
++      if (unformat (line, "table %u", &table_id))
++	;
++      else if (unformat (line, "ip4"))
++	ip4 = 1;
++      else if (unformat (line, "ip6"))
++	ip6 = 1;
++      else if (unformat (line, "algo crc32c"))
++	algo = MIRSW_HASH_ALGO_CRC32C;
++      else if (unformat (line, "algo crc16-ccitt") ||
++	       unformat (line, "algo crc16_ccitt"))
++	algo = MIRSW_HASH_ALGO_CRC16_CCITT;
++      else if (unformat (line, "algo none"))
++	algo = MIRSW_HASH_ALGO_NONE;
++      else if (unformat (line, "seed 0x%llx", &seed64) ||
++	       unformat (line, "seed %llx", &seed64))
++	{
++	  if (seed64 > 0xffffffffULL)
++	    {
++	      unformat_free (line);
++	      return clib_error_return (0, "seed: at most 32 bits (spec 3), got 0x%llx",
++					seed64);
++	    }
++	  seed = (u32) seed64;
++	}
++      else if (unformat (line, "fields %s", &fields))
++	{
++	  mask = mirsw_hash_parse_fields (fields);
++	  vec_free (fields);
++	  if (!mask)
++	    {
++	      unformat_free (line);
++	      return clib_error_return (0, "fields: a comma-separated list of distinct "
++					   "src_ip,dst_ip,proto,src_port,dst_port");
++	    }
++	}
++      else
++	{
++	  error = clib_error_return (0, "unknown input '%U'", format_unformat_error, line);
++	  unformat_free (line);
++	  return error;
++	}
++    }
++  unformat_free (line);
++  if (~0 == table_id || ~0 == algo)
++    return clib_error_return (0, "usage: set mirsw flow-hash table <id> [ip4|ip6] "
++				 "algo <crc32c|crc16-ccitt|none> [seed <hex>] [fields <list>]");
++  if (!ip4 && !ip6)
++    ip4 = ip6 = 1;
++  /* all or nothing: validate every protocol asked for before changing any */
++  if (ip4 && (rv = mirsw_hash_set_check (FIB_PROTOCOL_IP4, table_id, algo, mask)))
++    return clib_error_return (0, "mirsw flow-hash: ip4 table %u: %U", table_id,
++			      format_vnet_api_errno, rv);
++  if (ip6 && (rv = mirsw_hash_set_check (FIB_PROTOCOL_IP6, table_id, algo, mask)))
++    return clib_error_return (0, "mirsw flow-hash: ip6 table %u: %U", table_id,
++			      format_vnet_api_errno, rv);
++  if (ip4)
++    rv = mirsw_hash_set (FIB_PROTOCOL_IP4, table_id, algo, seed, mask);
++  if (!rv && ip6)
++    rv = mirsw_hash_set (FIB_PROTOCOL_IP6, table_id, algo, seed, mask);
++  if (rv)
++    error = clib_error_return (0, "mirsw flow-hash: %U", format_vnet_api_errno, rv);
++  return error;
++}
++
++VLIB_CLI_COMMAND (mirsw_hash_set_command, static) = {
++  .path = "set mirsw flow-hash",
++  .short_help = "set mirsw flow-hash table <id> [ip4|ip6] algo <crc32c|crc16-ccitt|none> "
++		"[seed <hex>] [fields <src_ip,dst_ip,proto,src_port,dst_port>]",
++  .function = mirsw_hash_set_command_fn,
++};
++
++static clib_error_t *
++mirsw_hash_show_command_fn (vlib_main_t *vm, unformat_input_t *input,
++			    vlib_cli_command_t *cmd)
++{
++  mirsw_hash_main_t *mm = &mirsw_hash_main;
++  u32 indexed = 0, multi_unindexed = 0;
++  fib_protocol_t proto;
++  load_balance_t *lb;
++
++  vlib_cli_output (vm, "mirsw flow-hash: self-test %s, %u table(s) with an algorithm",
++		   mm->selftest_ok ? "ok" : "FAILED", mm->n_active);
++  for (proto = FIB_PROTOCOL_IP4; proto <= FIB_PROTOCOL_IP6; proto++)
++    {
++      mirsw_hash_cfg_t *v = mm->cfg_by_fib_index[proto];
++      for (u32 fi = 0; fi < vec_len (v); fi++)
++	if (v[fi].algo != MIRSW_HASH_ALGO_NONE)
++	  vlib_cli_output (vm, "  %s table %u (fib-index %u): %U",
++			   proto == FIB_PROTOCOL_IP4 ? "ip4" : "ip6",
++			   fib_table_get_table_id (fi, proto), fi, format_mirsw_hash_cfg,
++			   &v[fi]);
++    }
++  pool_foreach (lb, load_balance_pool)
++    {
++      index_t lbi = lb - load_balance_pool;
++      if (lb->lb_n_buckets <= 1)
++	continue;
++      if (mirsw_hash_lb_get (lbi))
++	indexed++;
++      else
++	multi_unindexed++;
++    }
++  vlib_cli_output (vm, "  multi-bucket load-balances: %u indexed, %u not indexed "
++		       "(upstream choice)", indexed, multi_unindexed);
++  return 0;
++}
++
++VLIB_CLI_COMMAND (mirsw_hash_show_command, static) = {
++  .path = "show mirsw flow-hash",
++  .short_help = "show mirsw flow-hash",
++  .function = mirsw_hash_show_command_fn,
++};
++
++/* The member VPP picks for a flow, by the same functions the data path calls: the
++ * packet's header is built here and goes through the FIB lookup, upstream's choice and
++ * mirsw_hash_override_ip4/6. One line of key=value pairs. */
++static clib_error_t *
++mirsw_hash_test_command_fn (vlib_main_t *vm, unformat_input_t *input,
++			    vlib_cli_command_t *cmd)
++{
++  u32 table_id = ~0, proto = ~0, sport = ~0, dport = ~0, fib_index, i;
++  ip4_address_t s4, d4;
++  ip6_address_t s6, d6;
++  int is_ip6 = -1, frag = 0;
++  u8 pkt[128] __attribute__ ((aligned (8)));
++  const load_balance_t *lb;
++  const mirsw_hash_cfg_t *cfg;
++  const mirsw_hash_lb_t *e;
++  const dpo_id_t *dpo;
++  index_t lbi;
++  ip46_address_t nh;
++  u8 *s = NULL;
++  unformat_input_t _line, *line = &_line;
++  int ok;
++
++  /* one line: `exec` files and a piped vppctl hand the command the rest of the input */
++  if (!unformat_user (input, unformat_line_input, line))
++    goto usage;
++  ok = unformat (line, "table %u", &table_id);
++  if (ok && unformat (line, "%U %U", unformat_ip4_address, &s4, unformat_ip4_address, &d4))
++    is_ip6 = 0;
++  else if (ok && unformat (line, "%U %U", unformat_ip6_address, &s6,
++			   unformat_ip6_address, &d6))
++    is_ip6 = 1;
++  else
++    ok = 0;
++  ok = ok && unformat (line, "%u %u %u", &proto, &sport, &dport) && proto <= 255 &&
++       sport <= 65535 && dport <= 65535;
++  if (ok && unformat (line, "fragment"))
++    frag = 1;
++  ok = ok && unformat_check_input (line) == UNFORMAT_END_OF_INPUT;
++  unformat_free (line);
++  if (!ok)
++    goto usage;
++  if (frag && is_ip6)
++    return clib_error_return (0, "fragment: IPv4 only (spec 2)");
++
++  fib_index = fib_table_find (is_ip6 ? FIB_PROTOCOL_IP6 : FIB_PROTOCOL_IP4, table_id);
++  if (~0 == fib_index)
++    return clib_error_return (0, "no %s table %u", is_ip6 ? "ip6" : "ip4", table_id);
++
++  clib_memset (pkt, 0, sizeof (pkt));
++  if (!is_ip6)
++    {
++      ip4_header_t *ip = (ip4_header_t *) pkt;
++      u8 *l4 = pkt + sizeof (*ip);
++      ip->ip_version_and_header_length = 0x45;
++      ip->ttl = 64;
++      ip->protocol = proto;
++      ip->src_address = s4;
++      ip->dst_address = d4;
++      /* a non-first fragment: offset 1 (8 bytes) */
++      ip->flags_and_fragment_offset = clib_host_to_net_u16 (frag ? 1 : 0);
++      ip->length = clib_host_to_net_u16 (sizeof (*ip) + 8);
++      l4[0] = sport >> 8, l4[1] = sport, l4[2] = dport >> 8, l4[3] = dport;
++      ip->checksum = ip4_header_checksum (ip);
++
++      lbi = ip4_fib_forwarding_lookup (fib_index, &d4);
++      lb = load_balance_get (lbi);
++      if (lb->lb_n_buckets > 1)
++	{
++	  u32 hc = ip4_compute_flow_hash (ip, lb->lb_hash_config);
++	  dpo = load_balance_get_fwd_bucket (lb, hc & lb->lb_n_buckets_minus_1);
++	  dpo = mirsw_hash_override_ip4 (dpo, lbi, fib_index, ip);
++	}
++      else
++	dpo = load_balance_get_bucket_i (lb, 0);
++      cfg = mirsw_hash_cfg_get (FIB_PROTOCOL_IP4, fib_index);
++      s = format (s, "src=%U dst=%U", format_ip4_address, &s4, format_ip4_address, &d4);
++      if (cfg)
++	s = format (s, " h=0x%x", mirsw_hash_ip4 (cfg, ip));
++    }
++  else
++    {
++      ip6_header_t *ip = (ip6_header_t *) pkt;
++      u8 *l4 = pkt + sizeof (*ip);
++      ip->ip_version_traffic_class_and_flow_label = clib_host_to_net_u32 (0x60000000);
++      ip->protocol = proto;
++      ip->hop_limit = 64;
++      ip->payload_length = clib_host_to_net_u16 (8);
++      ip->src_address = s6;
++      ip->dst_address = d6;
++      l4[0] = sport >> 8, l4[1] = sport, l4[2] = dport >> 8, l4[3] = dport;
++
++      lbi = ip6_fib_table_fwding_lookup (fib_index, &d6);
++      lb = load_balance_get (lbi);
++      if (lb->lb_n_buckets > 1)
++	{
++	  /* as ip6_lookup_inline's single loop: bucket_i, no LB map */
++	  u32 hc = ip6_compute_flow_hash (ip, lb->lb_hash_config);
++	  dpo = load_balance_get_bucket_i (lb, hc & lb->lb_n_buckets_minus_1);
++	  dpo = mirsw_hash_override_ip6 (dpo, lbi, fib_index, ip);
++	}
++      else
++	dpo = load_balance_get_bucket_i (lb, 0);
++      cfg = mirsw_hash_cfg_get (FIB_PROTOCOL_IP6, fib_index);
++      s = format (s, "src=%U dst=%U", format_ip6_address, &s6, format_ip6_address, &d6);
++      if (cfg)
++	s = format (s, " h=0x%x", mirsw_hash_ip6 (cfg, ip));
++    }
++
++  s = format (s, " proto=%u sport=%u dport=%u frag=%d table=%u algo=%s lb=%u buckets=%u",
++	      proto, sport, dport, frag, table_id,
++	      mirsw_hash_algo_names[cfg ? cfg->algo : MIRSW_HASH_ALGO_NONE], lbi,
++	      lb->lb_n_buckets);
++  e = mirsw_hash_lb_get (lbi);
++  s = format (s, " members=");
++  if (e)
++    for (i = 0; i < e->n_members; i++)
++      {
++	if (mirsw_hash_dpo_nh (load_balance_get_bucket_i (lb, e->bucket[i]), &nh))
++	  s = format (s, "%s%U", i ? "," : "", format_ip46_address, &nh, IP46_TYPE_ANY);
++      }
++  else
++    s = format (s, "-");
++  if (mirsw_hash_dpo_nh (dpo, &nh))
++    s = format (s, " chosen=%U", format_ip46_address, &nh, IP46_TYPE_ANY);
++  else
++    s = format (s, " chosen=dpo:%U", format_dpo_id, dpo, 0);
++  vlib_cli_output (vm, "mirsw-test %v", s);
++  vec_free (s);
++  return 0;
++
++usage:
++  return clib_error_return (0, "usage: test mirsw flow-hash table <id> <src> <dst> <proto> "
++			       "<sport> <dport> [fragment]");
++}
++
++VLIB_CLI_COMMAND (mirsw_hash_test_command, static) = {
++  .path = "test mirsw flow-hash",
++  .short_help = "test mirsw flow-hash table <id> <src> <dst> <proto> <sport> <dport> "
++		"[fragment]",
++  .function = mirsw_hash_test_command_fn,
++};
+diff --git a/src/vnet/fib/mirsw_hash.h b/src/vnet/fib/mirsw_hash.h
+new file mode 100644
+index 000000000..fe3300da1
+--- /dev/null
++++ b/src/vnet/fib/mirsw_hash.h
+@@ -0,0 +1,119 @@
++/* SPDX-License-Identifier: Apache-2.0
++ * MirSwitch-lite eVPP: hardware-style ECMP member selection per FIB table.
++ *
++ * Written from the mirswitch-lite hash spec (docs/ecmp-hash.md)
++ * alone. With algo != none for a table, an ECMP load-balance in that table picks
++ * members[h % n], where members are the LB's distinct next-hop addresses sorted
++ * ascending as numbers and h is the spec's CRC over the spec's key. With algo none
++ * (every table's default) forwarding is upstream's.
++ */
++
++#ifndef __included_mirsw_hash_h__
++#define __included_mirsw_hash_h__
++
++#include <vnet/vnet.h>
++#include <vnet/ip/ip4_packet.h>
++#include <vnet/ip/ip6_packet.h>
++#include <vnet/dpo/dpo.h>
++#include <vnet/fib/fib_types.h>
++
++typedef enum mirsw_hash_algo_t_
++{
++  MIRSW_HASH_ALGO_NONE = 0,
++  MIRSW_HASH_ALGO_CRC32C = 1,
++  MIRSW_HASH_ALGO_CRC16_CCITT = 2,
++} mirsw_hash_algo_t;
++
++/* key fields (spec 2.3); the key is always built in this canonical order */
++#define MIRSW_HASH_F_SRC_IP   (1 << 0)
++#define MIRSW_HASH_F_DST_IP   (1 << 1)
++#define MIRSW_HASH_F_PROTO    (1 << 2)
++#define MIRSW_HASH_F_SRC_PORT (1 << 3)
++#define MIRSW_HASH_F_DST_PORT (1 << 4)
++#define MIRSW_HASH_F_ALL      0x1f
++
++typedef struct mirsw_hash_cfg_t_
++{
++  u8 algo;	 /* mirsw_hash_algo_t */
++  u8 field_mask; /* MIRSW_HASH_F_* */
++  u32 seed;
++} mirsw_hash_cfg_t;
++
++/* Most distinct next hops an LB may have for eVPP to index it. */
++#define MIRSW_HASH_MAX_MEMBERS 64
++
++/* Per load-balance member index: members[i] is the i-th distinct next-hop address in
++ * ascending numeric order; bucket[i] is the first bucket of the LB that holds it. */
++typedef struct mirsw_hash_lb_t_
++{
++  u16 n_members; /* 0: not indexed, upstream's choice stands */
++  u16 bucket[MIRSW_HASH_MAX_MEMBERS];
++} mirsw_hash_lb_t;
++
++typedef struct mirsw_hash_main_t_
++{
++  /* number of (protocol, fib) with algo != none: the data path's only check */
++  u32 n_active;
++  /* per protocol, by fib_index */
++  mirsw_hash_cfg_t *cfg_by_fib_index[FIB_PROTOCOL_IP6 + 1];
++  /* by load-balance index */
++  mirsw_hash_lb_t *lbs;
++  u32 crc32c_table[256];
++  u16 crc16_table[256];
++  u8 selftest_ok;
++  u16 msg_id_base;
++} mirsw_hash_main_t;
++
++extern mirsw_hash_main_t mirsw_hash_main;
++
++/* CRCs over a key (spec 3) */
++extern u32 mirsw_hash_crc32c (const u8 *data, u32 len, u32 seed);
++extern u32 mirsw_hash_crc16_ccitt (const u8 *data, u32 len, u32 seed);
++
++/* h of a packet's header for a config (spec 2 and 3) */
++extern u32 mirsw_hash_ip4 (const mirsw_hash_cfg_t *cfg, const ip4_header_t *ip);
++extern u32 mirsw_hash_ip6 (const mirsw_hash_cfg_t *cfg, const ip6_header_t *ip);
++
++/* 0 or a VNET_API_ERROR_*; _check validates without changing anything */
++extern int mirsw_hash_set_check (fib_protocol_t proto, u32 table_id, mirsw_hash_algo_t algo,
++				 u8 field_mask);
++extern int mirsw_hash_set (fib_protocol_t proto, u32 table_id, mirsw_hash_algo_t algo,
++			   u32 seed, u8 field_mask);
++
++/* load_balance.c: an LB's buckets are about to change (drop its index first, so no
++ * reader picks by a stale one) / have changed (re-index) / the LB is gone */
++extern void mirsw_hash_lb_invalidate (index_t lbi);
++extern void mirsw_hash_lb_update (index_t lbi);
++extern void mirsw_hash_lb_free (index_t lbi);
++
++/* fib_table.c: a table is destroyed; its fib_index may be reused, so its config goes */
++extern void mirsw_hash_table_free (fib_protocol_t proto, u32 fib_index);
++
++/* the slow path of the overrides below */
++extern const dpo_id_t *mirsw_hash_select_ip4 (const dpo_id_t *upstream, index_t lbi,
++					      u32 fib_index, const ip4_header_t *ip);
++extern const dpo_id_t *mirsw_hash_select_ip6 (const dpo_id_t *upstream, index_t lbi,
++					      u32 fib_index, const ip6_header_t *ip);
++
++/* Called by the lookup and load-balance nodes after upstream chose `upstream` for an LB
++ * with more than one bucket. Returns upstream's choice unless the packet's table has an
++ * algorithm set. */
++static_always_inline const dpo_id_t *
++mirsw_hash_override_ip4 (const dpo_id_t *upstream, index_t lbi, u32 fib_index,
++			 const ip4_header_t *ip)
++{
++  if (PREDICT_TRUE (0 == mirsw_hash_main.n_active))
++    return upstream;
++  return mirsw_hash_select_ip4 (upstream, lbi, fib_index, ip);
++}
++
++static_always_inline const dpo_id_t *
++mirsw_hash_override_ip6 (const dpo_id_t *upstream, index_t lbi, u32 fib_index,
++			 const ip6_header_t *ip)
++{
++  if (PREDICT_TRUE (0 == mirsw_hash_main.n_active))
++    return upstream;
++  return mirsw_hash_select_ip6 (upstream, lbi, fib_index, ip);
++}
++
++#endif /* __included_mirsw_hash_h__ */
+diff --git a/src/vnet/fib/mirsw_hash_api.c b/src/vnet/fib/mirsw_hash_api.c
+new file mode 100644
+index 000000000..036ebc41c
+--- /dev/null
++++ b/src/vnet/fib/mirsw_hash_api.c
+@@ -0,0 +1,39 @@
++/* SPDX-License-Identifier: Apache-2.0
++ * MirSwitch-lite eVPP: binary API of mirsw_hash.
++ */
++
++#include <vnet/vnet.h>
++#include <vlibmemory/api.h>
++#include <vnet/api_errno.h>
++#include <vnet/fib/mirsw_hash.h>
++
++#include <vnet/format_fns.h>
++#include <vnet/fib/mirsw_hash.api_enum.h>
++#include <vnet/fib/mirsw_hash.api_types.h>
++
++#define REPLY_MSG_ID_BASE mirsw_hash_main.msg_id_base
++#include <vlibapi/api_helper_macros.h>
++
++static void
++vl_api_mirsw_flow_hash_set_t_handler (vl_api_mirsw_flow_hash_set_t *mp)
++{
++  vl_api_mirsw_flow_hash_set_reply_t *rmp;
++  int rv;
++
++  rv = mirsw_hash_set (mp->is_ip6 ? FIB_PROTOCOL_IP6 : FIB_PROTOCOL_IP4,
++		       clib_net_to_host_u32 (mp->table_id), (mirsw_hash_algo_t) mp->algo,
++		       clib_net_to_host_u32 (mp->seed), mp->fields);
++
++  REPLY_MACRO (VL_API_MIRSW_FLOW_HASH_SET_REPLY);
++}
++
++#include <vnet/fib/mirsw_hash.api.c>
++
++static clib_error_t *
++mirsw_hash_api_hookup (vlib_main_t *vm)
++{
++  mirsw_hash_main.msg_id_base = setup_message_id_table ();
++  return 0;
++}
++
++VLIB_API_INIT_FUNCTION (mirsw_hash_api_hookup);
+diff --git a/src/vnet/ip/ip4_forward.c b/src/vnet/ip/ip4_forward.c
+index 3c280b236..ca131913f 100644
+--- a/src/vnet/ip/ip4_forward.c
++++ b/src/vnet/ip/ip4_forward.c
+@@ -27,6 +27,7 @@
+ #include <vlib/unix/plugin.h>
+ 
+ #include <vnet/ip/ip4_forward.h>
++#include <vnet/fib/mirsw_hash.h>
+ #include <vnet/interface_output.h>
+ #include <vnet/classify/vnet_classify.h>
+ #include <vnet/ip/reass/ip4_full_reass.h>
+@@ -143,6 +144,8 @@ VLIB_NODE_FN (ip4_load_balance_node) (vlib_main_t * vm,
+ 	    }
+ 	  dpo0 = load_balance_get_fwd_bucket
+ 	    (lb0, (hc0 & (lb0->lb_n_buckets_minus_1)));
++	  dpo0 = mirsw_hash_override_ip4 (dpo0, lbi0,
++					  vnet_buffer (b[0])->ip.fib_index, ip0);
+ 	}
+       else
+ 	{
+@@ -162,6 +165,8 @@ VLIB_NODE_FN (ip4_load_balance_node) (vlib_main_t * vm,
+ 	    }
+ 	  dpo1 = load_balance_get_fwd_bucket
+ 	    (lb1, (hc1 & (lb1->lb_n_buckets_minus_1)));
++	  dpo1 = mirsw_hash_override_ip4 (dpo1, lbi1,
++					  vnet_buffer (b[1])->ip.fib_index, ip1);
+ 	}
+       else
+ 	{
+@@ -211,6 +216,8 @@ VLIB_NODE_FN (ip4_load_balance_node) (vlib_main_t * vm,
+ 	    }
+ 	  dpo0 = load_balance_get_fwd_bucket
+ 	    (lb0, (hc0 & (lb0->lb_n_buckets_minus_1)));
++	  dpo0 = mirsw_hash_override_ip4 (dpo0, lbi0,
++					  vnet_buffer (b[0])->ip.fib_index, ip0);
+ 	}
+       else
+ 	{
+diff --git a/src/vnet/ip/ip4_forward.h b/src/vnet/ip/ip4_forward.h
+index 8875bd49e..db5e46cf6 100644
+--- a/src/vnet/ip/ip4_forward.h
++++ b/src/vnet/ip/ip4_forward.h
+@@ -12,6 +12,7 @@
+ #include <vnet/fib/ip4_fib.h>
+ #include <vnet/dpo/load_balance_map.h>
+ #include <vnet/ip/ip4_inlines.h>
++#include <vnet/fib/mirsw_hash.h>
+ 
+ /**
+  * @file
+@@ -113,6 +114,8 @@ ip4_lookup_inline (vlib_main_t * vm,
+ 	    load_balance_get_fwd_bucket (lb0,
+ 					 (hash_c0 &
+ 					  (lb0->lb_n_buckets_minus_1)));
++	  dpo0 = mirsw_hash_override_ip4 (dpo0, lb_index0,
++					  vnet_buffer (b[0])->ip.fib_index, ip0);
+ 	}
+       else
+ 	{
+@@ -127,6 +130,8 @@ ip4_lookup_inline (vlib_main_t * vm,
+ 	    load_balance_get_fwd_bucket (lb1,
+ 					 (hash_c1 &
+ 					  (lb1->lb_n_buckets_minus_1)));
++	  dpo1 = mirsw_hash_override_ip4 (dpo1, lb_index1,
++					  vnet_buffer (b[1])->ip.fib_index, ip1);
+ 	}
+       else
+ 	{
+@@ -141,6 +146,8 @@ ip4_lookup_inline (vlib_main_t * vm,
+ 	    load_balance_get_fwd_bucket (lb2,
+ 					 (hash_c2 &
+ 					  (lb2->lb_n_buckets_minus_1)));
++	  dpo2 = mirsw_hash_override_ip4 (dpo2, lb_index2,
++					  vnet_buffer (b[2])->ip.fib_index, ip2);
+ 	}
+       else
+ 	{
+@@ -155,6 +162,8 @@ ip4_lookup_inline (vlib_main_t * vm,
+ 	    load_balance_get_fwd_bucket (lb3,
+ 					 (hash_c3 &
+ 					  (lb3->lb_n_buckets_minus_1)));
++	  dpo3 = mirsw_hash_override_ip4 (dpo3, lb_index3,
++					  vnet_buffer (b[3])->ip.fib_index, ip3);
+ 	}
+       else
+ 	{
+@@ -241,6 +250,8 @@ ip4_lookup_inline (vlib_main_t * vm,
+ 	    load_balance_get_fwd_bucket (lb0,
+ 					 (hash_c0 &
+ 					  (lb0->lb_n_buckets_minus_1)));
++	  dpo0 = mirsw_hash_override_ip4 (dpo0, lb_index0,
++					  vnet_buffer (b[0])->ip.fib_index, ip0);
+ 	}
+       else
+ 	{
+@@ -255,6 +266,8 @@ ip4_lookup_inline (vlib_main_t * vm,
+ 	    load_balance_get_fwd_bucket (lb1,
+ 					 (hash_c1 &
+ 					  (lb1->lb_n_buckets_minus_1)));
++	  dpo1 = mirsw_hash_override_ip4 (dpo1, lb_index1,
++					  vnet_buffer (b[1])->ip.fib_index, ip1);
+ 	}
+       else
+ 	{
+@@ -313,6 +326,8 @@ ip4_lookup_inline (vlib_main_t * vm,
+ 	    load_balance_get_fwd_bucket (lb0,
+ 					 (hash_c0 &
+ 					  (lb0->lb_n_buckets_minus_1)));
++	  dpo0 = mirsw_hash_override_ip4 (dpo0, lbi0,
++					  vnet_buffer (b[0])->ip.fib_index, ip0);
+ 	}
+       else
+ 	{
+diff --git a/src/vnet/ip/ip6_forward.c b/src/vnet/ip/ip6_forward.c
+index eee3dae85..3456b6327 100644
+--- a/src/vnet/ip/ip6_forward.c
++++ b/src/vnet/ip/ip6_forward.c
+@@ -26,6 +26,7 @@
+ #include <vppinfra/bihash_template.c>
+ #endif
+ #include <vnet/ip/ip6_forward.h>
++#include <vnet/fib/mirsw_hash.h>
+ #include <vnet/interface_output.h>
+ 
+ /* Flag used by IOAM code. Classifier sets it pop-hop-by-hop checks it */
+@@ -776,6 +777,8 @@ VLIB_NODE_FN (ip6_load_balance_node) (vlib_main_t * vm,
+ 	    }
+ 	  dpo0 = load_balance_get_fwd_bucket
+ 	    (lb0, (hc0 & (lb0->lb_n_buckets_minus_1)));
++	  dpo0 = mirsw_hash_override_ip6 (dpo0, lbi0,
++					  vnet_buffer (b[0])->ip.fib_index, ip0);
+ 	}
+       else
+ 	{
+@@ -795,6 +798,8 @@ VLIB_NODE_FN (ip6_load_balance_node) (vlib_main_t * vm,
+ 	    }
+ 	  dpo1 = load_balance_get_fwd_bucket
+ 	    (lb1, (hc1 & (lb1->lb_n_buckets_minus_1)));
++	  dpo1 = mirsw_hash_override_ip6 (dpo1, lbi1,
++					  vnet_buffer (b[1])->ip.fib_index, ip1);
+ 	}
+       else
+ 	{
+@@ -857,6 +862,8 @@ VLIB_NODE_FN (ip6_load_balance_node) (vlib_main_t * vm,
+ 	    }
+ 	  dpo0 = load_balance_get_fwd_bucket
+ 	    (lb0, (hc0 & (lb0->lb_n_buckets_minus_1)));
++	  dpo0 = mirsw_hash_override_ip6 (dpo0, lbi0,
++					  vnet_buffer (b[0])->ip.fib_index, ip0);
+ 	}
+       else
+ 	{
+diff --git a/src/vnet/ip/ip6_forward.h b/src/vnet/ip/ip6_forward.h
+index f6d3762fd..26b911010 100644
+--- a/src/vnet/ip/ip6_forward.h
++++ b/src/vnet/ip/ip6_forward.h
+@@ -11,6 +11,7 @@
+ #include <vnet/fib/ip6_fib.h>
+ #include <vnet/dpo/load_balance_map.h>
+ #include <vnet/ip/ip6_inlines.h>
++#include <vnet/fib/mirsw_hash.h>
+ 
+ /**
+  * @file
+@@ -100,6 +101,8 @@ ip6_lookup_inline (vlib_main_t * vm,
+ 		load_balance_get_fwd_bucket (lb0,
+ 					     (vnet_buffer (p0)->ip.flow_hash &
+ 					      (lb0->lb_n_buckets_minus_1)));
++	      dpo0 = mirsw_hash_override_ip6 (dpo0, lbi0,
++						 vnet_buffer (p0)->ip.fib_index, ip0);
+ 	    }
+ 	  else
+ 	    {
+@@ -114,6 +117,8 @@ ip6_lookup_inline (vlib_main_t * vm,
+ 		load_balance_get_fwd_bucket (lb1,
+ 					     (vnet_buffer (p1)->ip.flow_hash &
+ 					      (lb1->lb_n_buckets_minus_1)));
++	      dpo1 = mirsw_hash_override_ip6 (dpo1, lbi1,
++						 vnet_buffer (p1)->ip.fib_index, ip1);
+ 	    }
+ 	  else
+ 	    {
+@@ -232,6 +237,9 @@ ip6_lookup_inline (vlib_main_t * vm,
+ 	  dpo0 = load_balance_get_bucket_i (lb0,
+ 					    (vnet_buffer (p0)->ip.flow_hash &
+ 					     lb0->lb_n_buckets_minus_1));
++	  if (PREDICT_FALSE (lb0->lb_n_buckets > 1))
++	    dpo0 = mirsw_hash_override_ip6 (dpo0, lbi0,
++					    vnet_buffer (p0)->ip.fib_index, ip0);
+ 	  next0 = dpo0->dpoi_next_node;
+ 
+ 	  /* Only process the HBH Option Header if explicitly configured to do so */

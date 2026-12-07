@@ -1,0 +1,3 @@
+# VPP patches for platform mir (eVPP), applied in order by build/sonic/build-mir.sh step 4b
+# on top of the platform's own vppbld/patches/series, in work/mir-sonic-vpp only.
+0001-mirsw-flow-hash-algo.patch
