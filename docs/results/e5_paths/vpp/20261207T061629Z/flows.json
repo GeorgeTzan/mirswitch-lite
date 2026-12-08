@@ -1,0 +1,252 @@
+[
+ {
+  "i": 0,
+  "src_ip": "192.168.11.10",
+  "dst_ip": "192.168.12.10",
+  "proto": 17,
+  "src_port": 27806,
+  "dst_port": 21961,
+  "before": {
+   "Ethernet0": 40,
+   "Ethernet1": 40
+  },
+  "after": {
+   "Ethernet0": 242,
+   "Ethernet1": 42
+  },
+  "delta": {
+   "Ethernet0": 202,
+   "Ethernet1": 2
+  },
+  "sent": "sent 200 27806 21961 192.168.12.10",
+  "actual": "10.0.0.0",
+  "actual_iface": "Ethernet0",
+  "predicted": "10.0.0.0",
+  "consistent": true
+ },
+ {
+  "i": 1,
+  "src_ip": "192.168.11.10",
+  "dst_ip": "192.168.12.10",
+  "proto": 17,
+  "src_port": 52932,
+  "dst_port": 63371,
+  "before": {
+   "Ethernet0": 244,
+   "Ethernet1": 44
+  },
+  "after": {
+   "Ethernet0": 246,
+   "Ethernet1": 246
+  },
+  "delta": {
+   "Ethernet0": 2,
+   "Ethernet1": 202
+  },
+  "sent": "sent 200 52932 63371 192.168.12.10",
+  "actual": "10.0.0.4",
+  "actual_iface": "Ethernet1",
+  "predicted": "10.0.0.0",
+  "consistent": false
+ },
+ {
+  "i": 2,
+  "src_ip": "192.168.11.10",
+  "dst_ip": "192.168.12.10",
+  "proto": 17,
+  "src_port": 53542,
+  "dst_port": 43438,
+  "before": {
+   "Ethernet0": 246,
+   "Ethernet1": 246
+  },
+  "after": {
+   "Ethernet0": 248,
+   "Ethernet1": 448
+  },
+  "delta": {
+   "Ethernet0": 2,
+   "Ethernet1": 202
+  },
+  "sent": "sent 200 53542 43438 192.168.12.10",
+  "actual": "10.0.0.4",
+  "actual_iface": "Ethernet1",
+  "predicted": "10.0.0.4",
+  "consistent": true
+ },
+ {
+  "i": 3,
+  "src_ip": "192.168.11.10",
+  "dst_ip": "192.168.12.10",
+  "proto": 17,
+  "src_port": 26726,
+  "dst_port": 58965,
+  "before": {
+   "Ethernet0": 248,
+   "Ethernet1": 448
+  },
+  "after": {
+   "Ethernet0": 450,
+   "Ethernet1": 450
+  },
+  "delta": {
+   "Ethernet0": 202,
+   "Ethernet1": 2
+  },
+  "sent": "sent 200 26726 58965 192.168.12.10",
+  "actual": "10.0.0.0",
+  "actual_iface": "Ethernet0",
+  "predicted": "10.0.0.0",
+  "consistent": true
+ },
+ {
+  "i": 4,
+  "src_ip": "192.168.11.10",
+  "dst_ip": "192.168.12.10",
+  "proto": 17,
+  "src_port": 34633,
+  "dst_port": 59666,
+  "before": {
+   "Ethernet0": 450,
+   "Ethernet1": 450
+  },
+  "after": {
+   "Ethernet0": 652,
+   "Ethernet1": 452
+  },
+  "delta": {
+   "Ethernet0": 202,
+   "Ethernet1": 2
+  },
+  "sent": "sent 200 34633 59666 192.168.12.10",
+  "actual": "10.0.0.0",
+  "actual_iface": "Ethernet0",
+  "predicted": "10.0.0.4",
+  "consistent": false
+ },
+ {
+  "i": 5,
+  "src_ip": "192.168.11.10",
+  "dst_ip": "192.168.12.10",
+  "proto": 17,
+  "src_port": 59389,
+  "dst_port": 41753,
+  "before": {
+   "Ethernet0": 652,
+   "Ethernet1": 452
+  },
+  "after": {
+   "Ethernet0": 854,
+   "Ethernet1": 454
+  },
+  "delta": {
+   "Ethernet0": 202,
+   "Ethernet1": 2
+  },
+  "sent": "sent 200 59389 41753 192.168.12.10",
+  "actual": "10.0.0.0",
+  "actual_iface": "Ethernet0",
+  "predicted": "10.0.0.4",
+  "consistent": false
+ },
+ {
+  "i": 6,
+  "src_ip": "192.168.11.10",
+  "dst_ip": "192.168.12.10",
+  "proto": 17,
+  "src_port": 56474,
+  "dst_port": 28589,
+  "before": {
+   "Ethernet0": 854,
+   "Ethernet1": 454
+  },
+  "after": {
+   "Ethernet0": 856,
+   "Ethernet1": 656
+  },
+  "delta": {
+   "Ethernet0": 2,
+   "Ethernet1": 202
+  },
+  "sent": "sent 200 56474 28589 192.168.12.10",
+  "actual": "10.0.0.4",
+  "actual_iface": "Ethernet1",
+  "predicted": "10.0.0.4",
+  "consistent": true
+ },
+ {
+  "i": 7,
+  "src_ip": "192.168.11.10",
+  "dst_ip": "192.168.12.10",
+  "proto": 17,
+  "src_port": 57523,
+  "dst_port": 36925,
+  "before": {
+   "Ethernet0": 856,
+   "Ethernet1": 656
+  },
+  "after": {
+   "Ethernet0": 1060,
+   "Ethernet1": 660
+  },
+  "delta": {
+   "Ethernet0": 204,
+   "Ethernet1": 4
+  },
+  "sent": "sent 200 57523 36925 192.168.12.10",
+  "actual": "10.0.0.0",
+  "actual_iface": "Ethernet0",
+  "predicted": "10.0.0.4",
+  "consistent": false
+ },
+ {
+  "i": 8,
+  "src_ip": "192.168.11.10",
+  "dst_ip": "192.168.12.10",
+  "proto": 17,
+  "src_port": 52171,
+  "dst_port": 50243,
+  "before": {
+   "Ethernet0": 1060,
+   "Ethernet1": 660
+  },
+  "after": {
+   "Ethernet0": 1263,
+   "Ethernet1": 663
+  },
+  "delta": {
+   "Ethernet0": 203,
+   "Ethernet1": 3
+  },
+  "sent": "sent 200 52171 50243 192.168.12.10",
+  "actual": "10.0.0.0",
+  "actual_iface": "Ethernet0",
+  "predicted": "10.0.0.0",
+  "consistent": true
+ },
+ {
+  "i": 9,
+  "src_ip": "192.168.11.10",
+  "dst_ip": "192.168.12.10",
+  "proto": 17,
+  "src_port": 58438,
+  "dst_port": 29931,
+  "before": {
+   "Ethernet0": 1263,
+   "Ethernet1": 663
+  },
+  "after": {
+   "Ethernet0": 1265,
+   "Ethernet1": 865
+  },
+  "delta": {
+   "Ethernet0": 2,
+   "Ethernet1": 202
+  },
+  "sent": "sent 200 58438 29931 192.168.12.10",
+  "actual": "10.0.0.4",
+  "actual_iface": "Ethernet1",
+  "predicted": "10.0.0.0",
+  "consistent": false
+ }
+]

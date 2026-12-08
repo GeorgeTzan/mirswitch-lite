@@ -1,0 +1,59 @@
+{
+  "bgp_up_s": 30.6,
+  "complete": true,
+  "consistent": 105,
+  "counters": {
+    "command": "portstat -j",
+    "counterpoll": "port enable (1000 ms)",
+    "field": "TX_OK",
+    "settle_s": 2.5
+  },
+  "deploy": {
+    "destroy_s": 0.5563080389983952,
+    "links_s": 0.11155232600867748,
+    "nodes_s": 40.885979320970364,
+    "ready_s": 38.534278845007066,
+    "total_s": 40.99753164697904
+  },
+  "exp": "e5_paths",
+  "finished": "2026-12-07T05:57:59Z",
+  "flow_seed": 2026,
+  "git_rev": "1279685",
+  "hash_platform": "x86_64-mirlab_alpha32-r0",
+  "hash_platform_source": "lab/topo/production-ref.yml:leaf1 hardware.platform",
+  "idle": {
+    "delta": {
+      "Ethernet0": 2,
+      "Ethernet1": 2
+    },
+    "seconds": 2.0
+  },
+  "idle_delta_max": 2,
+  "members": {
+    "10.0.0.0": "Ethernet0",
+    "10.0.0.4": "Ethernet1"
+  },
+  "n": 200,
+  "per_spine": {
+    "actual": {
+      "10.0.0.0": 102,
+      "10.0.0.4": 98
+    },
+    "predicted": {
+      "10.0.0.0": 103,
+      "10.0.0.4": 97
+    }
+  },
+  "pkts_per_flow": 200,
+  "platform": "vpp",
+  "poll_sleep_usec": 100,
+  "prefix": "192.168.12.0/24",
+  "quick": false,
+  "rate": 0.525,
+  "run_id": "20261207T054506Z",
+  "started": "2026-12-07T05:45:06Z",
+  "status": "ok",
+  "threshold": 150,
+  "topo": "fab",
+  "unattributed": 0
+}
