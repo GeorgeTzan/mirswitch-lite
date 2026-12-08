@@ -1,0 +1,20 @@
+# E1 (feature checklist) on vs/vpp: fabric.yml plus BFD (E6's 100 ms x 3) and
+# IPv6 next to IPv4 on every link (subnet6) and host (ip6), for the IPv4/IPv6 row. Each
+# switch-switch link has an IPv4 and an IPv6 BGP session. lab/topo/e1-mir.yml is the same on mir.
+name: e1
+switches:
+  - {name: spine1, role: spine, asn: 65000, loopback: 10.255.0.1/32, mac: "52:54:00:aa:00:01"}
+  - {name: spine2, role: spine, asn: 65000, loopback: 10.255.0.2/32, mac: "52:54:00:aa:00:02"}
+  - {name: leaf1,  role: leaf,  asn: 65001, loopback: 10.255.1.1/32, mac: "52:54:00:aa:01:01"}
+  - {name: leaf2,  role: leaf,  asn: 65002, loopback: 10.255.1.2/32, mac: "52:54:00:aa:01:02"}
+hosts:
+  - {name: h1, ip: 192.168.11.10/24, gateway: 192.168.11.1, ip6: "fd00:11::10/64", gateway6: "fd00:11::1"}
+  - {name: h2, ip: 192.168.12.10/24, gateway: 192.168.12.1, ip6: "fd00:12::10/64", gateway6: "fd00:12::1"}
+links:
+  - {a: spine1:0, b: leaf1:0, subnet: 10.0.0.0/31, subnet6: "fd00:0:0:1::/127"}
+  - {a: spine1:1, b: leaf2:0, subnet: 10.0.0.2/31, subnet6: "fd00:0:0:2::/127"}
+  - {a: spine2:0, b: leaf1:1, subnet: 10.0.0.4/31, subnet6: "fd00:0:0:3::/127"}
+  - {a: spine2:1, b: leaf2:1, subnet: 10.0.0.6/31, subnet6: "fd00:0:0:4::/127"}
+  - {a: leaf1:2,  b: h1:0,    subnet: 192.168.11.0/24, subnet6: "fd00:11::/64"}
+  - {a: leaf2:2,  b: h2:0,    subnet: 192.168.12.0/24, subnet6: "fd00:12::/64"}
+bfd: {interval_ms: 100, multiplier: 3}

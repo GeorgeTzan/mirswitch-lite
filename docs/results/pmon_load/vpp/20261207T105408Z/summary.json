@@ -1,0 +1,156 @@
+{
+  "bgp_up_s": 30.7,
+  "complete": true,
+  "daemons": [
+    "xcvrd",
+    "thermalctld",
+    "psud",
+    "syseepromd",
+    "rsyslogd"
+  ],
+  "deploy": {
+    "destroy_s": 0.5888164209900424,
+    "links_s": 0.12186240300070494,
+    "nodes_s": 37.808036264032125,
+    "ready_s": 35.414520083984826,
+    "total_s": 37.92989866703283
+  },
+  "exp": "pmon_load",
+  "finished": "2026-12-07T10:59:23Z",
+  "git_dirty": true,
+  "git_rev": "57e2155",
+  "phases": {
+    "shipped": {
+      "mean": {
+        "container_cpu_pct": 19.063,
+        "psud_cpu_pct": 0.0,
+        "rsyslogd_cpu_pct": 0.003,
+        "syseepromd_cpu_pct": 0.0,
+        "syslog_bytes_per_min": 765.0,
+        "syslog_lines_per_min": 5.815,
+        "thermalctld_cpu_pct": 0.0,
+        "xcvrd_cpu_pct": 0.0
+      },
+      "switches": {
+        "leaf1": {
+          "container_cpu_pct": 19.368,
+          "cpu_pct": {
+            "psud": 0.0,
+            "rsyslogd": 0.0,
+            "syseepromd": 0.0,
+            "thermalctld": 0.0,
+            "xcvrd": 0.0
+          },
+          "seconds": 180.5,
+          "syslog": {
+            "bytes_per_min": 915.2,
+            "lines_per_min": 6.98,
+            "lines_per_min_by_daemon": {
+              "psud": 0.0,
+              "rsyslogd": 0.0,
+              "syseepromd": 0.0,
+              "thermalctld": 0.0,
+              "xcvrd": 0.0
+            },
+            "no_flags_lines": 0,
+            "rotated": false
+          }
+        },
+        "leaf2": {
+          "container_cpu_pct": 19.711,
+          "cpu_pct": {
+            "psud": 0.0,
+            "rsyslogd": 0.0,
+            "syseepromd": 0.0,
+            "thermalctld": 0.0,
+            "xcvrd": 0.0
+          },
+          "seconds": 180.5,
+          "syslog": {
+            "bytes_per_min": 915.2,
+            "lines_per_min": 6.98,
+            "lines_per_min_by_daemon": {
+              "psud": 0.0,
+              "rsyslogd": 0.0,
+              "syseepromd": 0.0,
+              "thermalctld": 0.0,
+              "xcvrd": 0.0
+            },
+            "no_flags_lines": 0,
+            "rotated": false
+          }
+        },
+        "spine1": {
+          "container_cpu_pct": 18.685,
+          "cpu_pct": {
+            "psud": 0.0,
+            "rsyslogd": 0.006,
+            "syseepromd": 0.0,
+            "thermalctld": 0.0,
+            "xcvrd": 0.0
+          },
+          "seconds": 180.6,
+          "syslog": {
+            "bytes_per_min": 614.8,
+            "lines_per_min": 4.65,
+            "lines_per_min_by_daemon": {
+              "psud": 0.0,
+              "rsyslogd": 0.0,
+              "syseepromd": 0.0,
+              "thermalctld": 0.0,
+              "xcvrd": 0.0
+            },
+            "no_flags_lines": 0,
+            "rotated": false
+          }
+        },
+        "spine2": {
+          "container_cpu_pct": 18.487,
+          "cpu_pct": {
+            "psud": 0.0,
+            "rsyslogd": 0.006,
+            "syseepromd": 0.0,
+            "thermalctld": 0.0,
+            "xcvrd": 0.0
+          },
+          "seconds": 180.6,
+          "syslog": {
+            "bytes_per_min": 614.8,
+            "lines_per_min": 4.65,
+            "lines_per_min_by_daemon": {
+              "psud": 0.0,
+              "rsyslogd": 0.0,
+              "syseepromd": 0.0,
+              "thermalctld": 0.0,
+              "xcvrd": 0.0
+            },
+            "no_flags_lines": 0,
+            "rotated": false
+          }
+        }
+      }
+    }
+  },
+  "platform": "vpp",
+  "poll_sleep_usec": 100,
+  "quick": false,
+  "run_id": "20261207T105408Z",
+  "started": "2026-12-07T10:54:08Z",
+  "status": "ok",
+  "supervisor_before": {
+    "leaf1": {
+      "rsyslogd": "RUNNING"
+    },
+    "leaf2": {
+      "rsyslogd": "RUNNING"
+    },
+    "spine1": {
+      "rsyslogd": "RUNNING"
+    },
+    "spine2": {
+      "rsyslogd": "RUNNING"
+    }
+  },
+  "topo": "fab",
+  "window_s": 180
+}
