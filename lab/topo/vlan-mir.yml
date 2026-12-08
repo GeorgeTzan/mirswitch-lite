@@ -1,0 +1,16 @@
+# vlan.yml on the mir platform: leaf1 is a MirLab Alpha32 (its EEPROM base MAC
+# is vlan.yml's mac). h1 and h2 share Vlan1002, h3 is alone in Vlan1003. On mir the VLAN
+# router interfaces and members go through SAI-VPP's OpPlan (patches/sairedis/0003), and
+# `mlab sai leaf1 log` lists each one's steps.
+name: vlan
+switches:
+  - {name: leaf1, role: leaf, asn: 65001, loopback: 10.255.1.1/32,
+     hardware: {platform: x86_64-mirlab_alpha32-r0, serial: MLA32-0001, base_mac: "52:54:00:aa:01:01"}}
+hosts:
+  - {name: h1, ip: 192.168.12.10/24, gateway: 192.168.12.1}
+  - {name: h2, ip: 192.168.12.11/24, gateway: 192.168.12.1}
+  - {name: h3, ip: 192.168.13.10/24, gateway: 192.168.13.1}
+links:
+  - {a: leaf1:0, b: h1:0, subnet: 192.168.12.0/24, vlan: 1002}
+  - {a: leaf1:1, b: h2:0, subnet: 192.168.12.0/24, vlan: 1002}
+  - {a: leaf1:2, b: h3:0, subnet: 192.168.13.0/24, vlan: 1003}

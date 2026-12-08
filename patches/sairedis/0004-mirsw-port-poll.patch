@@ -1,0 +1,234 @@
+mirsw: periodic port status scan for af_packet ports (hardware status report)
+
+Part of mirswitch-lite (NSDI '26 MirSwitch §3.2.1). A mir port is a VPP af_packet
+interface on a veth, and the veth's carrier is the emulated link. VPP's af_packet sets
+LINK_UP when the interface is created or set admin up (plugins/af_packet/af_packet.c,
+device.c) and never follows the carrier, so when the peer goes down VPP's sw_interface
+flags stay up, no VPP link event comes, and upstream SAI-VPP never reports the port down
+(measured before this patch: Ethernet0 stayed oper up in APPL_DB while its veth was
+NO-CARRIER; BGP fell only at its hold timer).
+
+Once a second a mirsw::Ticker (started in vpp_dp_initialize, stopped first in the
+destructor) queues a VPP_MIRSW_PORT_SCAN platform event; the vslib event queue thread
+applies it under m_apimutex like the other platform events (SwitchVpp::mirswScanPorts,
+new SwitchVppPortScan.cpp): for each host interface whose VPP interface is af_packet
+("host-<dev>"), /sys/class/net/<dev>/operstate is compared with SAI_PORT_ATTR_OPER_STATUS
+(what SONiC was last told) and a difference is sent with send_port_oper_status_notification.
+Log line: "mirsw-portscan: <port> (<hwif>, <dev>) oper UP|DOWN". Upstream's VPP link
+event path is unchanged; the scan only corrects it. It reads sysfs only, no VPP API call
+(upstream removed its periodic resync because per-interface dumps exhausted VPP's client
+heap). Non-af_packet interfaces are skipped.
+
+The decisions (which device backs a port, what an operstate means, whether to notify) and
+the ticker are mirsw's (MirswPortScan.{h,cpp}, copied from mirswitch/semantic by
+build-mir.sh, unit-tested in tests/MirswPortScanTest.cpp).
+
+diff --git a/vslib/Makefile.am b/vslib/Makefile.am
+index e5befe6f..7319afe8 100644
+--- a/vslib/Makefile.am
++++ b/vslib/Makefile.am
+@@ -110,6 +110,8 @@ libSaiVS_a_SOURCES +=\
+ 					  vpp/SwitchVppSemantic.cpp \
+ 					  vpp/SwitchVppHash.cpp \
+ 					  vpp/MirswHash.cpp \
++					  vpp/SwitchVppPortScan.cpp \
++					  vpp/MirswPortScan.cpp \
+ 					  vpp/ShadowFib.cpp \
+ 					  vpp/PendingQueue.cpp \
+ 					  vpp/OpPlan.cpp \
+diff --git a/vslib/vpp/SwitchVpp.cpp b/vslib/vpp/SwitchVpp.cpp
+index ae52195e..3e4c4cf8 100644
+--- a/vslib/vpp/SwitchVpp.cpp
++++ b/vslib/vpp/SwitchVpp.cpp
+@@ -109,6 +109,9 @@ SwitchVpp::~SwitchVpp()
+     // callback fires against a partially-destroyed object during join().
+     deinitFdbEventHandling();
+ 
++    // mirsw: no more port scan ticks (they queue events for this switch)
++    mirswStopPortScan();
++
+     // Signal the vpp events thread to stop
+     m_run_vpp_events_thread = false;
+ 
+diff --git a/vslib/vpp/SwitchVpp.h b/vslib/vpp/SwitchVpp.h
+index 2db7d595..4fcd13da 100644
+--- a/vslib/vpp/SwitchVpp.h
++++ b/vslib/vpp/SwitchVpp.h
+@@ -26,6 +26,7 @@
+ #include "PendingQueue.h"
+ #include "Introspect.h"
+ #include "MirswHash.h"
++#include "MirswPortScan.h"
+ 
+ #include "vppxlate/SaiVppXlate.h"
+ #include "vppxlate/SaiRouteStats.h"
+@@ -2051,6 +2052,14 @@ namespace saivs
+             // only flags that a resync is due, and it runs under m_apimutex.
+             void serviceDeferredOperStatusResync();
+ 
++            // mirswitch-lite (patches/sairedis/0004, SwitchVppPortScan.cpp): the af_packet
++            // port status scan, every MIRSW_PORT_SCAN_MS on the vslib event queue thread
++            enum { MIRSW_PORT_SCAN_MS = 1000 };
++            std::unique_ptr<mirsw::Ticker> m_mirswPortScan;
++            void mirswScanPorts();
++            void mirswStartPortScan();
++            void mirswStopPortScan();
++
+             void startVppEventsThread();
+ 
+         private: // VPP
+diff --git a/vslib/vpp/SwitchVppPortScan.cpp b/vslib/vpp/SwitchVppPortScan.cpp
+new file mode 100644
+index 00000000..70591cb2
+--- /dev/null
++++ b/vslib/vpp/SwitchVppPortScan.cpp
+@@ -0,0 +1,108 @@
++#include "SwitchVpp.h"
++#include "EventPayloadVppEvent.h"
++
++#include "swss/logger.h"
++#include "meta/sai_serialize.h"
++
++#include <chrono>
++#include <cstring>
++#include <memory>
++
++/*
++ * mirswitch-lite: the periodic port status scan (NSDI '26 MirSwitch §3.2.1, hardware status
++ * report). A mir port is a VPP af_packet interface on a veth, and the veth's
++ * carrier is the emulated link. VPP's af_packet sets LINK_UP when the interface is created
++ * or set admin up and never follows the carrier, so upstream's VPP link events
++ * (vl_api_sw_interface_event_t_handler -> asyncIntfStateUpdate) never report a peer that
++ * went down, and VPP's sw_interface flags say up. Once a second (mirsw::Ticker, started in
++ * vpp_dp_initialize) a VPP_MIRSW_PORT_SCAN event is queued; the vslib event queue thread
++ * runs this under m_apimutex, like the other platform events: each front panel port's veth
++ * operstate is compared with what SONiC was last told (SAI_PORT_ATTR_OPER_STATUS, which
++ * every notification updates), and a difference is sent. Upstream's event path stays; this
++ * only corrects it. Reads sysfs only: no VPP API call (upstream dropped its periodic
++ * resync because per-interface dumps exhausted VPP's client heap). The decisions are
++ * mirsw's (MirswPortScan.{h,cpp}, unit-tested in mirswitch/semantic/tests).
++ */
++
++using namespace saivs;
++
++void SwitchVpp::mirswScanPorts()
++{
++    SWSS_LOG_ENTER();
++
++    for (auto& kvp: m_hostif_info_map)
++    {
++        const std::string& tapname = kvp.first;
++        auto& info = kvp.second;
++
++        if (!info)
++        {
++            continue;
++        }
++
++        const std::string hwif = m_ifaceRegistry.resolveHwIfByOsIf(tapname);
++        const std::string dev = mirsw::afPacketDevice(hwif);
++
++        if (dev.empty())
++        {
++            continue;  // not an af_packet port: VPP's link events are its status
++        }
++
++        const mirsw::LinkState seen = mirsw::readOperstate("/sys", dev);
++
++        sai_attribute_t attr;
++        attr.id = SAI_PORT_ATTR_OPER_STATUS;
++
++        const bool known = get(SAI_OBJECT_TYPE_PORT, info->m_portId, 1, &attr) == SAI_STATUS_SUCCESS;
++        const bool reportedUp = known &&
++            static_cast<sai_port_oper_status_t>(attr.value.s32) == SAI_PORT_OPER_STATUS_UP;
++
++        bool up = false;
++
++        if (!mirsw::portScanDecision(seen, known, reportedUp, up))
++        {
++            continue;
++        }
++
++        send_port_oper_status_notification(info->m_portId,
++                up ? SAI_PORT_OPER_STATUS_UP : SAI_PORT_OPER_STATUS_DOWN, false);
++
++        SWSS_LOG_NOTICE("mirsw-portscan: %s (%s, %s) oper %s", tapname.c_str(), hwif.c_str(),
++                dev.c_str(), up ? "UP" : "DOWN");
++    }
++}
++
++void SwitchVpp::mirswStartPortScan()
++{
++    SWSS_LOG_ENTER();
++
++    if (!m_switchConfig || !m_switchConfig->m_eventQueue)
++    {
++        SWSS_LOG_WARN("mirsw-portscan: no event queue, af_packet port status scan off");
++        return;
++    }
++
++    auto queue = m_switchConfig->m_eventQueue;
++
++    m_mirswPortScan.reset(new mirsw::Ticker(std::chrono::milliseconds(MIRSW_PORT_SCAN_MS), [this, queue] {
++        vpp_event_info_t ev;
++        memset(&ev, 0, sizeof(ev));
++        ev.type = VPP_MIRSW_PORT_SCAN;
++        auto payload = std::make_shared<EventPayloadVppEvent>(m_switch_id, ev);
++        queue->enqueue(std::make_shared<Event>(EVENT_TYPE_PLATFORM_EVENT, payload));
++    }));
++
++    m_mirswPortScan->start();
++
++    SWSS_LOG_NOTICE("mirsw-portscan: af_packet port status scan every %d ms", MIRSW_PORT_SCAN_MS);
++}
++
++void SwitchVpp::mirswStopPortScan()
++{
++    SWSS_LOG_ENTER();
++
++    if (m_mirswPortScan)
++    {
++        m_mirswPortScan->stop();
++    }
++}
+diff --git a/vslib/vpp/SwitchVppRif.cpp b/vslib/vpp/SwitchVppRif.cpp
+index 58008906..ac92c29d 100644
+--- a/vslib/vpp/SwitchVppRif.cpp
++++ b/vslib/vpp/SwitchVppRif.cpp
+@@ -682,6 +682,10 @@ void SwitchVpp::syncOnPlatformEvent(
+         SWSS_LOG_NOTICE("Received link state resync request after an event socket reconnect");
+         resyncPortOperStatus();
+     }
++    else if (ev.type == VPP_MIRSW_PORT_SCAN)
++    {
++        mirswScanPorts();
++    }
+     else if (ev.type == VPP_BFD_RESYNC)
+     {
+         // Same for BFD events
+@@ -846,6 +850,8 @@ sai_status_t SwitchVpp::vpp_dp_initialize()
+ 
+     VppEventsThreadStarted = true;
+ 
++    mirswStartPortScan();
++
+     SWSS_LOG_NOTICE("VS DP initialized");
+ 
+     return SAI_STATUS_SUCCESS;
+diff --git a/vslib/vpp/vppxlate/SaiVppXlate.h b/vslib/vpp/vppxlate/SaiVppXlate.h
+index ea1c87df..e403c3c6 100644
+--- a/vslib/vpp/vppxlate/SaiVppXlate.h
++++ b/vslib/vpp/vppxlate/SaiVppXlate.h
+@@ -301,6 +301,12 @@ _Static_assert((VPP_ACL_MIRROR_SW_IF_INDEX_MASK |
+          * re-reads the state of every BFD session (vpp_bfd_session_dump()).
+          */
+         VPP_BFD_RESYNC,
++        /*
++         * No data. mirswitch-lite (patches/sairedis/0004): the 1 s port status
++         * scan tick; the consumer compares each af_packet port's veth operstate
++         * with its reported oper status (SwitchVpp::mirswScanPorts).
++         */
++        VPP_MIRSW_PORT_SCAN,
+     } vpp_event_type_e;
+ 
+     typedef union vpp_event_data_ {

@@ -1,0 +1,62 @@
+{
+  "platform": "vs",
+  "leaf_image": "sha256:f14774c519ad1ecf8cb7d18fb6a6d2656bed5b9ec84ae91ecf7a7af11cfbd9d2",
+  "port": "Ethernet0",
+  "peer_end": "spine1 eth1",
+  "bgp_peer": "10.0.0.0",
+  "wait_s": 30.0,
+  "oper_source": "APPL_DB PORT_TABLE oper_status, polled every ~20 ms in leaf1",
+  "mirsw_portscan_lines": [],
+  "trials": [
+    {
+      "trial": 0,
+      "down_at": 1796632673.5340302,
+      "up_at": 1796632684.052472,
+      "port_down_s": 0.03,
+      "bgp_down_s": 8.728,
+      "show_interfaces_oper_after_down": "down",
+      "port_up_s": 0.033,
+      "bgp_established_s": 0.294
+    },
+    {
+      "trial": 1,
+      "down_at": 1796632684.367252,
+      "up_at": 1796632694.9948754,
+      "port_down_s": 0.016,
+      "bgp_down_s": 10.014,
+      "show_interfaces_oper_after_down": "down",
+      "port_up_s": 0.028,
+      "bgp_established_s": 0.355
+    },
+    {
+      "trial": 2,
+      "down_at": 1796632695.3694432,
+      "up_at": 1796632705.9956152,
+      "port_down_s": 0.03,
+      "bgp_down_s": 10.022,
+      "show_interfaces_oper_after_down": "down",
+      "port_up_s": 0.039,
+      "bgp_established_s": 0.375
+    },
+    {
+      "trial": 3,
+      "down_at": 1796632706.3715994,
+      "up_at": 1796632716.9839106,
+      "port_down_s": 0.017,
+      "bgp_down_s": 10.016,
+      "show_interfaces_oper_after_down": "down",
+      "port_up_s": 0.031,
+      "bgp_established_s": 0.39
+    },
+    {
+      "trial": 4,
+      "down_at": 1796632717.3786666,
+      "up_at": 1796632727.9637165,
+      "port_down_s": 0.041,
+      "bgp_down_s": 9.984,
+      "show_interfaces_oper_after_down": "down",
+      "port_up_s": 0.036,
+      "bgp_established_s": 0.397
+    }
+  ]
+}

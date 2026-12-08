@@ -1,0 +1,404 @@
+mirsw: VLAN router interfaces and VLAN members through OpPlan (one-to-many)
+
+Part of mirswitch-lite (NSDI '26 MirSwitch §3.3, one-to-many through the dependency
+tree; "OpPlan for VLANIF"). Applies after 0001 and 0002.
+
+- mirswHandles also takes SAI_OBJECT_TYPE_ROUTER_INTERFACE and VLAN_MEMBER (the four earlier
+  types unchanged), so their requests reach mirswCreate/mirswSet/mirswRemove: the entry
+  point's catch-all, then mirswUpstreamCall's savepoint. Only creates of a VLAN RIF and of
+  a VLAN member are planned; other RIF types and every set/remove of the two go to
+  upstream's handler as before (no log line).
+- vpp_create_bvi_interface (SwitchVppFdb.cpp) runs its VPP work as an mirsw::OpPlan:
+  create_loopback (upstream's BVI create, MTU, VRF table), create_bridge_domain and
+  bind_bvi (after both: upstream's bridge port, admin up, LCP pair, registry, dhcpv6
+  mroute, loopback action). The steps are upstream's code split where it was; no
+  forwarding is added. create_bridge_domain is the one new piece: upstream left the bridge
+  domain to VPP's implicit create at the first sw_interface_set_l2_bridge. When a member
+  already made it the step does nothing; otherwise it creates it (bridge_domain_add_del,
+  then the learn/forward/flood/uu-flood flags VPP's implicit create gives) and records the
+  delete as its undo.
+- createVlanMember runs vpp_create_vlan_member as the one-step plan add_bd_member.
+- mirswRunPlan: the plan runs in a TxnScope savepoint of the request's transaction, which
+  is also the plan's journal (OpPlan::setJournal): a step that fails half-way is rolled
+  back to where it started, completed steps are rolled back newest first, and the
+  savepoint is rolled back as a whole on failure (OpPlan alone does not undo a half-done
+  step). Its records go to the sai2vpp log with the request (Introspect::logPlan):
+  {"sai": "create ROUTER_INTERFACE oid:0x.. Vlan1002", "steps": [{name, after, result}]}.
+
+diff --git a/vslib/vpp/SwitchVpp.h b/vslib/vpp/SwitchVpp.h
+index fef477a5..2db7d595 100644
+--- a/vslib/vpp/SwitchVpp.h
++++ b/vslib/vpp/SwitchVpp.h
+@@ -2567,6 +2567,58 @@ namespace saivs
+             // true while upstream's handler runs for a request the adaptor accepted
+             bool m_mirswUpstream = false;
+ 
++        private: // mirsw VLANIF through OpPlan (patches/sairedis/0003), SwitchVppSemantic.cpp
++
++            /*
++             * VLAN router interfaces and VLAN members (one-to-many, NSDI '26 §3.3) reach
++             * mirswCreate too (mirswHandles), so they go through its catch-all and through
++             * mirswUpstreamCall's savepoint. Upstream's handler then runs the VPP work as an
++             * OpPlan: a VLAN RIF as create_loopback, create_bridge_domain and bind_bvi (after
++             * both), in vpp_create_bvi_interface (SwitchVppFdb.cpp); a member as
++             * add_bd_member, in createVlanMember. mirswRunPlan keeps the plan's records, and
++             * the entry point logs the request with them (Introspect::logPlan). Other RIF
++             * types, and set/remove of RIFs and members, go to upstream unchanged.
++             */
++            struct MirswBvi
++            {
++                uint32_t attr_count = 0;
++                const sai_attribute_t *attr_list = nullptr;
++                RifCreateState *state = nullptr;
++                sai_object_id_t vlan_oid = SAI_NULL_OBJECT_ID;
++                uint32_t vlan_id = 0;
++                sai_mac_t mac = {};
++                sai_object_id_t vrf = SAI_NULL_OBJECT_ID;
++                std::string hwif; // set by create_loopback
++            };
++
++            sai_status_t mirswBviLoopback(
++                    _Inout_ MirswBvi &bvi);
++
++            sai_status_t mirswBviBridgeDomain(
++                    _Inout_ MirswBvi &bvi);
++
++            sai_status_t mirswBviBind(
++                    _Inout_ MirswBvi &bvi);
++
++            // runs the plan in a savepoint of the request's transaction, with the
++            // transaction as the plan's journal; keeps its records for the log
++            bool mirswRunPlan(
++                    _In_ mirsw::OpPlan &plan);
++
++            bool mirswIsVlanRif(
++                    _In_ const MirswObject &object) const;
++
++            // "Vlan<id>" of a VLAN oid, or "" if it has none
++            std::string mirswVlanName(
++                    _In_ sai_object_id_t vlan_oid);
++
++            sai_status_t mirswCreatePlanned(
++                    _In_ std::shared_ptr<MirswObject> object,
++                    _In_ sai_attr_id_t vlan_attr);
++
++            // the records of the last plan run, cleared before each planned request
++            std::vector<mirsw::PlanRecord> m_mirswPlanRecords;
++
+         private: // mirsw platform hash set (patches/sairedis/0002), SwitchVppHash.cpp
+ 
+             /*
+diff --git a/vslib/vpp/SwitchVppFdb.cpp b/vslib/vpp/SwitchVppFdb.cpp
+index f495712d..74f1fcba 100644
+--- a/vslib/vpp/SwitchVppFdb.cpp
++++ b/vslib/vpp/SwitchVppFdb.cpp
+@@ -1412,7 +1412,20 @@ sai_status_t SwitchVpp::createVlanMember(
+ 
+     CHECK_STATUS(create_internal(SAI_OBJECT_TYPE_VLAN_MEMBER, sid, switch_id, attr_count, attr_list));
+ 
+-    sai_status_t status = vpp_create_vlan_member(attr_count, attr_list);
++    // mirsw (patches/sairedis/0003): the member's VPP work as a one-step OpPlan, in a
++    // savepoint, logged with its step by mirswCreateVlanMember
++    sai_status_t status = SAI_STATUS_FAILURE;
++    mirsw::OpPlan plan;
++    plan.add(mirsw::PlanStep{"add_bd_member", {},
++            [this, attr_count, attr_list, &status]()
++            {
++                status = vpp_create_vlan_member(attr_count, attr_list);
++                return status == SAI_STATUS_SUCCESS;
++            }, nullptr});
++    if (!mirswRunPlan(plan)) // status stays FAILURE if the step threw
++    {
++        status = status == SAI_STATUS_SUCCESS ? SAI_STATUS_FAILURE : status;
++    }
+     if (status != SAI_STATUS_SUCCESS)
+     {
+         remove_internal(SAI_OBJECT_TYPE_VLAN_MEMBER, sid);
+@@ -2362,15 +2375,53 @@ sai_status_t SwitchVpp::vpp_create_bvi_interface(
+ 	    SWSS_LOG_NOTICE("RIF src MAC not provided; using switch src MAC for BVI of vlan %u", vlan_id);
+     }
+ 
++    /*
++     * mirsw (patches/sairedis/0003): one SAI request, three VPP steps, run as an OpPlan in
++     * dependency order. Each step is upstream's code for that part, unchanged; the undo
++     * actions they record in the request's transaction undo them (OpPlan's journal: a step
++     * that fails half-way is rolled back to where it started, completed ones in reverse).
++     * The plan runs in its own savepoint, like mirswUpstreamCall's.
++     */
++    MirswBvi bvi;
++    bvi.attr_count = attr_count;
++    bvi.attr_list = attr_list;
++    bvi.state = &state;
++    bvi.vlan_oid = vlan_oid;
++    bvi.vlan_id = vlan_id;
++    memcpy(bvi.mac, mac_addr, sizeof(sai_mac_t));
++    bvi.vrf = attr_vrf->value.oid;
++
++    mirsw::OpPlan plan;
++    plan.add(mirsw::PlanStep{"create_loopback", {},
++            [this, &bvi]() { return mirswBviLoopback(bvi) == SAI_STATUS_SUCCESS; }, nullptr});
++    plan.add(mirsw::PlanStep{"create_bridge_domain", {},
++            [this, &bvi]() { return mirswBviBridgeDomain(bvi) == SAI_STATUS_SUCCESS; }, nullptr});
++    plan.add(mirsw::PlanStep{"bind_bvi", {"create_loopback", "create_bridge_domain"},
++            [this, &bvi]() { return mirswBviBind(bvi) == SAI_STATUS_SUCCESS; }, nullptr});
++
++    return mirswRunPlan(plan) ? SAI_STATUS_SUCCESS : SAI_STATUS_FAILURE;
++}
++
++// step create_loopback: VPP's BVI interface (a loopback), its MTU and its VRF table
++sai_status_t SwitchVpp::mirswBviLoopback(
++        _Inout_ MirswBvi &bvi)
++{
++    SWSS_LOG_ENTER();
++
+     auto& txn = VppTransaction::current();
++    const uint32_t vlan_id = bvi.vlan_id;
++    const uint32_t attr_count = bvi.attr_count;
++    const sai_attribute_t *attr_list = bvi.attr_list;
++    RifCreateState &state = *bvi.state;
+ 
+     //Create BVI interface
+-    if (create_bvi_interface(mac_addr, vlan_id) != 0)
++    if (create_bvi_interface(bvi.mac, vlan_id) != 0)
+     {
+         SWSS_LOG_ERROR("Failed to create BVI for VLAN %u", vlan_id);
+         return SAI_STATUS_FAILURE;
+     }
+     const std::string bvi_hwif = VppVlanInterface::hwifNameFor(static_cast<uint16_t>(vlan_id));
++    bvi.hwif = bvi_hwif;
+     state.hwif = bvi_hwif;
+     state.interface_created = true;
+ 
+@@ -2409,13 +2460,77 @@ sai_status_t SwitchVpp::vpp_create_bvi_interface(
+     // IP2ME routes.
+     std::string linux_ifname = "Vlan" + std::to_string(vlan_id);
+ 
+-    if (vpp_router_interface_set_vrf(attr_vrf->value.oid, bvi_hwif.c_str(), 0, linux_ifname.c_str(), &state) != SAI_STATUS_SUCCESS)
++    if (vpp_router_interface_set_vrf(bvi.vrf, bvi_hwif.c_str(), 0, linux_ifname.c_str(), &state) != SAI_STATUS_SUCCESS)
+     {
+         SWSS_LOG_ERROR("Failed to bind %s to the table of VRF(%s)", bvi_hwif.c_str(),
+-                       sai_serialize_object_id(attr_vrf->value.oid).c_str());
++                       sai_serialize_object_id(bvi.vrf).c_str());
+         return SAI_STATUS_FAILURE;
+     }
+ 
++    return SAI_STATUS_SUCCESS;
++}
++
++/*
++ * step create_bridge_domain: the VLAN's bridge domain (bd_id = VLAN id). Upstream leaves it
++ * to VPP, which makes it when the first interface joins (the BVI below, or a member). When
++ * a member already made it, there is nothing to do. Otherwise it is made here with the
++ * flags VPP's implicit create gives (learn, forward, flood, unknown-unicast flood; no ARP
++ * termination, MAC age 0), so the bridge domain is the same either way; the undo deletes it.
++ */
++sai_status_t SwitchVpp::mirswBviBridgeDomain(
++        _Inout_ MirswBvi &bvi)
++{
++    SWSS_LOG_ENTER();
++
++    auto& txn = VppTransaction::current();
++    const uint32_t bd_id = bvi.vlan_id;
++
++    uint32_t members = UINT32_MAX; // the dump answers nothing for a bridge domain that is not there
++    if (bridge_domain_get_member_count(bd_id, &members) != 0)
++    {
++        SWSS_LOG_ERROR("mirsw-vlanif: cannot read bridge domain %u", bd_id);
++        return SAI_STATUS_FAILURE;
++    }
++    if (members != UINT32_MAX)
++    {
++        SWSS_LOG_NOTICE("mirsw-vlanif: bridge domain %u present (%u interfaces)", bd_id, members);
++        return SAI_STATUS_SUCCESS;
++    }
++
++    if (txn.run("bridge domain " + std::to_string(bd_id),
++                [bd_id]() { return vpp_bridge_domain_add_del(bd_id, true); },
++                [bd_id]() { return vpp_bridge_domain_add_del(bd_id, false); }) != 0)
++    {
++        SWSS_LOG_ERROR("mirsw-vlanif: cannot create bridge domain %u", bd_id);
++        return SAI_STATUS_FAILURE;
++    }
++
++    // bridge_domain_add_del sets only the flags it is given (none here)
++    const vpp_bd_flags_t flags = static_cast<vpp_bd_flags_t>(
++            VPP_BD_FLAG_LEARN | VPP_BD_FLAG_FWD | VPP_BD_FLAG_FLOOD | VPP_BD_FLAG_UU_FLOOD);
++    if (set_bridge_domain_flags(bd_id, flags, true) != 0)
++    {
++        SWSS_LOG_ERROR("mirsw-vlanif: cannot set the flags of bridge domain %u", bd_id);
++        return SAI_STATUS_FAILURE;
++    }
++
++    SWSS_LOG_NOTICE("mirsw-vlanif: bridge domain %u created", bd_id);
++    return SAI_STATUS_SUCCESS;
++}
++
++// step bind_bvi: the BVI into the bridge domain, up, its LCP tap, and its options
++sai_status_t SwitchVpp::mirswBviBind(
++        _Inout_ MirswBvi &bvi)
++{
++    SWSS_LOG_ENTER();
++
++    auto& txn = VppTransaction::current();
++    const uint32_t vlan_id = bvi.vlan_id;
++    const uint32_t attr_count = bvi.attr_count;
++    const sai_attribute_t *attr_list = bvi.attr_list;
++    const sai_object_id_t vlan_oid = bvi.vlan_oid;
++    const std::string bvi_hwif = bvi.hwif;
++
+     //Create bridge and set the l2 port as BVI
+     if (txn.run("bridge port " + bvi_hwif,
+                 [&]() { return set_sw_interface_l2_bridge(bvi_hwif.c_str(), vlan_id, true, VPP_API_PORT_TYPE_BVI); },
+diff --git a/vslib/vpp/SwitchVppSemantic.cpp b/vslib/vpp/SwitchVppSemantic.cpp
+index 7f329860..523d317f 100644
+--- a/vslib/vpp/SwitchVppSemantic.cpp
++++ b/vslib/vpp/SwitchVppSemantic.cpp
+@@ -327,7 +327,107 @@ bool SwitchVpp::mirswHandles(
+     return object_type == SAI_OBJECT_TYPE_ROUTE_ENTRY ||
+         object_type == SAI_OBJECT_TYPE_NEXT_HOP ||
+         object_type == SAI_OBJECT_TYPE_NEXT_HOP_GROUP ||
+-        object_type == SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER;
++        object_type == SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER ||
++        // 0003: one-to-many requests, planned (create of a VLAN RIF or a VLAN member);
++        // everything else of these two types is passed to upstream
++        object_type == SAI_OBJECT_TYPE_ROUTER_INTERFACE ||
++        object_type == SAI_OBJECT_TYPE_VLAN_MEMBER;
++}
++
++bool SwitchVpp::mirswIsVlanRif(
++        _In_ const MirswObject &object) const
++{
++    SWSS_LOG_ENTER();
++
++    auto type = sai_metadata_get_attr_by_id(SAI_ROUTER_INTERFACE_ATTR_TYPE, object.count(), object.data());
++    return type != nullptr && type->value.s32 == SAI_ROUTER_INTERFACE_TYPE_VLAN;
++}
++
++std::string SwitchVpp::mirswVlanName(
++        _In_ sai_object_id_t vlan_oid)
++{
++    SWSS_LOG_ENTER();
++
++    if (vlan_oid == SAI_NULL_OBJECT_ID || objectTypeQuery(vlan_oid) != SAI_OBJECT_TYPE_VLAN)
++    {
++        return "";
++    }
++
++    sai_attribute_t attr;
++    attr.id = SAI_VLAN_ATTR_VLAN_ID;
++    if (get(SAI_OBJECT_TYPE_VLAN, vlan_oid, 1, &attr) != SAI_STATUS_SUCCESS)
++    {
++        return "";
++    }
++    return "Vlan" + std::to_string(attr.value.u16);
++}
++
++bool SwitchVpp::mirswRunPlan(
++        _In_ mirsw::OpPlan &plan)
++{
++    SWSS_LOG_ENTER();
++
++    // the same savepoint as mirswUpstreamCall's: what the plan did is undone as a whole if
++    // it fails, whatever the steps left (OpPlan itself does not undo a half-done step; the
++    // journal below does, step by step)
++    TxnScope scope;
++    VppTransaction &txn = scope.txn();
++    plan.setJournal([&txn]() { return txn.savepoint(); },
++                    [&txn](size_t mark)
++                    {
++                        if (txn.rollbackTo(mark) != SAI_STATUS_SUCCESS)
++                        {
++                            SWSS_LOG_ERROR("mirsw-vlanif: incomplete undo of a plan step");
++                        }
++                    });
++
++    std::vector<std::string> order;
++    const bool ok = plan.execute(&order);
++    m_mirswPlanRecords = plan.records();
++
++    if (ok)
++    {
++        scope.commit();
++    }
++    else if (scope.rollback() != SAI_STATUS_SUCCESS)
++    {
++        SWSS_LOG_ERROR("mirsw-vlanif: incomplete VPP cleanup after a failed plan");
++    }
++
++    std::string done;
++    for (const auto &name: order)
++    {
++        done += (done.empty() ? "" : ", ") + name;
++    }
++    SWSS_LOG_NOTICE("mirsw-vlanif: plan %s (%s)", ok ? "done" : "failed", done.c_str());
++    return ok;
++}
++
++sai_status_t SwitchVpp::mirswCreatePlanned(
++        _In_ std::shared_ptr<MirswObject> object,
++        _In_ sai_attr_id_t vlan_attr)
++{
++    SWSS_LOG_ENTER();
++
++    sai_object_id_t vlan_oid = SAI_NULL_OBJECT_ID;
++    auto vlan = sai_metadata_get_attr_by_id(vlan_attr, object->count(), object->data());
++    if (vlan != nullptr)
++    {
++        vlan_oid = vlan->value.oid;
++    }
++    const std::string name = mirswVlanName(vlan_oid);
++    const std::string text = mirswObjectText(object->type, object->id);
++    const std::string logged = name.empty() ? text : text + " " + name;
++
++    m_mirswPlanRecords.clear();
++    const sai_status_t status = mirswUpstreamCreate(*object);
++    // the steps of the plan upstream's handler ran (none if it failed before reaching it)
++    if (m_mirswIntrospect)
++    {
++        m_mirswIntrospect->logPlan("create", logged,
++                status == SAI_STATUS_SUCCESS ? mirsw::Status::Ok : mirsw::Status::Error, m_mirswPlanRecords);
++    }
++    return status;
+ }
+ 
+ void SwitchVpp::mirswLog(
+@@ -629,6 +729,17 @@ sai_status_t SwitchVpp::mirswCreate(
+         {
+             status = mirswCreateGroup(object);
+         }
++        else if (object_type == SAI_OBJECT_TYPE_ROUTER_INTERFACE)
++        {
++            // a VLAN RIF is planned (vpp_create_bvi_interface) and logged with its steps
++            status = mirswIsVlanRif(*object)
++                ? mirswCreatePlanned(object, SAI_ROUTER_INTERFACE_ATTR_VLAN_ID)
++                : mirswUpstreamCreate(*object);
++        }
++        else if (object_type == SAI_OBJECT_TYPE_VLAN_MEMBER)
++        {
++            status = mirswCreatePlanned(object, SAI_VLAN_MEMBER_ATTR_VLAN_ID);
++        }
+         else
+         {
+             status = mirswCreateMember(object);
+@@ -677,6 +788,10 @@ sai_status_t SwitchVpp::mirswRemove(
+         {
+             status = mirswRemoveGroup(serializedObjectId);
+         }
++        else if (object_type == SAI_OBJECT_TYPE_ROUTER_INTERFACE || object_type == SAI_OBJECT_TYPE_VLAN_MEMBER)
++        {
++            status = mirswUpstreamRemove(object_type, serializedObjectId); // 0003: not planned
++        }
+         else
+         {
+             status = mirswRemoveMember(serializedObjectId);
+@@ -718,6 +833,10 @@ sai_status_t SwitchVpp::mirswSet(
+         {
+             status = mirswSetRoute(serializedObjectId, attr);
+         }
++        else if (object_type == SAI_OBJECT_TYPE_ROUTER_INTERFACE || object_type == SAI_OBJECT_TYPE_VLAN_MEMBER)
++        {
++            status = mirswUpstreamSet(object_type, serializedObjectId, attr); // 0003: not planned
++        }
+         else
+         {
+             const std::string text = mirswObjectText(object_type, serializedObjectId);

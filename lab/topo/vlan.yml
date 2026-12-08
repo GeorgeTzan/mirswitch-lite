@@ -1,0 +1,16 @@
+# (VLANIF, three cases) on vs/vpp: one leaf, two VLANs. h1 and h2 share Vlan1002
+# (one bridge domain, L2 between them), h3 is alone in Vlan1003 (L3 to the others through
+# the leaf's two VLAN interfaces). The links' `vlan` field puts two ports in one VLAN.
+# lab/topo/vlan-mir.yml is the same on mir; same name and nodes, so the two cannot be
+# deployed together.
+name: vlan
+switches:
+  - {name: leaf1, role: leaf, asn: 65001, loopback: 10.255.1.1/32, mac: "52:54:00:aa:01:01"}
+hosts:
+  - {name: h1, ip: 192.168.12.10/24, gateway: 192.168.12.1}
+  - {name: h2, ip: 192.168.12.11/24, gateway: 192.168.12.1}
+  - {name: h3, ip: 192.168.13.10/24, gateway: 192.168.13.1}
+links:
+  - {a: leaf1:0, b: h1:0, subnet: 192.168.12.0/24, vlan: 1002}
+  - {a: leaf1:1, b: h2:0, subnet: 192.168.12.0/24, vlan: 1002}
+  - {a: leaf1:2, b: h3:0, subnet: 192.168.13.0/24, vlan: 1003}

@@ -1,0 +1,73 @@
+{
+  "platform": "mir",
+  "leaf_image": "sha256:83f3592ac51a334c24570aa21cd940dea10056602d924aed69ed4d6b438419c3",
+  "port": "Ethernet0",
+  "peer_end": "spine1 eth1",
+  "bgp_peer": "10.0.0.0",
+  "wait_s": 30.0,
+  "oper_source": "APPL_DB PORT_TABLE oper_status, polled every ~20 ms in leaf1",
+  "mirsw_portscan_lines": [
+    "Dec  7 08:40:54.462528 leaf1 NOTICE #syncd: :- mirswScanPorts: mirsw-portscan: Ethernet0 (host-eth1, eth1) oper DOWN",
+    "Dec  7 08:41:03.463492 leaf1 NOTICE #syncd: :- mirswScanPorts: mirsw-portscan: Ethernet0 (host-eth1, eth1) oper UP",
+    "Dec  7 08:41:04.463549 leaf1 NOTICE #syncd: :- mirswScanPorts: mirsw-portscan: Ethernet0 (host-eth1, eth1) oper DOWN",
+    "Dec  7 08:41:14.464595 leaf1 NOTICE #syncd: :- mirswScanPorts: mirsw-portscan: Ethernet0 (host-eth1, eth1) oper UP",
+    "Dec  7 08:41:15.464684 leaf1 NOTICE #syncd: :- mirswScanPorts: mirsw-portscan: Ethernet0 (host-eth1, eth1) oper DOWN",
+    "Dec  7 08:41:25.465519 leaf1 NOTICE #syncd: :- mirswScanPorts: mirsw-portscan: Ethernet0 (host-eth1, eth1) oper UP",
+    "Dec  7 08:41:26.465643 leaf1 NOTICE #syncd: :- mirswScanPorts: mirsw-portscan: Ethernet0 (host-eth1, eth1) oper DOWN",
+    "Dec  7 08:41:36.466540 leaf1 NOTICE #syncd: :- mirswScanPorts: mirsw-portscan: Ethernet0 (host-eth1, eth1) oper UP",
+    "Dec  7 08:41:37.466730 leaf1 NOTICE #syncd: :- mirswScanPorts: mirsw-portscan: Ethernet0 (host-eth1, eth1) oper DOWN",
+    "Dec  7 08:41:47.467636 leaf1 NOTICE #syncd: :- mirswScanPorts: mirsw-portscan: Ethernet0 (host-eth1, eth1) oper UP"
+  ],
+  "trials": [
+    {
+      "trial": 0,
+      "down_at": 1796632853.471105,
+      "up_at": 1796632863.3462577,
+      "port_down_s": 1.002,
+      "bgp_down_s": 8.928,
+      "show_interfaces_oper_after_down": "down",
+      "port_up_s": 0.127,
+      "bgp_established_s": 0.078
+    },
+    {
+      "trial": 1,
+      "down_at": 1796632863.4796238,
+      "up_at": 1796632874.201147,
+      "port_down_s": 0.999,
+      "bgp_down_s": 10.012,
+      "show_interfaces_oper_after_down": "down",
+      "port_up_s": 0.283,
+      "bgp_established_s": 0.27
+    },
+    {
+      "trial": 2,
+      "down_at": 1796632874.4963574,
+      "up_at": 1796632885.2329943,
+      "port_down_s": 0.99,
+      "bgp_down_s": 10.002,
+      "show_interfaces_oper_after_down": "down",
+      "port_up_s": 0.238,
+      "bgp_established_s": 0.22
+    },
+    {
+      "trial": 3,
+      "down_at": 1796632885.4885557,
+      "up_at": 1796632896.240977,
+      "port_down_s": 0.991,
+      "bgp_down_s": 10.056,
+      "show_interfaces_oper_after_down": "down",
+      "port_up_s": 0.249,
+      "bgp_established_s": 0.275
+    },
+    {
+      "trial": 4,
+      "down_at": 1796632896.535834,
+      "up_at": 1796632907.3149877,
+      "port_down_s": 0.945,
+      "bgp_down_s": 10.019,
+      "show_interfaces_oper_after_down": "down",
+      "port_up_s": 0.173,
+      "bgp_established_s": 0.19
+    }
+  ]
+}
