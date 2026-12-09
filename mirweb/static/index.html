@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MirSwitch-lite control room</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<svg id="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-4000" y="-4000" width="12000" height="12000">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowred" filterUnits="userSpaceOnUse" x="-4000" y="-4000" width="12000" height="12000">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<nav id="rail" aria-label="Rooms">
+  <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+    <rect x="3" y="9" width="34" height="22" rx="4" fill="none" stroke="#6fe3ff" stroke-width="1.4"/>
+    <g fill="#6fe3ff"><circle cx="10" cy="20" r="2"/><circle cx="17" cy="20" r="2" opacity=".7"/>
+      <circle cx="24" cy="20" r="2" opacity=".45"/><circle cx="31" cy="20" r="2" fill="#ff8c42"/></g>
+  </svg>
+  <a href="#fabric" data-room="fabric" title="Fabric: the live topology">
+    <svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h10M5 8v8M19 8v8M7 18h10M6.5 7.5l11 9M17.5 7.5l-11 9"/></svg>Fabric</a>
+  <a href="#oracle" data-room="oracle" title="Oracle: predicted vs measured paths">
+    <svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Oracle</a>
+  <a href="#chassis" data-room="chassis" title="Chassis: the mir front panel">
+    <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M5 10h2v4H5zM9 10h2v4H9zM13 10h2v4h-2z"/><circle cx="18.5" cy="12" r="1.6"/></svg>Chassis</a>
+  <a href="#xray" data-room="xray" title="X-ray: SONiC to VPP layers">
+    <svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></svg>X-ray</a>
+  <a href="#lab" data-room="lab" title="Lab: deploy, reset, experiments">
+    <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>Lab</a>
+  <span class="spacer"></span>
+  <button class="railbtn" id="drawerbtn" title="Console (`)" aria-controls="drawer">&gt;_</button>
+</nav>
+
+<header id="top">
+  <h1>MirSwitch-lite <span>control room</span></h1>
+  <div id="labpill" data-state="unknown" role="status" aria-live="polite"><span class="dot"></span><span class="txt">reading lab…</span></div>
+  <div id="fabsel" role="group" aria-label="Deployed fabric"></div>
+  <span class="grow"></span>
+  <button id="palettebtn" type="button" aria-haspopup="dialog"><span>Jump, cut, run…</span><span class="grow"></span><kbd>Ctrl</kbd><kbd>K</kbd></button>
+  <span id="user"></span>
+  <button id="logout" type="button">Log out</button>
+</header>
+
+<main id="stage">
+  <div id="room"></div>
+  <section id="drawer" class="panel" aria-label="Switch console">
+    <div class="bar">
+      <button class="handle" type="button" aria-expanded="false"><span class="caret">▲</span> console</button>
+      <div class="tabs" role="tablist"></div>
+    </div>
+    <pre class="out" aria-live="polite"></pre>
+    <div class="completions"></div>
+    <form autocomplete="off">
+      <span class="prompt">no switch&gt;</span>
+      <input name="line" spellcheck="false" maxlength="200" aria-label="Console command" placeholder="click a switch, or Ctrl+K → open console">
+    </form>
+  </section>
+</main>
+
+<footer id="ticker" aria-label="Events">
+  <span class="lbl">events</span>
+  <ol aria-live="off"></ol>
+</footer>
+
+<div id="palette" class="hidden" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="box panel">
+    <input type="text" spellcheck="false" placeholder="room, switch, link… or  leaf1: show ip route" aria-label="Search actions">
+    <ul role="listbox"></ul>
+  </div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
