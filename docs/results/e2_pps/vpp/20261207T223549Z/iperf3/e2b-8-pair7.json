@@ -1,0 +1,11 @@
+{
+  "start": {
+    "connected": [],
+    "version": "iperf 3.12",
+    "system_info": "Linux 00945a8e2813 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64"
+  },
+  "intervals": [],
+  "end": {},
+  "error": "unable to receive control message: Connection reset by peer",
+  "stderr": ""
+}

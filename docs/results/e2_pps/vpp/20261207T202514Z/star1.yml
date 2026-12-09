@@ -1,0 +1,21 @@
+name: star
+switches:
+- name: leaf1
+  role: leaf
+  asn: 65001
+  loopback: 10.255.1.1/32
+  mac: 52:54:00:aa:01:01
+hosts:
+- name: s1
+  ip: 192.168.101.10/24
+  gateway: 192.168.101.1
+- name: r1
+  ip: 192.168.102.10/24
+  gateway: 192.168.102.1
+links:
+- a: leaf1:0
+  b: s1:0
+  subnet: 192.168.101.0/24
+- a: leaf1:1
+  b: r1:0
+  subnet: 192.168.102.0/24

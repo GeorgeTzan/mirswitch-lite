@@ -1,0 +1,276 @@
+{
+  "complete": true,
+  "e2a": [
+    {
+      "length": 64,
+      "trials": [
+        {
+          "cpu_busy_pct": 59.2,
+          "lost_pct": 0.18,
+          "rx_pps": 266035.5
+        },
+        {
+          "cpu_busy_pct": 52.5,
+          "lost_pct": 0.07,
+          "rx_pps": 236073.3
+        },
+        {
+          "cpu_busy_pct": 50.6,
+          "lost_pct": 0.03,
+          "rx_pps": 226990.7
+        }
+      ]
+    },
+    {
+      "length": 128,
+      "trials": [
+        {
+          "cpu_busy_pct": 59.0,
+          "lost_pct": 0.01,
+          "rx_pps": 261917.6
+        },
+        {
+          "cpu_busy_pct": 58.2,
+          "lost_pct": 2.51,
+          "rx_pps": 259159.0
+        },
+        {
+          "cpu_busy_pct": 58.1,
+          "lost_pct": 0.11,
+          "rx_pps": 264571.6
+        }
+      ]
+    },
+    {
+      "length": 256,
+      "trials": [
+        {
+          "cpu_busy_pct": 57.8,
+          "lost_pct": 0.05,
+          "rx_pps": 263888.4
+        },
+        {
+          "cpu_busy_pct": 59.3,
+          "lost_pct": 0.16,
+          "rx_pps": 262259.5
+        },
+        {
+          "cpu_busy_pct": 58.9,
+          "lost_pct": 0.09,
+          "rx_pps": 263583.1
+        }
+      ]
+    },
+    {
+      "length": 512,
+      "trials": [
+        {
+          "cpu_busy_pct": 51.3,
+          "lost_pct": 14.46,
+          "rx_pps": 209044.4
+        },
+        {
+          "cpu_busy_pct": 55.6,
+          "lost_pct": 12.96,
+          "rx_pps": 218665.2
+        },
+        {
+          "cpu_busy_pct": 54.4,
+          "lost_pct": 13.74,
+          "rx_pps": 222601.0
+        }
+      ]
+    },
+    {
+      "length": 1024,
+      "trials": [
+        {
+          "cpu_busy_pct": 49.7,
+          "lost_pct": 31.31,
+          "rx_pps": 171067.8
+        },
+        {
+          "cpu_busy_pct": 49.9,
+          "lost_pct": 31.12,
+          "rx_pps": 171643.5
+        },
+        {
+          "cpu_busy_pct": 50.0,
+          "lost_pct": 22.21,
+          "rx_pps": 166727.4
+        }
+      ]
+    },
+    {
+      "length": 1400,
+      "trials": [
+        {
+          "cpu_busy_pct": 45.0,
+          "lost_pct": 37.66,
+          "rx_pps": 153116.9
+        },
+        {
+          "cpu_busy_pct": 43.9,
+          "lost_pct": 36.68,
+          "rx_pps": 156009.8
+        },
+        {
+          "cpu_busy_pct": 44.7,
+          "lost_pct": 35.48,
+          "rx_pps": 155254.3
+        }
+      ]
+    }
+  ],
+  "e2a_deploy": {
+    "destroy_s": 0.5708585199899971,
+    "links_s": 0.12736004800535738,
+    "nodes_s": 35.444359837973025,
+    "ready_s": 33.06945177400485,
+    "total_s": 35.57171988597838
+  },
+  "e2b": [
+    {
+      "cpu_busy_pct": 35.1,
+      "deploy": {
+        "destroy_s": 0.3090388189884834,
+        "links_s": 0.024253166979178786,
+        "nodes_s": 11.475420694972854,
+        "ready_s": 9.201191598956939,
+        "total_s": 11.499673861952033
+      },
+      "length": 128,
+      "n_ok": 1,
+      "pairs": 1,
+      "per_pair": [
+        {
+          "lost_pct": 0.19,
+          "rx_pps": 282448.8
+        }
+      ],
+      "ports": 2,
+      "rx_pps_total": 282448.8,
+      "seconds": 20
+    },
+    {
+      "cpu_busy_pct": 50.7,
+      "deploy": {
+        "destroy_s": 0.502142901008483,
+        "links_s": 0.09542664099717513,
+        "nodes_s": 11.022686276002787,
+        "ready_s": 7.235737360024359,
+        "total_s": 11.118112916999962
+      },
+      "length": 128,
+      "n_ok": 2,
+      "pairs": 2,
+      "per_pair": [
+        {
+          "lost_pct": 43.02,
+          "rx_pps": 157024.2
+        },
+        {
+          "lost_pct": 41.15,
+          "rx_pps": 156997.1
+        }
+      ],
+      "ports": 4,
+      "rx_pps_total": 314021.3,
+      "seconds": 20
+    },
+    {
+      "cpu_busy_pct": 47.7,
+      "deploy": {
+        "destroy_s": 0.8324619610211812,
+        "links_s": 0.16079930099658668,
+        "nodes_s": 14.315763906983193,
+        "ready_s": 7.4528524309862405,
+        "total_s": 14.47656320797978
+      },
+      "length": 128,
+      "n_ok": 4,
+      "pairs": 4,
+      "per_pair": [
+        {
+          "lost_pct": 59.03,
+          "rx_pps": 106969.9
+        },
+        {
+          "lost_pct": 0.0,
+          "rx_pps": 232900.9
+        },
+        {
+          "lost_pct": 59.04,
+          "rx_pps": 107086.6
+        },
+        {
+          "lost_pct": 59.62,
+          "rx_pps": 107025.5
+        }
+      ],
+      "ports": 8,
+      "rx_pps_total": 553982.9,
+      "seconds": 20
+    },
+    {
+      "cpu_busy_pct": 65.1,
+      "deploy": {
+        "destroy_s": 1.4950463900459,
+        "links_s": 0.3342221319908276,
+        "nodes_s": 20.969434238038957,
+        "ready_s": 7.883201975026168,
+        "total_s": 21.303656370029785
+      },
+      "length": 128,
+      "n_ok": 7,
+      "pairs": 8,
+      "per_pair": [
+        {
+          "lost_pct": 59.47,
+          "rx_pps": 98561.2
+        },
+        {
+          "lost_pct": 68.38,
+          "rx_pps": 77217.4
+        },
+        {
+          "lost_pct": 69.25,
+          "rx_pps": 64423.9
+        },
+        {
+          "lost_pct": 68.8,
+          "rx_pps": 77151.0
+        },
+        {
+          "lost_pct": 68.78,
+          "rx_pps": 38704.7
+        },
+        {
+          "lost_pct": 54.9,
+          "rx_pps": 97930.6
+        },
+        {
+          "error": "unable to receive control message: Connection reset by peer"
+        },
+        {
+          "lost_pct": 60.61,
+          "rx_pps": 98716.7
+        }
+      ],
+      "ports": 16,
+      "rx_pps_total": null,
+      "seconds": 20
+    }
+  ],
+  "exp": "e2_pps",
+  "finished": "2026-12-07T22:49:48Z",
+  "git_dirty": false,
+  "git_rev": "ab0bdec",
+  "platform": "vpp",
+  "poll_sleep_usec": 100,
+  "quick": false,
+  "run_id": "20261207T223549Z",
+  "seconds": 20,
+  "started": "2026-12-07T22:35:49Z",
+  "status": "partial"
+}
