@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MirSwitch-lite: sign in</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/login.css">
+</head>
+<body>
+<main>
+  <h1>MirSwitch-lite</h1>
+  <p class="sub">Emulated SONiC switch lab</p>
+  <form id="login" autocomplete="on">
+    <label>User <input name="user" autocomplete="username" required maxlength="64" autofocus></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required maxlength="1024"></label>
+    <button type="submit">Sign in</button>
+    <p id="msg" role="alert"></p>
+  </form>
+</main>
+<script type="module" src="/static/login.js"></script>
+</body>
+</html>

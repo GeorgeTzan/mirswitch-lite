@@ -1,0 +1,5 @@
+# mirweb runtime: python -m mirweb serve
+fastapi==0.165.2
+uvicorn==0.56.0
+websockets==17.4  # uvicorn needs a WebSocket library for /ws/* (console, fault timeline)
+pyyaml
