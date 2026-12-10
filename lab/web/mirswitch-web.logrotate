@@ -1,0 +1,16 @@
+# /etc/logrotate.d/mirswitch-web: the web app's audit log (docs/web.md).
+# The app opens the file for every line (O_APPEND), so a plain rename + create is enough: no
+# copytruncate and no reload. The audit log is fail-closed (a failed write stops the action),
+# so keep the disk from filling: maxsize rotates early on a busy day.
+/var/log/mirswitch-web/audit.jsonl {
+    # the directory belongs to lab: logrotate refuses it without su
+    su lab lab
+    weekly
+    maxsize 50M
+    rotate 26
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0600 lab lab
+}

@@ -1,0 +1,32 @@
+# MirSwitch-lite web app. Install: see docs/web.md.
+#   sudo install -m 0644 lab/web/mirswitch-web.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now mirswitch-web
+# It listens on 127.0.0.1:8080 only; the team's reverse proxy terminates TLS and exposes it.
+[Unit]
+Description=MirSwitch-lite web app (lab control room)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lab
+Group=lab
+WorkingDirectory=/home/lab/mirswitch-lite
+# Optional, e.g. MIRWEB_ARGS=--public-origin https://lab.example.org (see docs/web.md)
+EnvironmentFile=-/etc/mirswitch-web/web.env
+ExecStart=/home/lab/mirswitch-lite/.venv/bin/python -m mirweb serve --host 127.0.0.1 --port 8080 $MIRWEB_ARGS
+Restart=on-failure
+RestartSec=3
+# Experiments and lab jobs can run for hours; stopping the service ends them (whole cgroup).
+KillMode=control-group
+TimeoutStopSec=30
+UMask=0077
+# NoNewPrivileges is deliberately OFF: mlab drives docker, ip and nsenter through sudo (user
+# lab has passwordless sudo), and NoNewPrivileges=yes makes sudo fail. The same reason rules
+# out ProtectSystem=/PrivateTmp= (sudo'd children inherit the mount namespace; the hw lock
+# directory in /tmp must be shared with the mlab CLI). The web app itself never runs a shell:
+# see docs/web.md "Security model".
+NoNewPrivileges=no
+
+[Install]
+WantedBy=multi-user.target
