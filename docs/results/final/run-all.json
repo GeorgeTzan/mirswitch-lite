@@ -1,0 +1,251 @@
+{
+  "started": "2026-12-09T05:31:14Z",
+  "finished": "2026-12-09T09:38:44Z",
+  "git_rev": "db6e439",
+  "quick": false,
+  "runs": [
+    {
+      "exp": "e5_paths",
+      "platform": "vs",
+      "rc": 0,
+      "dir": "docs/results/final/e5_paths/vs/20261209T053114Z",
+      "log": "docs/results/final/logs/01-e5-vs.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e5_paths",
+      "platform": "vpp",
+      "rc": 0,
+      "dir": "docs/results/final/e5_paths/vpp/20261209T054341Z",
+      "log": "docs/results/final/logs/02-e5-vpp.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e5_paths",
+      "platform": "mir",
+      "rc": 0,
+      "dir": "docs/results/final/e5_paths/mir/20261209T055628Z",
+      "log": "docs/results/final/logs/03-e5-mir.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e1_features",
+      "platform": "vs",
+      "rc": 0,
+      "dir": "docs/results/final/e1_features/vs/20261209T060922Z",
+      "log": "docs/results/final/logs/04-e1-vs.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e1_features",
+      "platform": "vpp",
+      "rc": 0,
+      "dir": "docs/results/final/e1_features/vpp/20261209T061521Z",
+      "log": "docs/results/final/logs/05-e1-vpp.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e1_features",
+      "platform": "mir",
+      "rc": 0,
+      "dir": "docs/results/final/e1_features/mir/20261209T062141Z",
+      "log": "docs/results/final/logs/06-e1-mir.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e2_pps",
+      "platform": "vs",
+      "rc": 0,
+      "dir": "docs/results/final/e2_pps/vs/20261209T062357Z",
+      "log": "docs/results/final/logs/07-e2_pps-vs.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e2_pps",
+      "platform": "vpp",
+      "rc": 0,
+      "dir": "docs/results/final/e2_pps/vpp/20261209T063616Z",
+      "log": "docs/results/final/logs/08-e2_pps-vpp.log",
+      "status": "partial",
+      "quick": false
+    },
+    {
+      "exp": "e2_pps",
+      "platform": "mir",
+      "rc": 0,
+      "dir": "docs/results/final/e2_pps/mir/20261209T065010Z",
+      "log": "docs/results/final/logs/09-e2_pps-mir.log",
+      "status": "partial",
+      "quick": false
+    },
+    {
+      "exp": "e3_scale",
+      "platform": "vs",
+      "rc": 0,
+      "dir": "docs/results/final/e3_scale/vs/20261209T070310Z",
+      "log": "docs/results/final/logs/10-e3_scale-vs.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e3_scale",
+      "platform": "vpp",
+      "rc": 0,
+      "dir": "docs/results/final/e3_scale/vpp/20261209T072608Z",
+      "log": "docs/results/final/logs/11-e3_scale-vpp.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e3_scale",
+      "platform": "mir",
+      "rc": 0,
+      "dir": "docs/results/final/e3_scale/mir/20261209T074234Z",
+      "log": "docs/results/final/logs/12-e3_scale-mir.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e4_ged",
+      "platform": "vs",
+      "rc": 0,
+      "dir": "docs/results/final/e4_ged/vs/20261209T080341Z",
+      "log": "docs/results/final/logs/13-e4_ged-vs.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e4_ged",
+      "platform": "vpp",
+      "rc": 0,
+      "dir": "docs/results/final/e4_ged/vpp/20261209T080704Z",
+      "log": "docs/results/final/logs/14-e4_ged-vpp.log",
+      "status": "partial",
+      "quick": false
+    },
+    {
+      "exp": "e4_ged",
+      "platform": "mir",
+      "rc": 0,
+      "dir": "docs/results/final/e4_ged/mir/20261209T082331Z",
+      "log": "docs/results/final/logs/15-e4_ged-mir.log",
+      "status": "partial",
+      "quick": false
+    },
+    {
+      "exp": "e6_bfd",
+      "platform": "vs",
+      "rc": 0,
+      "dir": "docs/results/final/e6_bfd/vs/20261209T083814Z",
+      "log": "docs/results/final/logs/16-e6_bfd-vs.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e6_bfd",
+      "platform": "vpp",
+      "rc": 0,
+      "dir": "docs/results/final/e6_bfd/vpp/20261209T085223Z",
+      "log": "docs/results/final/logs/17-e6_bfd-vpp.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e6_bfd",
+      "platform": "mir",
+      "rc": 0,
+      "dir": "docs/results/final/e6_bfd/mir/20261209T090646Z",
+      "log": "docs/results/final/logs/18-e6_bfd-mir.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e7_util",
+      "platform": "vs",
+      "rc": 0,
+      "dir": "docs/results/final/e7_util/vs/20261209T092109Z",
+      "log": "docs/results/final/logs/19-e7-vs.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e7_util",
+      "platform": "vpp",
+      "rc": 0,
+      "dir": "docs/results/final/e7_util/vpp/20261209T092659Z",
+      "log": "docs/results/final/logs/20-e7-vpp.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e7_util",
+      "platform": "mir",
+      "rc": 0,
+      "dir": "docs/results/final/e7_util/mir/20261209T093253Z",
+      "log": "docs/results/final/logs/21-e7-mir.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e2_pps",
+      "platform": "vpp",
+      "rc": 0,
+      "dir": "docs/results/final/e2_pps/vpp/20261209T100848Z",
+      "log": "docs/results/final/logs/rerun-01-e2_pps-vpp.log",
+      "status": "partial",
+      "quick": false,
+      "rerun": true
+    },
+    {
+      "exp": "e2_pps",
+      "platform": "mir",
+      "rc": 0,
+      "dir": "docs/results/final/e2_pps/mir/20261209T102231Z",
+      "log": "docs/results/final/logs/rerun-02-e2_pps-mir.log",
+      "status": "ok",
+      "quick": false,
+      "rerun": true
+    },
+    {
+      "exp": "e4_ged",
+      "platform": "vpp",
+      "rc": 0,
+      "dir": "docs/results/final/e4_ged/vpp/20261209T103637Z",
+      "log": "docs/results/final/logs/rerun-03-e4_ged-vpp.log",
+      "status": "ok",
+      "quick": false,
+      "rerun": true
+    },
+    {
+      "exp": "e4_ged",
+      "platform": "mir",
+      "rc": 0,
+      "dir": "docs/results/final/e4_ged/mir/20261209T104016Z",
+      "log": "docs/results/final/logs/rerun-04-e4_ged-mir.log",
+      "status": "ok",
+      "quick": false,
+      "rerun": true
+    }
+  ],
+  "reruns": [
+    {
+      "started": "2026-12-09T10:08:47Z",
+      "finished": "2026-12-09T10:42:09Z",
+      "git_rev": "db6e439",
+      "quick": false,
+      "only": [
+        "e4_ged:vpp",
+        "e4_ged:mir",
+        "e2_pps:vpp",
+        "e2_pps:mir"
+      ]
+    }
+  ]
+}

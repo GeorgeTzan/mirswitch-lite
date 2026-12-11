@@ -1,0 +1,2145 @@
+BGP Established per switch: {'spine1': '4/4', 'spine2': '4/4', 'leaf1': '4/4', 'leaf2': '4/4'}; problems: {}
+
+$ [e1-mir-spine1] vtysh -c show bfd peers json
+[
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:2::1",
+    "local":"fd00:0:0:2::",
+    "vrf":"default",
+    "interface":"Ethernet8",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":794024814,
+    "remote-id":1958763696,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"init",
+    "diagnostic":"ok",
+    "remote-diagnostic":"neighbor signaled session down",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":750,
+    "detection-timeout":3000,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":1000,
+    "remote-transmit-interval":1000,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.3",
+    "local":"10.0.0.2",
+    "vrf":"default",
+    "interface":"Ethernet8",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":2392525470,
+    "remote-id":336623223,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"init",
+    "diagnostic":"ok",
+    "remote-diagnostic":"neighbor signaled session down",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":850,
+    "detection-timeout":3000,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":1000,
+    "remote-transmit-interval":1000,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:1::1",
+    "local":"fd00:0:0:1::",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":3766987553,
+    "remote-id":1507712799,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":7,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":99,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.1",
+    "local":"10.0.0.0",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":2284859574,
+    "remote-id":816723640,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":7,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":97,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  }
+]
+(rc=0)
+
+$ [e1-mir-spine2] vtysh -c show bfd peers json
+[
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:3::1",
+    "local":"fd00:0:0:3::",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":2338374456,
+    "remote-id":4258548678,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":7,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":83,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.7",
+    "local":"10.0.0.6",
+    "vrf":"default",
+    "interface":"Ethernet8",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":456036698,
+    "remote-id":174912562,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":2,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":83,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:4::1",
+    "local":"fd00:0:0:4::",
+    "vrf":"default",
+    "interface":"Ethernet8",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":4113137142,
+    "remote-id":1016195674,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"init",
+    "diagnostic":"ok",
+    "remote-diagnostic":"neighbor signaled session down",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":990,
+    "detection-timeout":3000,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":1000,
+    "remote-transmit-interval":1000,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.5",
+    "local":"10.0.0.4",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":3047044717,
+    "remote-id":219464957,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":8,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":75,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  }
+]
+(rc=0)
+
+$ [e1-mir-leaf1] vtysh -c show bfd peers json
+[
+  {
+    "multihop":false,
+    "peer":"10.0.0.4",
+    "local":"10.0.0.5",
+    "vrf":"default",
+    "interface":"Ethernet4",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":219464957,
+    "remote-id":3047044717,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":8,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":84,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:1::",
+    "local":"fd00:0:0:1::1",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":1507712799,
+    "remote-id":3766987553,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":7,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":84,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.0",
+    "local":"10.0.0.1",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":816723640,
+    "remote-id":2284859574,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":7,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":95,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:3::",
+    "local":"fd00:0:0:3::1",
+    "vrf":"default",
+    "interface":"Ethernet4",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":4258548678,
+    "remote-id":2338374456,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":7,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":95,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  }
+]
+(rc=0)
+
+$ [e1-mir-leaf2] vtysh -c show bfd peers json
+[
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:4::",
+    "local":"fd00:0:0:4::1",
+    "vrf":"default",
+    "interface":"Ethernet4",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":1883661229,
+    "remote-id":4113137142,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"init",
+    "diagnostic":"ok",
+    "remote-diagnostic":"control detection time expired",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":830,
+    "detection-timeout":3000,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":1000,
+    "remote-transmit-interval":1000,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.6",
+    "local":"10.0.0.7",
+    "vrf":"default",
+    "interface":"Ethernet4",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":174912562,
+    "remote-id":456036698,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":3,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":90,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:2::",
+    "local":"fd00:0:0:2::1",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":3492722168,
+    "remote-id":794024814,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"init",
+    "diagnostic":"ok",
+    "remote-diagnostic":"control detection time expired",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":830,
+    "detection-timeout":3000,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":1000,
+    "remote-transmit-interval":1000,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.2",
+    "local":"10.0.0.3",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":468696317,
+    "remote-id":2392525470,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"init",
+    "diagnostic":"ok",
+    "remote-diagnostic":"control detection time expired",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":870,
+    "detection-timeout":3000,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":1000,
+    "remote-transmit-interval":1000,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  }
+]
+(rc=0)
+
+$ [e1-mir-spine1] vtysh -c show bfd peers json
+[
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:2::1",
+    "local":"fd00:0:0:2::",
+    "vrf":"default",
+    "interface":"Ethernet8",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":794024814,
+    "remote-id":3492722168,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":5,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":79,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.3",
+    "local":"10.0.0.2",
+    "vrf":"default",
+    "interface":"Ethernet8",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":2392525470,
+    "remote-id":468696317,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":5,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":95,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:1::1",
+    "local":"fd00:0:0:1::",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":3766987553,
+    "remote-id":1507712799,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":13,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":83,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.1",
+    "local":"10.0.0.0",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":2284859574,
+    "remote-id":816723640,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":13,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":97,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  }
+]
+(rc=0)
+
+$ [e1-mir-spine2] vtysh -c show bfd peers json
+[
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:3::1",
+    "local":"fd00:0:0:3::",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":2338374456,
+    "remote-id":4258548678,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":13,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":82,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.7",
+    "local":"10.0.0.6",
+    "vrf":"default",
+    "interface":"Ethernet8",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":456036698,
+    "remote-id":174912562,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":8,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":82,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:4::1",
+    "local":"fd00:0:0:4::",
+    "vrf":"default",
+    "interface":"Ethernet8",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":4113137142,
+    "remote-id":1883661229,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":5,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":90,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.5",
+    "local":"10.0.0.4",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":3047044717,
+    "remote-id":219464957,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":14,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":82,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  }
+]
+(rc=0)
+
+$ [e1-mir-leaf1] vtysh -c show bfd peers json
+[
+  {
+    "multihop":false,
+    "peer":"10.0.0.4",
+    "local":"10.0.0.5",
+    "vrf":"default",
+    "interface":"Ethernet4",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":219464957,
+    "remote-id":3047044717,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":14,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":96,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:1::",
+    "local":"fd00:0:0:1::1",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":1507712799,
+    "remote-id":3766987553,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":13,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":96,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.0",
+    "local":"10.0.0.1",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":816723640,
+    "remote-id":2284859574,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":13,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":88,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:3::",
+    "local":"fd00:0:0:3::1",
+    "vrf":"default",
+    "interface":"Ethernet4",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":4258548678,
+    "remote-id":2338374456,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":13,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":77,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  }
+]
+(rc=0)
+
+$ [e1-mir-leaf2] vtysh -c show bfd peers json
+[
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:4::",
+    "local":"fd00:0:0:4::1",
+    "vrf":"default",
+    "interface":"Ethernet4",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":1883661229,
+    "remote-id":4113137142,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":5,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":86,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.6",
+    "local":"10.0.0.7",
+    "vrf":"default",
+    "interface":"Ethernet4",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":174912562,
+    "remote-id":456036698,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":8,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":82,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:2::",
+    "local":"fd00:0:0:2::1",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":3492722168,
+    "remote-id":794024814,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":5,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":79,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.2",
+    "local":"10.0.0.3",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":468696317,
+    "remote-id":2392525470,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":5,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":82,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  }
+]
+(rc=0)
+
+$ [e1-mir-h1] ping -c 3 -W 2 192.168.12.10
+PING 192.168.12.10 (192.168.12.10) 56(84) bytes of data.
+64 bytes from 192.168.12.10: icmp_seq=1 ttl=61 time=16.9 ms
+64 bytes from 192.168.12.10: icmp_seq=2 ttl=61 time=11.1 ms
+64 bytes from 192.168.12.10: icmp_seq=3 ttl=61 time=9.91 ms
+
+--- 192.168.12.10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 9.911/12.639/16.879/3.038 ms
+(rc=0)
+
+$ [e1-mir-h1] ping -6 -c 3 -W 2 fd00:12::10
+PING fd00:12::10(fd00:12::10) 56 data bytes
+64 bytes from fd00:12::10: icmp_seq=1 ttl=61 time=16.9 ms
+64 bytes from fd00:12::10: icmp_seq=2 ttl=61 time=11.1 ms
+64 bytes from fd00:12::10: icmp_seq=3 ttl=61 time=14.0 ms
+
+--- fd00:12::10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 11.061/13.988/16.917/2.390 ms
+(rc=0)
+
+$ [e1-mir-leaf1] show ipv6 route fd00:12::10
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Routing entry for fd00:12::/64
+  Known via "bgp", distance 20, metric 0, best
+  Last update 00:00:13 ago
+  * fd00:0:0:1::, via Ethernet0
+  * fd00:0:0:3::, via Ethernet4
+(rc=0)
+
+$ [e1-mir-leaf1] show platform summary
+Platform: x86_64-mirlab_alpha32-r0
+HwSKU: MirLab-Alpha32
+ASIC: vpp
+ASIC Count: 1
+Serial Number: MLA32-0001
+Model Number: MirLab-Alpha32
+Hardware Revision: 1
+(rc=0)
+
+$ [e1-mir-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+TlvInfo Header:
+   Id String:    TlvInfo
+   Version:      1
+   Total Length: 123
+TLV Name          Code      Len  Value
+----------------  ------  -----  ------------------------
+Product Name      0x21       14  MirLab Alpha32
+Part Number       0x22       14  MirLab-Alpha32
+Serial Number     0x23       10  MLA32-0001
+Base MAC Address  0x24        6  52:54:00:AA:01:01
+Device Version    0x26        1  1
+Platform Name     0x28       24  x86_64-mirlab_alpha32-r0
+ONIE Version      0x29       14  2024.08-mirlab
+MAC Addresses     0x2A        2  64
+Manufacturer      0x2B        6  MirLab
+Vendor Name       0x2D        6  MirLab
+CRC-32            0xFE        4  0xDA5ACE06
+
+(checksum valid)
+(rc=0)
+
+$ [e1-mir-spine1] sfputil show presence
+Port       Presence
+---------  ----------
+Ethernet0  Present
+Ethernet8  Present
+(rc=0)
+
+$ [e1-mir-spine2] sfputil show presence
+Port       Presence
+---------  ----------
+Ethernet0  Present
+Ethernet8  Present
+(rc=0)
+
+$ [e1-mir-leaf1] sfputil show presence
+Port       Presence
+---------  ----------
+Ethernet0  Present
+Ethernet4  Present
+Ethernet8  Present
+(rc=0)
+
+$ [e1-mir-leaf2] sfputil show presence
+Port       Presence
+---------  ----------
+Ethernet0  Present
+Ethernet4  Present
+Ethernet8  Present
+(rc=0)
+
+$ [e1-mir-leaf1] show platform fan
+  Drawer    LED    FAN    Speed    Direction    Presence    Status          Timestamp
+--------  -----  -----  -------  -----------  ----------  --------  -----------------
+ Drawer1  green   Fan1      75%      exhaust     Present        OK  20261209 06:22:53
+ Drawer2  green   Fan2      75%      exhaust     Present        OK  20261209 06:22:53
+ Drawer3  green   Fan3      75%      exhaust     Present        OK  20261209 06:22:53
+ Drawer4  green   Fan4      75%      exhaust     Present        OK  20261209 06:22:53
+(rc=0)
+
+$ [e1-mir-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev      Voltage (V)    Current (A)    Power (W)  Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+PSU 1  N/A      N/A       N/A               12.00          15.00       180.00  OK        green
+PSU 2  N/A      N/A       N/A               12.00          15.00       180.00  OK        green
+(rc=0)
+
+$ [e1-mir-leaf1] show interfaces breakout
+{
+    "Ethernet0": {
+        "index": "0,0,0,0",
+        "lanes": "0,1,2,3",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth1/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "Ethernet0",
+        "child port speeds": "100G"
+    },
+    "Ethernet4": {
+        "index": "1,1,1,1",
+        "lanes": "4,5,6,7",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth2/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "Ethernet4",
+        "child port speeds": "100G"
+    },
+    "Ethernet8": {
+        "index": "2,2,2,2",
+        "lanes": "8,9,10,11",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth3/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "Ethernet8",
+        "child port speeds": "100G"
+    },
+    "Ethernet12": {
+        "index": "3,3,3,3",
+        "lanes": "12,13,14,15",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth4/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet16": {
+        "index": "4,4,4,4",
+        "lanes": "16,17,18,19",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth5/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet20": {
+        "index": "5,5,5,5",
+        "lanes": "20,21,22,23",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth6/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet24": {
+        "index": "6,6,6,6",
+        "lanes": "24,25,26,27",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth7/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet28": {
+        "index": "7,7,7,7",
+        "lanes": "28,29,30,31",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth8/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet32": {
+        "index": "8,8,8,8",
+        "lanes": "32,33,34,35",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth9/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet36": {
+        "index": "9,9,9,9",
+        "lanes": "36,37,38,39",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth10/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet40": {
+        "index": "10,10,10,10",
+        "lanes": "40,41,42,43",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth11/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet44": {
+        "index": "11,11,11,11",
+        "lanes": "44,45,46,47",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth12/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet48": {
+        "index": "12,12,12,12",
+        "lanes": "48,49,50,51",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth13/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet52": {
+        "index": "13,13,13,13",
+        "lanes": "52,53,54,55",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth14/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet56": {
+        "index": "14,14,14,14",
+        "lanes": "56,57,58,59",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth15/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet60": {
+        "index": "15,15,15,15",
+        "lanes": "60,61,62,63",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth16/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet64": {
+        "index": "16,16,16,16",
+        "lanes": "64,65,66,67",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth17/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet68": {
+        "index": "17,17,17,17",
+        "lanes": "68,69,70,71",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth18/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet72": {
+        "index": "18,18,18,18",
+        "lanes": "72,73,74,75",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth19/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet76": {
+        "index": "19,19,19,19",
+        "lanes": "76,77,78,79",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth20/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet80": {
+        "index": "20,20,20,20",
+        "lanes": "80,81,82,83",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth21/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet84": {
+        "index": "21,21,21,21",
+        "lanes": "84,85,86,87",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth22/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet88": {
+        "index": "22,22,22,22",
+        "lanes": "88,89,90,91",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth23/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet92": {
+        "index": "23,23,23,23",
+        "lanes": "92,93,94,95",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth24/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet96": {
+        "index": "24,24,24,24",
+        "lanes": "96,97,98,99",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth25/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet100": {
+        "index": "25,25,25,25",
+        "lanes": "100,101,102,103",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth26/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet104": {
+        "index": "26,26,26,26",
+        "lanes": "104,105,106,107",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth27/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet108": {
+        "index": "27,27,27,27",
+        "lanes": "108,109,110,111",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth28/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet112": {
+        "index": "28,28,28,28",
+        "lanes": "112,113,114,115",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth29/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet116": {
+        "index": "29,29,29,29",
+        "lanes": "116,117,118,119",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth30/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet120": {
+        "index": "30,30,30,30",
+        "lanes": "120,121,122,123",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth31/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    },
+    "Ethernet124": {
+        "index": "31,31,31,31",
+        "lanes": "124,125,126,127",
+        "breakout_modes": {
+            "1x100G": [
+                "Eth32/1"
+            ]
+        },
+        "default_brkout_mode": "1x100G",
+        "Current Breakout Mode": "1x100G",
+        "child ports": "",
+        "child port speeds": ""
+    }
+}
+(rc=0)
+
+$ [e1-mir-leaf1] sonic-cfggen -d -v DEVICE_METADATA.localhost.platform
+x86_64-mirlab_alpha32-r0
+(rc=0)
+
+$ [e1-mir-leaf1] cat /usr/share/sonic/device/x86_64-mirlab_alpha32-r0/platform.json
+{
+    "interfaces": {
+        "Ethernet0": {
+            "index": "0,0,0,0",
+            "lanes": "0,1,2,3",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth1/1"
+                ]
+            }
+        },
+        "Ethernet4": {
+            "index": "1,1,1,1",
+            "lanes": "4,5,6,7",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth2/1"
+                ]
+            }
+        },
+        "Ethernet8": {
+            "index": "2,2,2,2",
+            "lanes": "8,9,10,11",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth3/1"
+                ]
+            }
+        },
+        "Ethernet12": {
+            "index": "3,3,3,3",
+            "lanes": "12,13,14,15",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth4/1"
+                ]
+            }
+        },
+        "Ethernet16": {
+            "index": "4,4,4,4",
+            "lanes": "16,17,18,19",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth5/1"
+                ]
+            }
+        },
+        "Ethernet20": {
+            "index": "5,5,5,5",
+            "lanes": "20,21,22,23",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth6/1"
+                ]
+            }
+        },
+        "Ethernet24": {
+            "index": "6,6,6,6",
+            "lanes": "24,25,26,27",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth7/1"
+                ]
+            }
+        },
+        "Ethernet28": {
+            "index": "7,7,7,7",
+            "lanes": "28,29,30,31",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth8/1"
+                ]
+            }
+        },
+        "Ethernet32": {
+            "index": "8,8,8,8",
+            "lanes": "32,33,34,35",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth9/1"
+                ]
+            }
+        },
+        "Ethernet36": {
+            "index": "9,9,9,9",
+            "lanes": "36,37,38,39",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth10/1"
+                ]
+            }
+        },
+        "Ethernet40": {
+            "index": "10,10,10,10",
+            "lanes": "40,41,42,43",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth11/1"
+                ]
+            }
+        },
+        "Ethernet44": {
+            "index": "11,11,11,11",
+            "lanes": "44,45,46,47",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth12/1"
+                ]
+            }
+        },
+        "Ethernet48": {
+            "index": "12,12,12,12",
+            "lanes": "48,49,50,51",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth13/1"
+                ]
+            }
+        },
+        "Ethernet52": {
+            "index": "13,13,13,13",
+            "lanes": "52,53,54,55",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth14/1"
+                ]
+            }
+        },
+        "Ethernet56": {
+            "index": "14,14,14,14",
+            "lanes": "56,57,58,59",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth15/1"
+                ]
+            }
+        },
+        "Ethernet60": {
+            "index": "15,15,15,15",
+            "lanes": "60,61,62,63",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth16/1"
+                ]
+            }
+        },
+        "Ethernet64": {
+            "index": "16,16,16,16",
+            "lanes": "64,65,66,67",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth17/1"
+                ]
+            }
+        },
+        "Ethernet68": {
+            "index": "17,17,17,17",
+            "lanes": "68,69,70,71",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth18/1"
+                ]
+            }
+        },
+        "Ethernet72": {
+            "index": "18,18,18,18",
+            "lanes": "72,73,74,75",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth19/1"
+                ]
+            }
+        },
+        "Ethernet76": {
+            "index": "19,19,19,19",
+            "lanes": "76,77,78,79",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth20/1"
+                ]
+            }
+        },
+        "Ethernet80": {
+            "index": "20,20,20,20",
+            "lanes": "80,81,82,83",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth21/1"
+                ]
+            }
+        },
+        "Ethernet84": {
+            "index": "21,21,21,21",
+            "lanes": "84,85,86,87",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth22/1"
+                ]
+            }
+        },
+        "Ethernet88": {
+            "index": "22,22,22,22",
+            "lanes": "88,89,90,91",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth23/1"
+                ]
+            }
+        },
+        "Ethernet92": {
+            "index": "23,23,23,23",
+            "lanes": "92,93,94,95",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth24/1"
+                ]
+            }
+        },
+        "Ethernet96": {
+            "index": "24,24,24,24",
+            "lanes": "96,97,98,99",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth25/1"
+                ]
+            }
+        },
+        "Ethernet100": {
+            "index": "25,25,25,25",
+            "lanes": "100,101,102,103",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth26/1"
+                ]
+            }
+        },
+        "Ethernet104": {
+            "index": "26,26,26,26",
+            "lanes": "104,105,106,107",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth27/1"
+                ]
+            }
+        },
+        "Ethernet108": {
+            "index": "27,27,27,27",
+            "lanes": "108,109,110,111",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth28/1"
+                ]
+            }
+        },
+        "Ethernet112": {
+            "index": "28,28,28,28",
+            "lanes": "112,113,114,115",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth29/1"
+                ]
+            }
+        },
+        "Ethernet116": {
+            "index": "29,29,29,29",
+            "lanes": "116,117,118,119",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth30/1"
+                ]
+            }
+        },
+        "Ethernet120": {
+            "index": "30,30,30,30",
+            "lanes": "120,121,122,123",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth31/1"
+                ]
+            }
+        },
+        "Ethernet124": {
+            "index": "31,31,31,31",
+            "lanes": "124,125,126,127",
+            "breakout_modes": {
+                "1x100G": [
+                    "Eth32/1"
+                ]
+            }
+        }
+    }
+}
+(rc=0)
+
+$ [e1-mir-leaf1] show dropcounters counts
+    IFACE    STATE    RX_ERR    RX_DROPS    TX_ERR    TX_DROPS
+---------  -------  --------  ----------  --------  ----------
+Ethernet0        U         0           7         0           0
+Ethernet4        U         0           9         0           0
+Ethernet8        U         0           5         0           0
+(rc=0)
+
+$ [e1-mir-leaf1] show dropcounters capabilities
+Counter Type            Total
+--------------------  -------
+PORT_INGRESS_DROPS          3
+SWITCH_INGRESS_DROPS        3
+
+PORT_INGRESS_DROPS
+        SIP_LINK_LOCAL
+        DIP_LINK_LOCAL
+        SIP_UNSPECIFIED
+        SIP_CLASS_E
+        SIP_MC
+        SIP_LOOPBACK
+        DIP_LOOPBACK
+        UC_DIP_MC_DMAC
+
+SWITCH_INGRESS_DROPS
+        SIP_LINK_LOCAL
+        DIP_LINK_LOCAL
+        SIP_UNSPECIFIED
+        SIP_CLASS_E
+        SIP_MC
+        SIP_LOOPBACK
+        DIP_LOOPBACK
+        UC_DIP_MC_DMAC
+(rc=0)
+
+$ [e1-mir-leaf1] counterpoll port enable
+
+(rc=0)
+
+$ [e1-mir-leaf1] show dropcounters counts
+    IFACE    STATE    RX_ERR    RX_DROPS    TX_ERR    TX_DROPS
+---------  -------  --------  ----------  --------  ----------
+Ethernet0        U         0           7         0           0
+Ethernet4        U         0           9         0           0
+Ethernet8        U         0           5         0           0
+(rc=0)
+
+$ [e1-mir-leaf1] show dropcounters counts
+    IFACE    STATE    RX_ERR    RX_DROPS    TX_ERR    TX_DROPS
+---------  -------  --------  ----------  --------  ----------
+Ethernet0        U         0           7         0           0
+Ethernet4        U         0           9         0           0
+Ethernet8        U         0           5         0           0
+(rc=0)
+
+$ [e1-mir-h1] ping -t 1 -c 50 -i 0.02 -W 1 192.168.12.10
+PING 192.168.12.10 (192.168.12.10) 56(84) bytes of data.
+From 192.168.11.1 icmp_seq=1 Time to live exceeded
+From 192.168.11.1 icmp_seq=2 Time to live exceeded
+From 192.168.11.1 icmp_seq=3 Time to live exceeded
+From 192.168.11.1 icmp_seq=4 Time to live exceeded
+From 192.168.11.1 icmp_seq=5 Time to live exceeded
+From 192.168.11.1 icmp_seq=6 Time to live exceeded
+From 192.168.11.1 icmp_seq=49 Time to live exceeded
+
+--- 192.168.12.10 ping statistics ---
+50 packets transmitted, 0 received, +7 errors, 100% packet loss, time 1029ms
+(rc=1)
+
+$ [e1-mir-leaf1] show dropcounters counts
+    IFACE    STATE    RX_ERR    RX_DROPS    TX_ERR    TX_DROPS
+---------  -------  --------  ----------  --------  ----------
+Ethernet0        U         0           7         0           0
+Ethernet4        U         0           9         0           0
+Ethernet8        U         0           5         0           0
+(rc=0)
+
+$ [vlan-mir-leaf1] show vlan brief
++-----------+-----------------+-----------+----------------+-------------+--------------------------+
+|   VLAN ID | IP Address      | Ports     | Port Tagging   | Proxy ARP   | Static Anycast Gateway   |
++===========+=================+===========+================+=============+==========================+
+|      1002 | 192.168.12.1/24 | Ethernet0 | untagged       | disabled    | disabled                 |
+|           |                 | Ethernet4 | untagged       |             |                          |
++-----------+-----------------+-----------+----------------+-------------+--------------------------+
+|      1003 | 192.168.13.1/24 | Ethernet8 | untagged       | disabled    | disabled                 |
++-----------+-----------------+-----------+----------------+-------------+--------------------------+
+(rc=0)
+
+$ [vlan-mir-h1] ping -c 3 -W 2 192.168.12.11
+PING 192.168.12.11 (192.168.12.11) 56(84) bytes of data.
+From 192.168.12.10 icmp_seq=1 Destination Host Unreachable
+From 192.168.12.10 icmp_seq=2 Destination Host Unreachable
+From 192.168.12.10 icmp_seq=3 Destination Host Unreachable
+
+--- 192.168.12.11 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2027ms
+pipe 3
+(rc=1)
+
+$ [vlan-mir-h1] ping -c 3 -W 2 192.168.12.11
+PING 192.168.12.11 (192.168.12.11) 56(84) bytes of data.
+From 192.168.12.10 icmp_seq=1 Destination Host Unreachable
+From 192.168.12.10 icmp_seq=2 Destination Host Unreachable
+From 192.168.12.10 icmp_seq=3 Destination Host Unreachable
+
+--- 192.168.12.11 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2049ms
+pipe 3
+(rc=1)
+
+$ [vlan-mir-h1] ping -c 3 -W 2 192.168.12.11
+PING 192.168.12.11 (192.168.12.11) 56(84) bytes of data.
+64 bytes from 192.168.12.11: icmp_seq=1 ttl=64 time=1039 ms
+64 bytes from 192.168.12.11: icmp_seq=2 ttl=64 time=6.99 ms
+64 bytes from 192.168.12.11: icmp_seq=3 ttl=64 time=1.94 ms
+
+--- 192.168.12.11 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2033ms
+rtt min/avg/max/mdev = 1.942/349.286/1038.923/487.651 ms, pipe 2
+(rc=0)
+
+$ [vlan-mir-h2] ping -c 3 -W 2 192.168.12.10
+PING 192.168.12.10 (192.168.12.10) 56(84) bytes of data.
+64 bytes from 192.168.12.10: icmp_seq=1 ttl=64 time=1.43 ms
+64 bytes from 192.168.12.10: icmp_seq=2 ttl=64 time=1.73 ms
+64 bytes from 192.168.12.10: icmp_seq=3 ttl=64 time=1.85 ms
+
+--- 192.168.12.10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 1.428/1.670/1.853/0.178 ms
+(rc=0)
+
+$ [vlan-mir-h1] cat /sys/class/net/eth0/address
+06:b4:9f:b7:0d:37
+(rc=0)
+
+$ [vlan-mir-h2] cat /sys/class/net/eth0/address
+36:7c:11:e4:9c:5c
+(rc=0)
+
+$ [vlan-mir-leaf1] show mac
+  No.    Vlan  MacAddress         Port       Type
+-----  ------  -----------------  ---------  -------
+    1    1002  06:B4:9F:B7:0D:37  Ethernet0  Dynamic
+    2    1002  36:7C:11:E4:9C:5C  Ethernet4  Dynamic
+    3    1003  76:56:31:0F:5E:73  Ethernet8  Dynamic
+Total number of entries 3
+(rc=0)
+
+$ [vlan-mir-h1] ping -c 3 -W 2 192.168.13.10
+PING 192.168.13.10 (192.168.13.10) 56(84) bytes of data.
+64 bytes from 192.168.13.10: icmp_seq=1 ttl=63 time=7.34 ms
+64 bytes from 192.168.13.10: icmp_seq=2 ttl=63 time=3.87 ms
+64 bytes from 192.168.13.10: icmp_seq=3 ttl=63 time=3.74 ms
+
+--- 192.168.13.10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 3.735/4.982/7.341/1.668 ms
+(rc=0)

@@ -1,0 +1,11 @@
+{
+  "start": {
+    "connected": [],
+    "version": "iperf 3.12",
+    "system_info": "Linux 9d61d85e091d 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64"
+  },
+  "intervals": [],
+  "end": {},
+  "error": "unable to connect to server: Connection refused",
+  "stderr": ""
+}

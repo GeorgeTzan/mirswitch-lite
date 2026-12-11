@@ -1,0 +1,95 @@
+$ sysctl net.ipv4.fib_multipath_hash_policy net.ipv4.fib_multipath_hash_fields
+net.ipv4.fib_multipath_hash_policy = 0
+net.ipv4.fib_multipath_hash_fields = 7
+rc=0
+
+$ ip route show 192.168.12.0/24
+192.168.12.0/24 nhid 34 proto bgp metric 20 
+	nexthop via 10.0.0.4 dev Ethernet4 weight 1 
+	nexthop via 10.0.0.0 dev Ethernet0 weight 1 
+rc=0
+
+$ vppctl show ip fib 192.168.12.0/24
+ipv4-VRF:0, fib_index:0, flow hash:[src dst sport dport proto peek_inner ] epoch:0 flags:none locks:[adjacency:1, default-route:1, ]
+192.168.12.0/24 fib:0 index:32 locks:2
+  API refs:1 src-flags:added,contributing,active,
+    path-list:[53] locks:4 flags:shared, uPRF-list:41 len:2 itfs:[1, 2, ]
+      path:[79] pl-index:53 ip4 weight=1 pref=0 attached-nexthop:  oper-flags:resolved,
+        10.0.0.0 host-eth1
+      [@0]: ipv4 via 10.0.0.0 host-eth1: mtu:9100 next:7 flags:[] 525400aa0001525400aa01010800
+      path:[80] pl-index:53 ip4 weight=1 pref=0 attached-nexthop:  oper-flags:resolved,
+        10.0.0.4 host-eth2
+      [@0]: ipv4 via 10.0.0.4 host-eth2: mtu:9100 next:8 flags:[] 525400aa0002525400aa01010800
+
+ forwarding:   unicast-ip4-chain
+  [@0]: dpo-load-balance: [proto:ip4 index:33 buckets:2 uRPF:41 to:[1:84]]
+    [0] [@5]: ipv4 via 10.0.0.0 host-eth1: mtu:9100 next:7 flags:[] 525400aa0001525400aa01010800
+    [1] [@5]: ipv4 via 10.0.0.4 host-eth2: mtu:9100 next:8 flags:[] 525400aa0002525400aa01010800
+rc=0
+
+$ vppctl show ip fib table 0 summary
+ipv4-VRF:0, fib_index:0, flow hash:[src dst sport dport proto peek_inner ] epoch:0 flags:none locks:[adjacency:1, default-route:1, ]
+    Prefix length         Count     
+                   0               1
+                   4               1
+                  24               2
+                  31               2
+                  32              14
+rc=0
+
+$ vppctl show mirsw flow-hash
+mirsw flow-hash: self-test ok, 2 table(s) with an algorithm
+  ip4 table 0 (fib-index 0): algo crc32c seed 0x5a5a5a5a fields src_ip,dst_ip,proto,src_port,dst_port
+  ip6 table 0 (fib-index 0): algo crc32c seed 0x5a5a5a5a fields src_ip,dst_ip,proto,src_port,dst_port
+  multi-bucket load-balances: 2 indexed, 0 not indexed (upstream choice)
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 27806 dport 21961
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 52932 dport 63371
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 53542 dport 43438
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 26726 dport 58965
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 34633 dport 59666
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 59389 dport 41753
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 56474 dport 28589
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 57523 dport 36925
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 52171 dport 50243
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 58438 dport 29931
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0

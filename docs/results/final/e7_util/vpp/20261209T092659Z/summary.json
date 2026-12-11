@@ -1,0 +1,184 @@
+{
+  "bgp_up_s": 30.7,
+  "complete": true,
+  "counters": {
+    "counterpoll": "port enable (1000 ms)",
+    "settle_s": 2.5,
+    "source": "COUNTERS_DB SAI_PORT_STAT_IF_OUT_OCTETS"
+  },
+  "deploy": {
+    "destroy_s": 0.5884093450149521,
+    "links_s": 0.13568360696081072,
+    "nodes_s": 37.192634852021,
+    "ready_s": 35.30748778593261,
+    "total_s": 37.32831845898181
+  },
+  "directions": {
+    "h1->h2": {
+      "even_split_baseline_pp": 7.296,
+      "links": {
+        "leaf1-spine1": {
+          "meas": 27.903,
+          "pred": 32.296
+        },
+        "leaf1-spine2": {
+          "meas": 22.098,
+          "pred": 17.704
+        },
+        "leaf2-spine1": {
+          "meas": 27.902,
+          "pred": 32.296
+        },
+        "leaf2-spine2": {
+          "meas": 22.097,
+          "pred": 17.704
+        }
+      },
+      "std_dev_pp": 4.393
+    },
+    "h2->h1": {
+      "even_split_baseline_pp": 1.319,
+      "links": {
+        "leaf1-spine1": {
+          "meas": 24.371,
+          "pred": 26.319
+        },
+        "leaf1-spine2": {
+          "meas": 25.63,
+          "pred": 23.681
+        },
+        "leaf2-spine1": {
+          "meas": 24.37,
+          "pred": 26.319
+        },
+        "leaf2-spine2": {
+          "meas": 25.629,
+          "pred": 23.681
+        }
+      },
+      "std_dev_pp": 1.949
+    }
+  },
+  "even_split_baseline_pp": 4.424,
+  "exp": "e7_util",
+  "fabric_links": {
+    "leaf1-spine1": {
+      "leaf": [
+        "leaf1",
+        "Ethernet0"
+      ],
+      "spine": [
+        "spine1",
+        "Ethernet0"
+      ]
+    },
+    "leaf1-spine2": {
+      "leaf": [
+        "leaf1",
+        "Ethernet1"
+      ],
+      "spine": [
+        "spine2",
+        "Ethernet0"
+      ]
+    },
+    "leaf2-spine1": {
+      "leaf": [
+        "leaf2",
+        "Ethernet0"
+      ],
+      "spine": [
+        "spine1",
+        "Ethernet1"
+      ]
+    },
+    "leaf2-spine2": {
+      "leaf": [
+        "leaf2",
+        "Ethernet1"
+      ],
+      "spine": [
+        "spine2",
+        "Ethernet1"
+      ]
+    }
+  },
+  "finished": "2026-12-09T09:32:53Z",
+  "flow_seed": 2026,
+  "flows_per_direction": 40,
+  "gap_s": 0.001,
+  "git_dirty": false,
+  "git_rev": "db6e439",
+  "hash_platform_sources": {
+    "leaf1": "lab/topo/production-ref.yml:leaf1 hardware.platform",
+    "leaf2": "lab/topo/production-ref.yml:leaf2 hardware.platform"
+  },
+  "hash_platforms": {
+    "leaf1": "x86_64-mirlab_alpha32-r0",
+    "leaf2": "x86_64-mirlab_alpha32-r0"
+  },
+  "idle": {
+    "octets": {
+      "leaf1": {
+        "Ethernet0": 151,
+        "Ethernet1": 151
+      },
+      "leaf2": {
+        "Ethernet0": 0,
+        "Ethernet1": 0
+      },
+      "spine1": {
+        "Ethernet0": 0,
+        "Ethernet1": 85
+      },
+      "spine2": {
+        "Ethernet0": 85,
+        "Ethernet1": 0
+      }
+    },
+    "seconds": 2.0
+  },
+  "links": {
+    "leaf1-spine1": {
+      "meas": 26.206,
+      "pred": 29.424
+    },
+    "leaf1-spine2": {
+      "meas": 23.795,
+      "pred": 20.576
+    },
+    "leaf2-spine1": {
+      "meas": 26.205,
+      "pred": 29.424
+    },
+    "leaf2-spine2": {
+      "meas": 23.794,
+      "pred": 20.576
+    }
+  },
+  "members": {
+    "leaf1": {
+      "10.0.0.0": "spine1",
+      "10.0.0.4": "spine2"
+    },
+    "leaf2": {
+      "10.0.0.2": "spine1",
+      "10.0.0.6": "spine2"
+    }
+  },
+  "payload_bytes": 512,
+  "pkts_range": [
+    200,
+    20000
+  ],
+  "pkts_total": 236383,
+  "platform": "vpp",
+  "poll_sleep_usec": 100,
+  "quick": false,
+  "run_id": "20261209T092659Z",
+  "started": "2026-12-09T09:26:59Z",
+  "status": "ok",
+  "std_dev_pp": 3.219,
+  "topo": "fab",
+  "zipf_s": 1.2
+}

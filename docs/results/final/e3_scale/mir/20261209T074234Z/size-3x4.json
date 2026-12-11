@@ -1,0 +1,383 @@
+{
+  "size": [
+    3,
+    4
+  ],
+  "status": "ok",
+  "n_switches": 7,
+  "n_hosts": 4,
+  "free_mib_before": {
+    "total": 15757,
+    "free": 11173,
+    "available": 12795
+  },
+  "host_before": {
+    "mem_total_mib": 15757,
+    "mem_available_mib": 12795,
+    "swap_used_mib": 52,
+    "host_used_mib": 2961
+  },
+  "ram_need_mb": 10150,
+  "ram_have_mb": 12804,
+  "deploy": {
+    "destroy_s": 1.0298179379897192,
+    "links_s": 0.35295056796167046,
+    "nodes_s": 68.32048011000734,
+    "ready_s": 64.91800186992623,
+    "total_s": 68.67343067796901
+  },
+  "bgp_timeout": false,
+  "bgp_up_s": 30.0,
+  "bgp_wait_s": 30.0,
+  "ping_s": 0.1,
+  "semantic_before_idle": {
+    "clean": true,
+    "switches": {
+      "fab-mir-spine1": {
+        "parked": 0,
+        "used": 21,
+        "capacity": 4096,
+        "tablefull_lines": 0,
+        "log_bytes": 4117,
+        "var_run_fs": "overlayfs",
+        "var_run_tmpfs": false,
+        "mounts": ""
+      },
+      "fab-mir-spine2": {
+        "parked": 0,
+        "used": 21,
+        "capacity": 4096,
+        "tablefull_lines": 0,
+        "log_bytes": 4135,
+        "var_run_fs": "overlayfs",
+        "var_run_tmpfs": false,
+        "mounts": ""
+      },
+      "fab-mir-spine3": {
+        "parked": 0,
+        "used": 21,
+        "capacity": 4096,
+        "tablefull_lines": 0,
+        "log_bytes": 4141,
+        "var_run_fs": "overlayfs",
+        "var_run_tmpfs": false,
+        "mounts": ""
+      },
+      "fab-mir-leaf1": {
+        "parked": 0,
+        "used": 22,
+        "capacity": 4096,
+        "tablefull_lines": 0,
+        "log_bytes": 5686,
+        "var_run_fs": "overlayfs",
+        "var_run_tmpfs": false,
+        "mounts": ""
+      },
+      "fab-mir-leaf2": {
+        "parked": 0,
+        "used": 22,
+        "capacity": 4096,
+        "tablefull_lines": 0,
+        "log_bytes": 5613,
+        "var_run_fs": "overlayfs",
+        "var_run_tmpfs": false,
+        "mounts": ""
+      },
+      "fab-mir-leaf3": {
+        "parked": 0,
+        "used": 22,
+        "capacity": 4096,
+        "tablefull_lines": 0,
+        "log_bytes": 5613,
+        "var_run_fs": "overlayfs",
+        "var_run_tmpfs": false,
+        "mounts": ""
+      },
+      "fab-mir-leaf4": {
+        "parked": 0,
+        "used": 22,
+        "capacity": 4096,
+        "tablefull_lines": 0,
+        "log_bytes": 5697,
+        "var_run_fs": "overlayfs",
+        "var_run_tmpfs": false,
+        "mounts": ""
+      }
+    }
+  },
+  "idle_stats": [
+    {
+      "fab-mir-spine1": {
+        "cpu_pct": 21.04,
+        "mem_mib": 850.1
+      },
+      "fab-mir-spine2": {
+        "cpu_pct": 20.38,
+        "mem_mib": 850.0
+      },
+      "fab-mir-spine3": {
+        "cpu_pct": 20.73,
+        "mem_mib": 850.0
+      },
+      "fab-mir-leaf1": {
+        "cpu_pct": 21.85,
+        "mem_mib": 851.6
+      },
+      "fab-mir-leaf2": {
+        "cpu_pct": 21.27,
+        "mem_mib": 851.7
+      },
+      "fab-mir-leaf3": {
+        "cpu_pct": 21.02,
+        "mem_mib": 851.6
+      },
+      "fab-mir-leaf4": {
+        "cpu_pct": 23.84,
+        "mem_mib": 851.5
+      }
+    },
+    {
+      "fab-mir-spine1": {
+        "cpu_pct": 24.78,
+        "mem_mib": 850.6
+      },
+      "fab-mir-spine2": {
+        "cpu_pct": 21.22,
+        "mem_mib": 850.0
+      },
+      "fab-mir-spine3": {
+        "cpu_pct": 21.11,
+        "mem_mib": 850.0
+      },
+      "fab-mir-leaf1": {
+        "cpu_pct": 21.23,
+        "mem_mib": 851.8
+      },
+      "fab-mir-leaf2": {
+        "cpu_pct": 19.52,
+        "mem_mib": 851.7
+      },
+      "fab-mir-leaf3": {
+        "cpu_pct": 20.38,
+        "mem_mib": 851.6
+      },
+      "fab-mir-leaf4": {
+        "cpu_pct": 20.44,
+        "mem_mib": 851.5
+      }
+    },
+    {
+      "fab-mir-spine1": {
+        "cpu_pct": 22.12,
+        "mem_mib": 850.1
+      },
+      "fab-mir-spine2": {
+        "cpu_pct": 22.57,
+        "mem_mib": 850.0
+      },
+      "fab-mir-spine3": {
+        "cpu_pct": 21.66,
+        "mem_mib": 850.0
+      },
+      "fab-mir-leaf1": {
+        "cpu_pct": 21.66,
+        "mem_mib": 851.6
+      },
+      "fab-mir-leaf2": {
+        "cpu_pct": 25.74,
+        "mem_mib": 851.9
+      },
+      "fab-mir-leaf3": {
+        "cpu_pct": 22.63,
+        "mem_mib": 851.7
+      },
+      "fab-mir-leaf4": {
+        "cpu_pct": 21.76,
+        "mem_mib": 851.5
+      }
+    }
+  ],
+  "idle_mean": {
+    "cpu_pct": 21.76,
+    "mem_mib": 851.0
+  },
+  "semantic_after_load": {
+    "clean": true,
+    "switches": {
+      "fab-mir-spine1": {
+        "parked": 0,
+        "used": 21,
+        "capacity": 4096,
+        "tablefull_lines": 0,
+        "log_bytes": 4117,
+        "var_run_fs": "overlayfs",
+        "var_run_tmpfs": false,
+        "mounts": ""
+      },
+      "fab-mir-spine2": {
+        "parked": 0,
+        "used": 21,
+        "capacity": 4096,
+        "tablefull_lines": 0,
+        "log_bytes": 4135,
+        "var_run_fs": "overlayfs",
+        "var_run_tmpfs": false,
+        "mounts": ""
+      },
+      "fab-mir-spine3": {
+        "parked": 0,
+        "used": 21,
+        "capacity": 4096,
+        "tablefull_lines": 0,
+        "log_bytes": 4141,
+        "var_run_fs": "overlayfs",
+        "var_run_tmpfs": false,
+        "mounts": ""
+      },
+      "fab-mir-leaf1": {
+        "parked": 0,
+        "used": 22,
+        "capacity": 4096,
+        "tablefull_lines": 0,
+        "log_bytes": 5686,
+        "var_run_fs": "overlayfs",
+        "var_run_tmpfs": false,
+        "mounts": ""
+      },
+      "fab-mir-leaf2": {
+        "parked": 0,
+        "used": 22,
+        "capacity": 4096,
+        "tablefull_lines": 0,
+        "log_bytes": 5613,
+        "var_run_fs": "overlayfs",
+        "var_run_tmpfs": false,
+        "mounts": ""
+      },
+      "fab-mir-leaf3": {
+        "parked": 0,
+        "used": 22,
+        "capacity": 4096,
+        "tablefull_lines": 0,
+        "log_bytes": 5613,
+        "var_run_fs": "overlayfs",
+        "var_run_tmpfs": false,
+        "mounts": ""
+      },
+      "fab-mir-leaf4": {
+        "parked": 0,
+        "used": 22,
+        "capacity": 4096,
+        "tablefull_lines": 0,
+        "log_bytes": 5697,
+        "var_run_fs": "overlayfs",
+        "var_run_tmpfs": false,
+        "mounts": ""
+      }
+    }
+  },
+  "flow": {
+    "seconds": 30,
+    "length": 128,
+    "bitrate": "20M",
+    "from": "h1",
+    "to": "h4",
+    "rx_pps": 19521.9,
+    "lost_pct": 0.0
+  },
+  "load_stats": {
+    "fab-mir-spine1": {
+      "cpu_pct": 21.85,
+      "mem_mib": 850.1
+    },
+    "fab-mir-spine2": {
+      "cpu_pct": 22.57,
+      "mem_mib": 850.0
+    },
+    "fab-mir-spine3": {
+      "cpu_pct": 31.03,
+      "mem_mib": 850.1
+    },
+    "fab-mir-leaf1": {
+      "cpu_pct": 32.21,
+      "mem_mib": 851.6
+    },
+    "fab-mir-leaf2": {
+      "cpu_pct": 21.29,
+      "mem_mib": 851.7
+    },
+    "fab-mir-leaf3": {
+      "cpu_pct": 22.57,
+      "mem_mib": 851.7
+    },
+    "fab-mir-leaf4": {
+      "cpu_pct": 28.87,
+      "mem_mib": 851.5
+    }
+  },
+  "load_mean": {
+    "cpu_pct": 25.77,
+    "mem_mib": 851.0
+  },
+  "stats_at_s": 15,
+  "load_mean_path": {
+    "switches": [
+      "fab-mir-leaf1",
+      "fab-mir-spine3",
+      "fab-mir-leaf4"
+    ],
+    "spine_basis": "busiest_spine_cpu",
+    "cpu_pct": 30.7,
+    "mem_mib": 851.1
+  },
+  "host": {
+    "after_deploy": {
+      "mem_total_mib": 15757,
+      "mem_available_mib": 3194,
+      "swap_used_mib": 52,
+      "host_used_mib": 12563
+    },
+    "after_bgp": {
+      "mem_total_mib": 15757,
+      "mem_available_mib": 2829,
+      "swap_used_mib": 52,
+      "host_used_mib": 12928
+    },
+    "idle": [
+      {
+        "mem_total_mib": 15757,
+        "mem_available_mib": 2851,
+        "swap_used_mib": 52,
+        "host_used_mib": 12905
+      },
+      {
+        "mem_total_mib": 15757,
+        "mem_available_mib": 2851,
+        "swap_used_mib": 52,
+        "host_used_mib": 12906
+      },
+      {
+        "mem_total_mib": 15757,
+        "mem_available_mib": 2835,
+        "swap_used_mib": 52,
+        "host_used_mib": 12922
+      }
+    ],
+    "load": {
+      "mem_total_mib": 15757,
+      "mem_available_mib": 2787,
+      "swap_used_mib": 52,
+      "host_used_mib": 12970
+    }
+  },
+  "host_used_mib": {
+    "before": 2961,
+    "idle_median": 12906,
+    "load": 12970,
+    "idle_median_delta": 9945,
+    "load_delta": 10009
+  },
+  "swap_used_mib_before": 52,
+  "swap_growth_mib": 0,
+  "mem_available_mib_min": 2787
+}

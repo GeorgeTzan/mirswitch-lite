@@ -1,0 +1,6 @@
+mlab: removing containers: fab-vpp-spine1, fab-vpp-spine2, fab-vpp-leaf1, fab-vpp-leaf2, fab-vpp-h1, fab-vpp-h2; veths: none
+mlab: removing containers: fab-vpp-spine1, fab-vpp-spine2, fab-vpp-leaf1, fab-vpp-leaf2, fab-vpp-leaf3, fab-vpp-h1, fab-vpp-h2, fab-vpp-h3; veths: none
+mlab: removing containers: fab-vpp-spine1, fab-vpp-spine2, fab-vpp-leaf1, fab-vpp-leaf2, fab-vpp-leaf3, fab-vpp-leaf4, fab-vpp-h1, fab-vpp-h2, fab-vpp-h3, fab-vpp-h4; veths: none
+mlab: removing containers: fab-vpp-spine1, fab-vpp-spine2, fab-vpp-spine3, fab-vpp-leaf1, fab-vpp-leaf2, fab-vpp-leaf3, fab-vpp-leaf4, fab-vpp-h1, fab-vpp-h2, fab-vpp-h3, fab-vpp-h4; veths: none
+mlab: removing containers: fab-vpp-spine1, fab-vpp-spine2, fab-vpp-spine3, fab-vpp-spine4, fab-vpp-leaf1, fab-vpp-leaf2, fab-vpp-leaf3, fab-vpp-leaf4, fab-vpp-h1, fab-vpp-h2, fab-vpp-h3, fab-vpp-h4; veths: none
+/home/lab/mirswitch-lite/docs/results/final/e3_scale/vpp/20261209T072608Z

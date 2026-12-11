@@ -1,0 +1,7 @@
+mlab: removing containers: fab-mir-spine1, fab-mir-spine2, fab-mir-leaf1, fab-mir-leaf2, fab-mir-h1, fab-mir-h2; veths: none
+mlab: removing containers: star-mir-leaf1, star-mir-s1, star-mir-r1; veths: none
+mlab: removing containers: star-mir-leaf1, star-mir-s1, star-mir-s2, star-mir-r1, star-mir-r2; veths: none
+mlab: removing containers: star-mir-leaf1, star-mir-s1, star-mir-s2, star-mir-s3, star-mir-s4, star-mir-r1, star-mir-r2, star-mir-r3, star-mir-r4; veths: none
+mlab: removing containers: star-mir-leaf1, star-mir-s1, star-mir-s2, star-mir-s3, star-mir-s4, star-mir-s5, star-mir-s6, star-mir-s7, star-mir-s8, star-mir-r1, star-mir-r2, star-mir-r3, star-mir-r4, star-mir-r5, star-mir-r6, star-mir-r7, star-mir-r8; veths: none
+mlab: run finished with status partial (some measurements failed)
+/home/lab/mirswitch-lite/docs/results/final/e2_pps/mir/20261209T065010Z

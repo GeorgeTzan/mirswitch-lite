@@ -1,0 +1,272 @@
+{
+  "complete": true,
+  "e2a": [
+    {
+      "length": 64,
+      "trials": [
+        {
+          "cpu_busy_pct": 56.5,
+          "lost_pct": 0.33,
+          "rx_pps": 259565.4
+        },
+        {
+          "cpu_busy_pct": 58.8,
+          "lost_pct": 1.04,
+          "rx_pps": 263087.7
+        },
+        {
+          "cpu_busy_pct": 58.3,
+          "lost_pct": 0.03,
+          "rx_pps": 268114.5
+        }
+      ]
+    },
+    {
+      "length": 128,
+      "trials": [
+        {
+          "cpu_busy_pct": 58.9,
+          "lost_pct": 0.08,
+          "rx_pps": 265246.7
+        },
+        {
+          "cpu_busy_pct": 57.6,
+          "lost_pct": 0.23,
+          "rx_pps": 244124.1
+        },
+        {
+          "cpu_busy_pct": 58.1,
+          "lost_pct": 0.16,
+          "rx_pps": 261442.5
+        }
+      ]
+    },
+    {
+      "length": 256,
+      "trials": [
+        {
+          "cpu_busy_pct": 59.7,
+          "lost_pct": 3.94,
+          "rx_pps": 250560.1
+        },
+        {
+          "cpu_busy_pct": 57.9,
+          "lost_pct": 0.98,
+          "rx_pps": 256177.1
+        },
+        {
+          "cpu_busy_pct": 57.5,
+          "lost_pct": 9.01,
+          "rx_pps": 237449.5
+        }
+      ]
+    },
+    {
+      "length": 512,
+      "trials": [
+        {
+          "cpu_busy_pct": 52.1,
+          "lost_pct": 15.62,
+          "rx_pps": 202832.5
+        },
+        {
+          "cpu_busy_pct": 52.7,
+          "lost_pct": 14.5,
+          "rx_pps": 199712.1
+        },
+        {
+          "cpu_busy_pct": 55.1,
+          "lost_pct": 15.48,
+          "rx_pps": 219601.0
+        }
+      ]
+    },
+    {
+      "length": 1024,
+      "trials": [
+        {
+          "cpu_busy_pct": 50.1,
+          "lost_pct": 33.43,
+          "rx_pps": 158780.3
+        },
+        {
+          "cpu_busy_pct": 49.1,
+          "lost_pct": 31.71,
+          "rx_pps": 162571.8
+        },
+        {
+          "cpu_busy_pct": 50.6,
+          "lost_pct": 30.41,
+          "rx_pps": 161521.1
+        }
+      ]
+    },
+    {
+      "length": 1400,
+      "trials": [
+        {
+          "cpu_busy_pct": 45.7,
+          "lost_pct": 32.15,
+          "rx_pps": 155827.2
+        },
+        {
+          "cpu_busy_pct": 45.2,
+          "lost_pct": 33.32,
+          "rx_pps": 156943.4
+        },
+        {
+          "cpu_busy_pct": 45.5,
+          "lost_pct": 35.38,
+          "rx_pps": 154977.9
+        }
+      ]
+    }
+  ],
+  "e2a_deploy": {
+    "destroy_s": 0.5477074080845341,
+    "links_s": 0.11801500094588846,
+    "nodes_s": 34.6381673150463,
+    "ready_s": 32.207565358956344,
+    "total_s": 34.75618231599219
+  },
+  "e2b": [
+    {
+      "cpu_busy_pct": 33.0,
+      "deploy": {
+        "destroy_s": 0.2942437200108543,
+        "links_s": 0.024130537058226764,
+        "nodes_s": 9.235570131917484,
+        "ready_s": 7.060816782061011,
+        "total_s": 9.25970066897571
+      },
+      "length": 128,
+      "n_ok": 1,
+      "pairs": 1,
+      "per_pair": [
+        {
+          "lost_pct": 0.0,
+          "rx_pps": 260312.1
+        }
+      ],
+      "ports": 2,
+      "rx_pps_total": 260312.1,
+      "seconds": 20
+    },
+    {
+      "cpu_busy_pct": 51.2,
+      "deploy": {
+        "destroy_s": 0.4877438029507175,
+        "links_s": 0.09373655798844993,
+        "nodes_s": 11.014786598971114,
+        "ready_s": 7.279436575947329,
+        "total_s": 11.108523156959563
+      },
+      "length": 128,
+      "n_ok": 2,
+      "pairs": 2,
+      "per_pair": [
+        {
+          "lost_pct": 40.52,
+          "rx_pps": 162203.8
+        },
+        {
+          "lost_pct": 41.47,
+          "rx_pps": 162186.6
+        }
+      ],
+      "ports": 4,
+      "rx_pps_total": 324390.4,
+      "seconds": 20
+    },
+    {
+      "cpu_busy_pct": 47.8,
+      "deploy": {
+        "destroy_s": 0.8099219190189615,
+        "links_s": 0.18681470095179975,
+        "nodes_s": 14.161707438062876,
+        "ready_s": 7.571092188009061,
+        "total_s": 14.348522139014676
+      },
+      "length": 128,
+      "n_ok": 4,
+      "pairs": 4,
+      "per_pair": [
+        {
+          "lost_pct": 55.71,
+          "rx_pps": 104168.2
+        },
+        {
+          "lost_pct": 60.44,
+          "rx_pps": 104326.4
+        },
+        {
+          "lost_pct": 0.0,
+          "rx_pps": 259420.5
+        },
+        {
+          "lost_pct": 59.92,
+          "rx_pps": 104344.1
+        }
+      ],
+      "ports": 8,
+      "rx_pps_total": 572259.2,
+      "seconds": 20
+    },
+    {
+      "cpu_busy_pct": 42.3,
+      "deploy": {
+        "destroy_s": 1.4933128140401095,
+        "links_s": 0.3893346880795434,
+        "nodes_s": 20.85456940694712,
+        "ready_s": 8.173311975086108,
+        "total_s": 21.243904095026664
+      },
+      "length": 128,
+      "n_ok": 3,
+      "pairs": 8,
+      "per_pair": [
+        {
+          "error": "unable to connect to server: No route to host"
+        },
+        {
+          "error": "unable to connect to server: No route to host"
+        },
+        {
+          "lost_pct": 0.02,
+          "rx_pps": 246593.6
+        },
+        {
+          "error": "unable to connect to server: No route to host"
+        },
+        {
+          "error": "unable to connect to server: No route to host"
+        },
+        {
+          "lost_pct": 32.21,
+          "rx_pps": 165988.7
+        },
+        {
+          "lost_pct": 32.84,
+          "rx_pps": 165930.3
+        },
+        {
+          "error": "unable to connect to server: No route to host"
+        }
+      ],
+      "ports": 16,
+      "rx_pps_total": null,
+      "seconds": 20
+    }
+  ],
+  "exp": "e2_pps",
+  "finished": "2026-12-09T06:50:10Z",
+  "git_dirty": false,
+  "git_rev": "db6e439",
+  "platform": "vpp",
+  "poll_sleep_usec": 100,
+  "quick": false,
+  "run_id": "20261209T063616Z",
+  "seconds": 20,
+  "started": "2026-12-09T06:36:16Z",
+  "status": "partial"
+}

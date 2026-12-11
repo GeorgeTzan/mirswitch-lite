@@ -1,0 +1,3 @@
+mlab: removing containers: e1-mir-spine1, e1-mir-spine2, e1-mir-leaf1, e1-mir-leaf2, e1-mir-h1, e1-mir-h2; veths: none
+mlab: removing containers: vlan-mir-leaf1, vlan-mir-h1, vlan-mir-h2, vlan-mir-h3; veths: none
+/home/lab/mirswitch-lite/docs/results/final/e1_features/mir/20261209T062141Z
