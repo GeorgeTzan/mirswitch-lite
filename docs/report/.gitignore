@@ -1,0 +1,14 @@
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+skeleton.pdf
+overleaf.zip
+skeleton.aux
+skeleton.bbl
+skeleton.blg
+skeleton.log
+skeleton.out
