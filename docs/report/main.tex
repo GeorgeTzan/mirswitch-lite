@@ -39,8 +39,7 @@ Arta, Greece}}
 \begin{abstract}
 Whitebox switches are hard to emulate, because the network operating system, the switching chip and the hardware
 modules all come from different suppliers. In this report we study MirSwitch, a framework presented at NSDI 2026. It
-runs the production SONiC control plane on an extended VPP data plane and uses adaptors to connect the parts. We
-explain how it works and how its authors evaluated it, then rebuild its main mechanisms in containers on one virtual
+runs the production SONiC control plane on an extended VPP data plane and uses adaptors to connect the parts. Its authors report 89.5 percent coverage of 57 switch functions, at least 2.2 times the forwarding rate of two software baselines, full path consistency and help with 97.5 percent of 203 production issues. We then rebuild its main mechanisms in containers on one virtual
 machine and compare three platforms in eight experiments. Our results match the paper on forwarding paths and link
 utilisation, although we could only test these against a hash specification that we wrote ourselves. The other experiments agree only in part or cannot be compared. Our system does forward faster than SONiC-VS, but that speed comes from the open
 source VPP project and not from our additions. Finally, we point out numbers in the paper that do not agree with each
@@ -67,13 +66,13 @@ that the chip's hash chooses.
 Miao et al.~\cite{mirswitch} built MirSwitch for this problem and report that it helped troubleshoot 97.5\,\% of
 203 production issues in one year. We found no public release of their code, so we asked two questions. Can the main mechanisms be rebuilt on a single
 virtual machine using only what the paper says? And does the rebuilt system, which we call MirSwitch-lite, behave the
-same way? To answer them we built the system and a web application to operate its switches, and we ran eight
-experiments. Seven of them correspond to a figure or table in the paper, and the eighth tests what the paper argues
+same way? Our contributions are the additions that turn the open SONiC-VPP platform into MirSwitch-lite
+(Section~\ref{sec:theme}), a web application to operate its switches, and eight experiments on three platforms, each
+run three times. Seven of them correspond to a figure or table in the paper, and the eighth tests what the paper argues
 about failure detection. Our code, instructions and raw results are at
 \url{https://github.com/georgetzan/mirswitch-lite}. In the rest of the report, Section~\ref{sec:theme} presents the
 problem, the solution, its evaluation and our own version. Section~\ref{sec:discuss} discusses the results critically,
-and Section~\ref{sec:concl} summarises what we found and what is still open. Numbers that we attribute to the paper
-are quoted from it, and numbers for our system come from our own runs.
+and Section~\ref{sec:concl} summarises what we found and what is still open.
 
 % ---------------------------------------------------------------------------------------------
 \section{Thematic Presentation}
@@ -95,9 +94,9 @@ ns-3~\cite{ns3}, never run the NOS code, so they cannot find its bugs. CrystalNe
 Crescent~\cite{crescent} do run vendor images, but an image cannot be adapted to a whitebox the way the real NOS is.
 Lab tools such as Mininet~\cite{mininet} and containerlab~\cite{containerlab} connect whatever software they are
 given, so their fidelity depends on the switch inside; Mininet's own switches do not run SONiC. The paper names three
-SONiC-based software switches (\S2.2). SONiC-VS forwards in the Linux kernel, where iptables rules of different
-features can conflict and the ECMP hash differs from the chip's. SONiC-bmv2 forwards with the P4 reference model,
-has a similar ECMP problem and slows down with large tables. Simulators from ASIC vendors behave like the chip, but those of two vendors reached only 320 and 480 packets per second for a whole switch, under 5 per port, while the paper says BFD needs more than 10 to work. None of the three loads a BSP, so hardware faults, port splitting, platform MAC addresses and
+SONiC-based software switches (\S2.2). SONiC-VS~\cite{sonicvs} forwards in the Linux kernel, where iptables rules of different
+features can conflict and the ECMP hash differs from the chip's. SONiC-bmv2 forwards with the P4 reference model~\cite{bmv2},
+has a similar ECMP problem and slows down with large tables. Simulators from ASIC vendors behave like the chip, but those of two vendors reached only 320 and 480 packets per second for a whole switch, under 5 per port, while the paper says BFD~\cite{rfc5880} needs more than 10 to work. None of the three loads a BSP, so hardware faults, port splitting, platform MAC addresses and
 platform hash settings cannot be reproduced.
 
 \subsection{The MirSwitch design}
@@ -121,15 +120,13 @@ request whose dependency is missing so that others can proceed.
 
 The \emph{environment adaptor} is a modified ONIE that reads a fake but well-formed EEPROM file. SONiC therefore
 believes it is running on a particular platform and loads that platform's BSP from one image that contains them all.
-SONiC itself is not modified. The new work is in VPP, in ONIE and in the adaptors between them.
 
 \subsection{Evaluation in the paper}
 
-The testbed has 16 servers with 48 cores and 512\,GB each. Every switch is a virtual machine with DPDK on virtio
-ports, wired with GNS3, Linux bridges and VXLAN (\S4.1). The authors measure feature coverage, forwarding rate,
+The testbed has 16 servers with 48 cores and 512\,GB each. Every switch is a virtual machine with DPDK~\cite{dpdk} on virtio ports, wired with GNS3~\cite{gns3}, Linux bridges and VXLAN (\S4.1). The authors measure feature coverage, forwarding rate,
 resource use and build time, how closely the topology, paths and link loads match production, and the issues found.
 
-On features, MirSwitch supports 89.5\,\% of 57 switch functions. On a single port it reaches up to 3000 packets per second, where the ASIC simulator manages 3 and SONiC-VS and SONiC-bmv2 are only somewhat slower, between about 2200 and 2600 (Fig.~8a of the paper). At switch level MirSwitch forwards at least 2.2 times faster than those two, reaching 256\,Kpps with 128 ports and 128-byte packets. That is about 2\,Kpps per port,
+On features, MirSwitch supports 89.5\,\% of 57 switch functions. On a single port it reaches up to 3000 packets per second, where the ASIC simulator manages 3 and SONiC-VS and SONiC-bmv2 are only somewhat slower, between about 2200 and 2600 (read from Fig.~8a of the paper). At switch level MirSwitch forwards at least 2.2 times faster than those two, reaching 256\,Kpps with 128 ports and 128-byte packets. That is about 2\,Kpps per port,
 far below any hardware switch, so the emulator suits protocol and path tests and is not meant for load testing. CPU
 and memory grow linearly with the number of switches and packets are lost beyond 30 switches per server. Data-centre
 networks of three sizes are built in 1.5, 3.0 and 6.1 minutes. Compared with production, topology similarity is
@@ -198,8 +195,9 @@ We did not have the suppliers' hash functions, since they are not public, so we 
 their place. This is the biggest difference between our system and the paper's, and it limits what our path results
 can tell us.
 
-Each experiment deploys a fresh fabric and records its parameters, source revision and raw trials. The final runs
-all come from one version of the code, one run per platform and experiment; a run in which some trials failed (we call it partial) was repeated once. Traffic is synthetic: iperf3~\cite{iperf} streams for rate and load, and seeded UDP flows for paths and
+Each experiment deploys a fresh fabric and records its parameters, source revision and raw trials. We ran the whole set of experiments three times, on the same switch images. The figures show the first set, and
+Table~\ref{tab:results} gives the range over all three. A run in which some trials failed (we call it partial) was
+repeated once in the first set and kept as it was in the other two. Traffic is synthetic: iperf3~\cite{iperf} streams for rate and load, and seeded UDP flows for paths and
 utilisation. The experiments measure the following.
 
 \begin{itemize}
@@ -229,27 +227,23 @@ Table~\ref{tab:results} summarises the experiments and Fig.~\ref{fig:e2} shows t
 
 \begin{table*}[t]
   \centering
-  \caption{The paper's results and ours. Agreement is our judgement.}
+  \caption{The paper's results and ours. Agreement is our judgement; ``qualitatively'' means the same ranking as the paper, checked only against our own hash.}
   \label{tab:results}
   \footnotesize
   \begin{tabularx}{\textwidth}{@{}lYYl@{}}
     \toprule
     \textbf{Experiment} & \textbf{Paper} & \textbf{MirSwitch-lite} & \textbf{Agreement} \\
     \midrule
-    E1 Features & 89.5\,\% of 57 functions; baselines lack BSP functions, drop counters, faithful ECMP &
-      12 features: mir passes 10, vs and vpp pass 4; drop-counter check inconclusive, warm reboot not attempted & Partly \\
-    E2 Forwarding rate & At least 2.2$\times$ faster than SONiC-VS and bmv2 & 2.7--4.2$\times$ vs for one flow,
-      2.0--13$\times$ with more ports; about equal to vpp & Partly \\
-    E3 CPU, RAM, loss & Linear growth; loss beyond 30 switches per server & Linear RAM; at 8 switches vs uses
-      2.1\,GiB, vpp 10.7, mir 11.1; 10 vpp or mir switches did not fit in memory; no loss except 0.29\,\% for mir at 8 & Partly \\
-    E4 Topology similarity & 100\,\%; baselines slightly lower & mir 1.0, vs and vpp 0.714 & Partly \\
-    E5 Path consistency & 100\,\% against below 65\,\% & mir 200 of 200 flows, vpp 105, vs 97 & Qualitatively \\
-    E6 BFD 100\,ms & No experiment; argues that a slow data plane disturbs BFD & No state changes when idle; in
-      300\,s under load 44 (vs), 240 (vpp), 425 (mir); median detection 272--303\,ms & Not comparable \\
-    E7 Utilisation deviation & Within 5\,\% against 15--20\,\% & mir 0.006, vpp 3.22, vs 20.57 percentage points &
+    E1 Features & 89.5\,\% of 57 functions &
+      Of 12: mir passes 10, vs and vpp 4 & Partly \\
+    E2 Forwarding rate & $\geq$2.2$\times$ SONiC-VS and bmv2 & 2.1--4.2$\times$ vs (one flow), 1.9--13$\times$ (more ports); $\approx$ vpp & Partly \\
+    E3 CPU, RAM, loss & Linear; loss past 30 per server & Linear RAM; at 8: vs 2.1, vpp 10.7--10.9, mir 11.1--11.3\,GiB; loss $\leq$0.3\,\% & Partly \\
+    E4 Topology similarity & 100\,\%; baselines slightly lower & vs and vpp 0.714; mir 1.0 in 1 of 4 runs, else 0.714 & Partly \\
+    E5 Path consistency & 100\,\% vs.\ under 65\,\% & mir 200/200, vpp 105, vs 97 in every run & Qualitatively \\
+    E6 BFD 100\,ms & No experiment & Flaps under load: vs 42--44, vpp 174--402, mir 161--425; median detection 264--303\,ms & Not comparable \\
+    E7 Utilisation deviation & $\leq$5\,\% vs.\ 15--20\,\% & mir 0.005--0.006, vpp 3.22, vs 20.6--29.4 points &
       Qualitatively \\
-    E8 Build time & 1.5 to 6.1 minutes for three network sizes & 8 switches: 89\,s (vs), 109\,s (vpp), 92\,s (mir);
-      vs builds 12 in 129\,s & Partly \\
+    E8 Build time & 1.5--6.1\,min, three sizes & 8 switches: vs 88--91, vpp 75--109, mir 74--107\,s & Partly \\
     \bottomrule
   \end{tabularx}
 \end{table*}
@@ -258,7 +252,7 @@ Table~\ref{tab:results} summarises the experiments and Fig.~\ref{fig:e2} shows t
   \centering
   \includegraphics[width=0.95\textwidth]{fig-e2-pps.png}
   \caption{Forwarding rate. (a) One UDP flow across a 2$\times$2 fabric, median and range of 3 trials. (b) One
-           switch, 128-byte packets. Solid: final runs (vpp's still partial after one rerun); dashed: earlier partial runs, including mir's low point at 16 ports, where the virtual machine's CPU was saturated.}
+           switch, 128-byte packets. Solid: first set of runs (vpp's still partial after one rerun); dashed: earlier partial runs, including mir's low point at 16 ports, where the virtual machine's CPU was saturated.}
   \label{fig:e2}
 \end{figure*}
 
@@ -268,15 +262,16 @@ but it knows nothing about the platform. With \vs, every flow went to the same n
 multipath hash looked only at the addresses, so its score is just the share predicted for that next hop. Link
 utilisation follows from the paths. We sent forty flows of very different sizes in each direction. The link shares of
 \mir\ matched the prediction, \vs\ left one spine almost unused, and the small error of \vpp\ was no larger than what
-we get by simulating a random hash on the same flows. We therefore agree with the authors that the hash decides
+we get by simulating a random hash on the same flows. Which spine \vs\ used differed between runs, so its error was 20.6 points in one and 29.4 in two.
+We therefore agree with the authors that the hash decides
 whether the paths match. What our test cannot show is how close we are to a real chip, because eVPP and the
 prediction follow the same specification.
 
-\emph{Forwarding.} \mir\ is much faster than \vs\ and on the whole no faster than the \vpp\ it is built on, so the gain is VPP's. Where Fig.~\ref{fig:e2}(a) shows \mir\ well ahead, at 128 and 1024\,B, some \vpp\ trials had collapsed. Our absolute numbers cannot be compared with the paper's, since traffic generators, switches and
+\emph{Forwarding.} \mir\ is much faster than \vs\ and on the whole no faster than the \vpp\ it is built on, so the gain is VPP's. Where Fig.~\ref{fig:e2}(a) shows \mir\ well ahead, at 128 and 1024\,B, some \vpp\ trials had collapsed; in the other two sets \vpp\ kept up there. Our absolute numbers cannot be compared with the paper's, since traffic generators, switches and
 receivers share one machine. They were also unstable: in several trials, on \vpp\ as well as \mir, the rate fell to
 about half with about 50\,\% loss, and we did not find the cause.
 
-The size of our numbers also puzzled us. A single flow delivered about 260\,Kpps with small packets, crossing two
+The size of our numbers also puzzled us. A single flow delivered about 250--260\,Kpps with small packets, crossing two
 leaves and a spine. That is more than eighty times the 3000 packets per second that the paper reports for one port. The
 paper uses virtual machines with DPDK on virtio, while we use containers with virtual Ethernet. It also does not say
 what generated the traffic in its throughput test (iPerf is named only for the loss test), so we cannot tell where
@@ -284,17 +279,16 @@ the difference comes from.
 
 \emph{Scale} is limited by memory. A VPP switch needs more than 1\,GB, so our curve stops at 8 VPP switches, far
 below the 30 per server beyond which the paper sees loss. VPP also polls its interfaces, and an idle VPP switch used
-18--22\,\% of a core against about 1\,\% for \vs.
+18--23\,\% of a core against about 1\,\% for \vs.
 
-\emph{Topology and features} match partly by construction. \mir\ deploys the reference topology file itself, so its
-score of 1.0 says little. The stock switches tell us more, since they lose exactly the second link of every split port. They lose more here than in the paper because every spine port in use in our reference network is split, while splitting affects
+\emph{Topology and features} match partly by construction. \mir\ deploys the reference topology file itself, so a score of 1.0 says little, and it reached that in only one of four runs. In the other three, \texttt{spine1} started without its front-panel interfaces; \vpp\ had the same failure in two of its four runs, and we did not find the cause. The stock switches tell us more, since they lose exactly the second link of every split port. They lose more here than in the paper because every spine port in use in our reference network is split, while splitting affects
 under 5\,\% of theirs. Three of \mir's feature passes are likewise judged against our own hash, platform name and
 hardware model.
 
 \emph{BFD} stayed up when idle on all three data planes, and a cut link was detected close to the configured 300\,ms (three missed packets at 100\,ms).
 This does not test the paper's argument, because none of the three is as slow as an ASIC simulator. Under maximum
-load all of them flapped, \mir\ the most. Its forwarding rate was low in that run, so the flaps may come from the
-same instability as in E2.
+load all of them flapped. \vs\ did so about equally often every time, but the counts for \vpp\ and \mir\ differed by more
+than a factor of two between runs, so we cannot rank them. The unstable forwarding seen in E2 may play a part.
 
 \subsection{MirSwitch against the alternatives}
 
@@ -330,8 +324,9 @@ variance for the measurements. The operational results come from one company's n
 of how hard the 203 issues were. The paper aims for ``high fidelity rather than full fidelity'', so its 100\,\% holds
 only for the properties and traffic measured. The paper also says that functions tied to the chip's buffers and schedulers, such as PFC and QoS, cannot all be supported.
 
-\emph{Of our reproduction.} The hash ground truth is our own. We ran one final run per platform and experiment on a
-shared machine, with synthetic traffic and small fabrics, and the half-rate trials remain unexplained. The dependency
+\emph{Of our reproduction.} The hash ground truth is our own. Three runs are enough to show that some results move a lot, but
+not to give confidence intervals. We used a shared machine, synthetic traffic and small fabrics, and neither the
+half-rate trials nor the failed spine start is explained. The dependency
 queue of the semantic adaptor was never used in a live run, only in unit tests, because SONiC already sends its
 requests in order. We did not reproduce warm reboot, the full list of 57 functions, the production issues or the bmv2
 and ASIC-simulator baselines.
@@ -351,10 +346,9 @@ how faithful it is.
 
 \subsection{Open research questions}
 
-Our work leaves several questions that we cannot answer. Could the hash function of a chip be worked out by sending
-probe traffic, without the supplier's help? How can we measure the fidelity of an emulator when the production network
-changes every day? Can buffering and QoS be emulated in software at a useful speed? And how can we emulate hundreds of
-switches when one server holds about thirty? Lighter containers might help, or emulating only the part of the network
+Our results raise questions that we cannot answer. Could the hash function of a chip be worked out by sending
+probe traffic, without the supplier's help? We had to invent ours. How can we measure the fidelity of an emulator when the production network changes every day? A topology score of 1.0 told us little. Can buffering and QoS be emulated in software at a useful speed, when even plain forwarding was unstable for us? And how can we emulate hundreds of
+switches when one server holds about thirty, and ours held eight VPP switches? Lighter containers might help, or emulating only the part of the network
 that is being studied.
 
 \bibliographystyle{IEEEtran}
