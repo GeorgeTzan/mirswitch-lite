@@ -1,0 +1,162 @@
+{
+  "bgp_unready": {
+    "leaf1": {
+      "not_established": {
+        "10.1.0.0": "Connect"
+      }
+    },
+    "leaf2": {
+      "not_established": {
+        "10.1.0.2": "Active"
+      }
+    },
+    "leaf3": {
+      "not_established": {
+        "10.1.0.4": "Connect"
+      }
+    },
+    "leaf4": {
+      "not_established": {
+        "10.1.0.6": "Active"
+      }
+    },
+    "spine1": {
+      "not_established": {
+        "10.1.0.1": "Active",
+        "10.1.0.3": "Active",
+        "10.1.0.5": "Active",
+        "10.1.0.7": "Active"
+      }
+    }
+  },
+  "bgp_up_s": null,
+  "by_name": {
+    "all": 14,
+    "mac": 10,
+    "ports": 8,
+    "speed": 4
+  },
+  "complete": true,
+  "deploy": {
+    "destroy_s": 0.8874068630393595,
+    "links_s": 0.23909313802141696,
+    "nodes_s": 59.883374191005714,
+    "ready_s": 51.80545130406972,
+    "total_s": 60.12246732902713
+  },
+  "dropped": {
+    "bgp_up_s": 20.6,
+    "by_name": {
+      "all": 13,
+      "mac": 10,
+      "ports": 7,
+      "speed": 4
+    },
+    "deploy": {
+      "destroy_s": 0.9159555699443445,
+      "links_s": 0.15541574801318347,
+      "nodes_s": 55.22133354493417,
+      "ready_s": 51.23678929999005,
+      "total_s": 55.37674929294735
+    },
+    "dir": "dropped",
+    "ee": 4,
+    "ep": 8,
+    "ged": 13,
+    "ged_seconds": 0.004,
+    "graphs": {
+      "observed": "dropped/graph-observed.json"
+    },
+    "neighbors_s": 7.1,
+    "norm": 14,
+    "similarity": 0.0714,
+    "structure": {
+      "ged": 4,
+      "seconds": 0.002,
+      "similarity": 0.7143,
+      "timeout_hit": false,
+      "timeout_s": 300
+    },
+    "timeout_hit": false,
+    "timeout_s": 300,
+    "unmatched": [],
+    "ve": 6,
+    "vp": 6
+  },
+  "ee": 4,
+  "ep": 8,
+  "exp": "e4_ged",
+  "finished": "2026-12-13T22:11:00Z",
+  "ged": 14,
+  "ged_seconds": 0.509,
+  "git_dirty": false,
+  "git_rev": "13ab48b",
+  "graphs": {
+    "observed": "graph-observed.json",
+    "reference": "graph-reference.json"
+  },
+  "mac_seed": 20261203,
+  "neighbors_missing": {
+    "leaf1": [
+      "10.1.0.0"
+    ],
+    "leaf2": [
+      "10.1.0.2"
+    ],
+    "leaf3": [
+      "10.1.0.4"
+    ],
+    "leaf4": [
+      "10.1.0.6"
+    ],
+    "spine1": [
+      "10.1.0.1",
+      "10.1.0.3",
+      "10.1.0.5",
+      "10.1.0.7"
+    ]
+  },
+  "neighbors_s": null,
+  "norm": 14,
+  "paper_comparable": {
+    "ee": 4,
+    "ep": 8,
+    "ged": 4,
+    "measure": "structure (GED with no attributes)",
+    "similarity": 0.7143,
+    "timeout_hit": false,
+    "variant": "traditional (dropped)",
+    "ve": 6,
+    "vp": 6
+  },
+  "platform": "vpp",
+  "poll_sleep_usec": 100,
+  "quick": false,
+  "random_macs": {
+    "leaf1": "02:d9:e1:4d:d8:9d",
+    "leaf2": "02:59:89:e1:43:c9",
+    "leaf3": "02:12:c9:ec:13:e6",
+    "leaf4": "02:00:e1:55:98:97",
+    "spine1": "02:40:16:59:9e:8a",
+    "spine2": "02:9e:2b:ba:42:2f"
+  },
+  "reference": "lab/topo/production-ref.yml",
+  "run_id": "20261213T215435Z",
+  "similarity": 0.0,
+  "started": "2026-12-13T21:54:35Z",
+  "status": "partial",
+  "structure": {
+    "ged": 4,
+    "seconds": 0.002,
+    "similarity": 0.7143,
+    "timeout_hit": false,
+    "timeout_s": 300
+  },
+  "timeout_hit": false,
+  "timeout_s": 300,
+  "topo": "production-ref",
+  "unmatched": [],
+  "variant": "traditional (recabled)",
+  "ve": 6,
+  "vp": 6
+}

@@ -1,0 +1,1362 @@
+[
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 27806,
+   "dst_port": 21961,
+   "fragment": false
+  },
+  "pkts": 1209,
+  "predicted_spine": "spine1",
+  "sent": "sent 1209 27806 21961 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 53542,
+   "dst_port": 43438,
+   "fragment": false
+  },
+  "pkts": 7653,
+  "predicted_spine": "spine2",
+  "sent": "sent 7653 53542 43438 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 26726,
+   "dst_port": 58965,
+   "fragment": false
+  },
+  "pkts": 411,
+  "predicted_spine": "spine1",
+  "sent": "sent 411 26726 58965 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 59389,
+   "dst_port": 41753,
+   "fragment": false
+  },
+  "pkts": 1535,
+  "predicted_spine": "spine2",
+  "sent": "sent 1535 59389 41753 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 57523,
+   "dst_port": 36925,
+   "fragment": false
+  },
+  "pkts": 6865,
+  "predicted_spine": "spine2",
+  "sent": "sent 6865 57523 36925 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 52171,
+   "dst_port": 50243,
+   "fragment": false
+  },
+  "pkts": 4571,
+  "predicted_spine": "spine1",
+  "sent": "sent 4571 52171 50243 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 48907,
+   "dst_port": 16748,
+   "fragment": false
+  },
+  "pkts": 201,
+  "predicted_spine": "spine1",
+  "sent": "sent 201 48907 16748 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 25290,
+   "dst_port": 8281,
+   "fragment": false
+  },
+  "pkts": 516,
+  "predicted_spine": "spine1",
+  "sent": "sent 516 25290 8281 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 26425,
+   "dst_port": 30492,
+   "fragment": false
+  },
+  "pkts": 207,
+  "predicted_spine": "spine1",
+  "sent": "sent 207 26425 30492 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 52131,
+   "dst_port": 45548,
+   "fragment": false
+  },
+  "pkts": 569,
+  "predicted_spine": "spine1",
+  "sent": "sent 569 52131 45548 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 46032,
+   "dst_port": 17507,
+   "fragment": false
+  },
+  "pkts": 646,
+  "predicted_spine": "spine1",
+  "sent": "sent 646 46032 17507 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 43372,
+   "dst_port": 53789,
+   "fragment": false
+  },
+  "pkts": 721,
+  "predicted_spine": "spine1",
+  "sent": "sent 721 43372 53789 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 53658,
+   "dst_port": 42817,
+   "fragment": false
+  },
+  "pkts": 252,
+  "predicted_spine": "spine2",
+  "sent": "sent 252 53658 42817 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 42308,
+   "dst_port": 6900,
+   "fragment": false
+  },
+  "pkts": 1541,
+  "predicted_spine": "spine2",
+  "sent": "sent 1541 42308 6900 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 39144,
+   "dst_port": 19872,
+   "fragment": false
+  },
+  "pkts": 999,
+  "predicted_spine": "spine1",
+  "sent": "sent 999 39144 19872 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 57842,
+   "dst_port": 21274,
+   "fragment": false
+  },
+  "pkts": 215,
+  "predicted_spine": "spine2",
+  "sent": "sent 215 57842 21274 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 44172,
+   "dst_port": 24849,
+   "fragment": false
+  },
+  "pkts": 1014,
+  "predicted_spine": "spine1",
+  "sent": "sent 1014 44172 24849 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 25943,
+   "dst_port": 27158,
+   "fragment": false
+  },
+  "pkts": 9321,
+  "predicted_spine": "spine1",
+  "sent": "sent 9321 25943 27158 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 56336,
+   "dst_port": 33690,
+   "fragment": false
+  },
+  "pkts": 8007,
+  "predicted_spine": "spine2",
+  "sent": "sent 8007 56336 33690 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 47881,
+   "dst_port": 34208,
+   "fragment": false
+  },
+  "pkts": 5412,
+  "predicted_spine": "spine2",
+  "sent": "sent 5412 47881 34208 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 59332,
+   "dst_port": 58396,
+   "fragment": false
+  },
+  "pkts": 1151,
+  "predicted_spine": "spine2",
+  "sent": "sent 1151 59332 58396 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 54383,
+   "dst_port": 17974,
+   "fragment": false
+  },
+  "pkts": 6952,
+  "predicted_spine": "spine1",
+  "sent": "sent 6952 54383 17974 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 56962,
+   "dst_port": 61725,
+   "fragment": false
+  },
+  "pkts": 17520,
+  "predicted_spine": "spine1",
+  "sent": "sent 17520 56962 61725 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 53616,
+   "dst_port": 34970,
+   "fragment": false
+  },
+  "pkts": 5496,
+  "predicted_spine": "spine1",
+  "sent": "sent 5496 53616 34970 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 57717,
+   "dst_port": 15738,
+   "fragment": false
+  },
+  "pkts": 4389,
+  "predicted_spine": "spine2",
+  "sent": "sent 4389 57717 15738 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 23203,
+   "dst_port": 64117,
+   "fragment": false
+  },
+  "pkts": 3154,
+  "predicted_spine": "spine1",
+  "sent": "sent 3154 23203 64117 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 26722,
+   "dst_port": 48033,
+   "fragment": false
+  },
+  "pkts": 2087,
+  "predicted_spine": "spine1",
+  "sent": "sent 2087 26722 48033 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 50804,
+   "dst_port": 10357,
+   "fragment": false
+  },
+  "pkts": 1108,
+  "predicted_spine": "spine1",
+  "sent": "sent 1108 50804 10357 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 35002,
+   "dst_port": 56705,
+   "fragment": false
+  },
+  "pkts": 9021,
+  "predicted_spine": "spine1",
+  "sent": "sent 9021 35002 56705 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 49936,
+   "dst_port": 45215,
+   "fragment": false
+  },
+  "pkts": 1050,
+  "predicted_spine": "spine1",
+  "sent": "sent 1050 49936 45215 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 55758,
+   "dst_port": 17473,
+   "fragment": false
+  },
+  "pkts": 1558,
+  "predicted_spine": "spine1",
+  "sent": "sent 1558 55758 17473 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 40160,
+   "dst_port": 36947,
+   "fragment": false
+  },
+  "pkts": 5326,
+  "predicted_spine": "spine1",
+  "sent": "sent 5326 40160 36947 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 52892,
+   "dst_port": 46789,
+   "fragment": false
+  },
+  "pkts": 1093,
+  "predicted_spine": "spine1",
+  "sent": "sent 1093 52892 46789 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 46342,
+   "dst_port": 29405,
+   "fragment": false
+  },
+  "pkts": 382,
+  "predicted_spine": "spine1",
+  "sent": "sent 382 46342 29405 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 37631,
+   "dst_port": 1631,
+   "fragment": false
+  },
+  "pkts": 221,
+  "predicted_spine": "spine1",
+  "sent": "sent 221 37631 1631 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 59142,
+   "dst_port": 63982,
+   "fragment": false
+  },
+  "pkts": 1002,
+  "predicted_spine": "spine1",
+  "sent": "sent 1002 59142 63982 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 54268,
+   "dst_port": 61773,
+   "fragment": false
+  },
+  "pkts": 1143,
+  "predicted_spine": "spine2",
+  "sent": "sent 1143 54268 61773 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 33096,
+   "dst_port": 18070,
+   "fragment": false
+  },
+  "pkts": 2963,
+  "predicted_spine": "spine1",
+  "sent": "sent 2963 33096 18070 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 50582,
+   "dst_port": 34530,
+   "fragment": false
+  },
+  "pkts": 4411,
+  "predicted_spine": "spine2",
+  "sent": "sent 4411 50582 34530 192.168.12.10"
+ },
+ {
+  "src_host": "h1",
+  "dst_host": "h2",
+  "src_leaf": "leaf1",
+  "dst_leaf": "leaf2",
+  "flow": {
+   "src_ip": "192.168.11.10",
+   "dst_ip": "192.168.12.10",
+   "proto": 17,
+   "src_port": 52581,
+   "dst_port": 53974,
+   "fragment": false
+  },
+  "pkts": 908,
+  "predicted_spine": "spine2",
+  "sent": "sent 908 52581 53974 192.168.12.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 22203,
+   "dst_port": 55510,
+   "fragment": false
+  },
+  "pkts": 521,
+  "predicted_spine": "spine2",
+  "sent": "sent 521 22203 55510 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 49992,
+   "dst_port": 61108,
+   "fragment": false
+  },
+  "pkts": 5717,
+  "predicted_spine": "spine2",
+  "sent": "sent 5717 49992 61108 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 48734,
+   "dst_port": 46200,
+   "fragment": false
+  },
+  "pkts": 3357,
+  "predicted_spine": "spine2",
+  "sent": "sent 3357 48734 46200 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 53762,
+   "dst_port": 17986,
+   "fragment": false
+  },
+  "pkts": 980,
+  "predicted_spine": "spine2",
+  "sent": "sent 980 53762 17986 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 31996,
+   "dst_port": 64414,
+   "fragment": false
+  },
+  "pkts": 877,
+  "predicted_spine": "spine2",
+  "sent": "sent 877 31996 64414 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 51401,
+   "dst_port": 62636,
+   "fragment": false
+  },
+  "pkts": 243,
+  "predicted_spine": "spine1",
+  "sent": "sent 243 51401 62636 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 37463,
+   "dst_port": 60220,
+   "fragment": false
+  },
+  "pkts": 1188,
+  "predicted_spine": "spine2",
+  "sent": "sent 1188 37463 60220 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 26334,
+   "dst_port": 13776,
+   "fragment": false
+  },
+  "pkts": 3967,
+  "predicted_spine": "spine1",
+  "sent": "sent 3967 26334 13776 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 46955,
+   "dst_port": 10615,
+   "fragment": false
+  },
+  "pkts": 966,
+  "predicted_spine": "spine1",
+  "sent": "sent 966 46955 10615 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 20919,
+   "dst_port": 7064,
+   "fragment": false
+  },
+  "pkts": 200,
+  "predicted_spine": "spine2",
+  "sent": "sent 200 20919 7064 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 58052,
+   "dst_port": 36845,
+   "fragment": false
+  },
+  "pkts": 12272,
+  "predicted_spine": "spine1",
+  "sent": "sent 12272 58052 36845 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 25443,
+   "dst_port": 41009,
+   "fragment": false
+  },
+  "pkts": 5144,
+  "predicted_spine": "spine2",
+  "sent": "sent 5144 25443 41009 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 36242,
+   "dst_port": 8941,
+   "fragment": false
+  },
+  "pkts": 2074,
+  "predicted_spine": "spine1",
+  "sent": "sent 2074 36242 8941 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 55812,
+   "dst_port": 63700,
+   "fragment": false
+  },
+  "pkts": 482,
+  "predicted_spine": "spine2",
+  "sent": "sent 482 55812 63700 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 43412,
+   "dst_port": 11166,
+   "fragment": false
+  },
+  "pkts": 203,
+  "predicted_spine": "spine2",
+  "sent": "sent 203 43412 11166 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 58211,
+   "dst_port": 38660,
+   "fragment": false
+  },
+  "pkts": 4481,
+  "predicted_spine": "spine2",
+  "sent": "sent 4481 58211 38660 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 52242,
+   "dst_port": 46227,
+   "fragment": false
+  },
+  "pkts": 3428,
+  "predicted_spine": "spine1",
+  "sent": "sent 3428 52242 46227 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 28838,
+   "dst_port": 36793,
+   "fragment": false
+  },
+  "pkts": 410,
+  "predicted_spine": "spine2",
+  "sent": "sent 410 28838 36793 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 58530,
+   "dst_port": 9623,
+   "fragment": false
+  },
+  "pkts": 14727,
+  "predicted_spine": "spine1",
+  "sent": "sent 14727 58530 9623 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 53077,
+   "dst_port": 20074,
+   "fragment": false
+  },
+  "pkts": 259,
+  "predicted_spine": "spine1",
+  "sent": "sent 259 53077 20074 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 30493,
+   "dst_port": 62303,
+   "fragment": false
+  },
+  "pkts": 305,
+  "predicted_spine": "spine2",
+  "sent": "sent 305 30493 62303 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 58406,
+   "dst_port": 21078,
+   "fragment": false
+  },
+  "pkts": 1236,
+  "predicted_spine": "spine1",
+  "sent": "sent 1236 58406 21078 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 45585,
+   "dst_port": 53976,
+   "fragment": false
+  },
+  "pkts": 319,
+  "predicted_spine": "spine2",
+  "sent": "sent 319 45585 53976 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 32890,
+   "dst_port": 25665,
+   "fragment": false
+  },
+  "pkts": 208,
+  "predicted_spine": "spine1",
+  "sent": "sent 208 32890 25665 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 26955,
+   "dst_port": 26540,
+   "fragment": false
+  },
+  "pkts": 9129,
+  "predicted_spine": "spine2",
+  "sent": "sent 9129 26955 26540 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 23366,
+   "dst_port": 55667,
+   "fragment": false
+  },
+  "pkts": 644,
+  "predicted_spine": "spine1",
+  "sent": "sent 644 23366 55667 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 43160,
+   "dst_port": 62270,
+   "fragment": false
+  },
+  "pkts": 4481,
+  "predicted_spine": "spine1",
+  "sent": "sent 4481 43160 62270 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 21690,
+   "dst_port": 2700,
+   "fragment": false
+  },
+  "pkts": 1251,
+  "predicted_spine": "spine2",
+  "sent": "sent 1251 21690 2700 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 41480,
+   "dst_port": 45771,
+   "fragment": false
+  },
+  "pkts": 548,
+  "predicted_spine": "spine1",
+  "sent": "sent 548 41480 45771 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 41367,
+   "dst_port": 60921,
+   "fragment": false
+  },
+  "pkts": 292,
+  "predicted_spine": "spine1",
+  "sent": "sent 292 41367 60921 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 50577,
+   "dst_port": 38485,
+   "fragment": false
+  },
+  "pkts": 2050,
+  "predicted_spine": "spine1",
+  "sent": "sent 2050 50577 38485 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 31189,
+   "dst_port": 11109,
+   "fragment": false
+  },
+  "pkts": 1801,
+  "predicted_spine": "spine2",
+  "sent": "sent 1801 31189 11109 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 33565,
+   "dst_port": 29440,
+   "fragment": false
+  },
+  "pkts": 2097,
+  "predicted_spine": "spine1",
+  "sent": "sent 2097 33565 29440 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 50069,
+   "dst_port": 40228,
+   "fragment": false
+  },
+  "pkts": 425,
+  "predicted_spine": "spine2",
+  "sent": "sent 425 50069 40228 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 24555,
+   "dst_port": 36895,
+   "fragment": false
+  },
+  "pkts": 789,
+  "predicted_spine": "spine1",
+  "sent": "sent 789 24555 36895 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 32811,
+   "dst_port": 43440,
+   "fragment": false
+  },
+  "pkts": 11407,
+  "predicted_spine": "spine2",
+  "sent": "sent 11407 32811 43440 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 22964,
+   "dst_port": 43506,
+   "fragment": false
+  },
+  "pkts": 1456,
+  "predicted_spine": "spine1",
+  "sent": "sent 1456 22964 43506 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 23158,
+   "dst_port": 30634,
+   "fragment": false
+  },
+  "pkts": 8051,
+  "predicted_spine": "spine1",
+  "sent": "sent 8051 23158 30634 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 32355,
+   "dst_port": 32732,
+   "fragment": false
+  },
+  "pkts": 3260,
+  "predicted_spine": "spine2",
+  "sent": "sent 3260 32355 32732 192.168.11.10"
+ },
+ {
+  "src_host": "h2",
+  "dst_host": "h1",
+  "src_leaf": "leaf2",
+  "dst_leaf": "leaf1",
+  "flow": {
+   "src_ip": "192.168.12.10",
+   "dst_ip": "192.168.11.10",
+   "proto": 17,
+   "src_port": 21341,
+   "dst_port": 9487,
+   "fragment": false
+  },
+  "pkts": 2338,
+  "predicted_spine": "spine2",
+  "sent": "sent 2338 21341 9487 192.168.11.10"
+ }
+]

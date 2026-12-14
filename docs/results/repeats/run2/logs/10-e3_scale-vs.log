@@ -1,0 +1,8 @@
+mlab: removing containers: fab-vs-spine1, fab-vs-spine2, fab-vs-leaf1, fab-vs-leaf2, fab-vs-h1, fab-vs-h2; veths: none
+mlab: removing containers: fab-vs-spine1, fab-vs-spine2, fab-vs-leaf1, fab-vs-leaf2, fab-vs-leaf3, fab-vs-h1, fab-vs-h2, fab-vs-h3; veths: none
+mlab: removing containers: fab-vs-spine1, fab-vs-spine2, fab-vs-leaf1, fab-vs-leaf2, fab-vs-leaf3, fab-vs-leaf4, fab-vs-h1, fab-vs-h2, fab-vs-h3, fab-vs-h4; veths: none
+mlab: removing containers: fab-vs-spine1, fab-vs-spine2, fab-vs-spine3, fab-vs-leaf1, fab-vs-leaf2, fab-vs-leaf3, fab-vs-leaf4, fab-vs-h1, fab-vs-h2, fab-vs-h3, fab-vs-h4; veths: none
+mlab: removing containers: fab-vs-spine1, fab-vs-spine2, fab-vs-spine3, fab-vs-spine4, fab-vs-leaf1, fab-vs-leaf2, fab-vs-leaf3, fab-vs-leaf4, fab-vs-h1, fab-vs-h2, fab-vs-h3, fab-vs-h4; veths: none
+mlab: removing containers: fab-vs-spine1, fab-vs-spine2, fab-vs-spine3, fab-vs-spine4, fab-vs-leaf1, fab-vs-leaf2, fab-vs-leaf3, fab-vs-leaf4, fab-vs-leaf5, fab-vs-leaf6, fab-vs-h1, fab-vs-h2, fab-vs-h3, fab-vs-h4, fab-vs-h5, fab-vs-h6; veths: none
+mlab: removing containers: fab-vs-spine1, fab-vs-spine2, fab-vs-spine3, fab-vs-spine4, fab-vs-leaf1, fab-vs-leaf2, fab-vs-leaf3, fab-vs-leaf4, fab-vs-leaf5, fab-vs-leaf6, fab-vs-leaf7, fab-vs-leaf8, fab-vs-h1, fab-vs-h2, fab-vs-h3, fab-vs-h4, fab-vs-h5, fab-vs-h6, fab-vs-h7, fab-vs-h8; veths: none
+docs/results/repeats/run2/e3_scale/vs/20261213T205037Z

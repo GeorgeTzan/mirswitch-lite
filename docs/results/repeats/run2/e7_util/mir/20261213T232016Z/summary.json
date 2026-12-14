@@ -1,0 +1,194 @@
+{
+  "bgp_up_s": 30.7,
+  "complete": true,
+  "counters": {
+    "counterpoll": "port enable (1000 ms)",
+    "settle_s": 2.5,
+    "source": "COUNTERS_DB SAI_PORT_STAT_IF_OUT_OCTETS"
+  },
+  "deploy": {
+    "destroy_s": 0.5740129579789937,
+    "links_s": 0.14010288997087628,
+    "nodes_s": 35.28134286403656,
+    "ready_s": 33.07707869191654,
+    "total_s": 35.421445754007436
+  },
+  "directions": {
+    "h1->h2": {
+      "even_split_baseline_pp": 7.296,
+      "links": {
+        "leaf1-spine1": {
+          "meas": 32.316,
+          "pred": 32.296
+        },
+        "leaf1-spine2": {
+          "meas": 17.684,
+          "pred": 17.704
+        },
+        "leaf2-spine1": {
+          "meas": 32.315,
+          "pred": 32.296
+        },
+        "leaf2-spine2": {
+          "meas": 17.684,
+          "pred": 17.704
+        }
+      },
+      "std_dev_pp": 0.02
+    },
+    "h2->h1": {
+      "even_split_baseline_pp": 1.319,
+      "links": {
+        "leaf1-spine1": {
+          "meas": 26.287,
+          "pred": 26.319
+        },
+        "leaf1-spine2": {
+          "meas": 23.713,
+          "pred": 23.681
+        },
+        "leaf2-spine1": {
+          "meas": 26.286,
+          "pred": 26.319
+        },
+        "leaf2-spine2": {
+          "meas": 23.713,
+          "pred": 23.681
+        }
+      },
+      "std_dev_pp": 0.033
+    }
+  },
+  "even_split_baseline_pp": 4.424,
+  "exp": "e7_util",
+  "fabric_links": {
+    "leaf1-spine1": {
+      "leaf": [
+        "leaf1",
+        "Ethernet0"
+      ],
+      "spine": [
+        "spine1",
+        "Ethernet0"
+      ]
+    },
+    "leaf1-spine2": {
+      "leaf": [
+        "leaf1",
+        "Ethernet4"
+      ],
+      "spine": [
+        "spine2",
+        "Ethernet0"
+      ]
+    },
+    "leaf2-spine1": {
+      "leaf": [
+        "leaf2",
+        "Ethernet0"
+      ],
+      "spine": [
+        "spine1",
+        "Ethernet8"
+      ]
+    },
+    "leaf2-spine2": {
+      "leaf": [
+        "leaf2",
+        "Ethernet4"
+      ],
+      "spine": [
+        "spine2",
+        "Ethernet8"
+      ]
+    }
+  },
+  "finished": "2026-12-13T23:26:08Z",
+  "flow_seed": 2026,
+  "flows_per_direction": 40,
+  "gap_s": 0.001,
+  "git_dirty": false,
+  "git_rev": "13ab48b",
+  "hash_platform_sources": {
+    "leaf1": "fab:leaf1 hardware.platform",
+    "leaf2": "fab:leaf2 hardware.platform"
+  },
+  "hash_platforms": {
+    "leaf1": "x86_64-mirlab_alpha32-r0",
+    "leaf2": "x86_64-mirlab_alpha32-r0"
+  },
+  "idle": {
+    "octets": {
+      "leaf1": {
+        "Ethernet0": 151,
+        "Ethernet4": 151
+      },
+      "leaf2": {
+        "Ethernet0": 151,
+        "Ethernet4": 151
+      },
+      "spine1": {
+        "Ethernet0": 151,
+        "Ethernet8": 151
+      },
+      "spine2": {
+        "Ethernet0": 85,
+        "Ethernet8": 85
+      }
+    },
+    "seconds": 2.0
+  },
+  "links": {
+    "leaf1-spine1": {
+      "meas": 29.419,
+      "pred": 29.424
+    },
+    "leaf1-spine2": {
+      "meas": 20.581,
+      "pred": 20.576
+    },
+    "leaf2-spine1": {
+      "meas": 29.418,
+      "pred": 29.424
+    },
+    "leaf2-spine2": {
+      "meas": 20.581,
+      "pred": 20.576
+    }
+  },
+  "members": {
+    "leaf1": {
+      "10.0.0.0": "spine1",
+      "10.0.0.4": "spine2"
+    },
+    "leaf2": {
+      "10.0.0.2": "spine1",
+      "10.0.0.6": "spine2"
+    }
+  },
+  "payload_bytes": 512,
+  "pkts_range": [
+    200,
+    20000
+  ],
+  "pkts_total": 236383,
+  "platform": "mir",
+  "poll_sleep_usec": 100,
+  "quick": false,
+  "run_id": "20261213T232016Z",
+  "started": "2026-12-13T23:20:16Z",
+  "status": "ok",
+  "std_dev_pp": 0.005,
+  "switch_hash_log": {
+    "leaf1": [
+      "Dec 13 23:20:45.414619 leaf1 NOTICE #syncd: :- mirswHashInit: mirsw-hash: platform x86_64-mirlab_alpha32-r0 algo crc32c seed 0x5a5a5a5a",
+      "Dec 13 23:20:56.669114 leaf1 NOTICE #syncd: :- mirswHashVrfCreated: mirsw-hash: VRF table 0: algo crc32c"
+    ],
+    "leaf2": [
+      "Dec 13 23:20:53.235795 leaf2 NOTICE #syncd: :- mirswHashInit: mirsw-hash: platform x86_64-mirlab_alpha32-r0 algo crc32c seed 0x5a5a5a5a",
+      "Dec 13 23:21:04.499046 leaf2 NOTICE #syncd: :- mirswHashVrfCreated: mirsw-hash: VRF table 0: algo crc32c"
+    ]
+  },
+  "topo": "fab",
+  "zipf_s": 1.2
+}

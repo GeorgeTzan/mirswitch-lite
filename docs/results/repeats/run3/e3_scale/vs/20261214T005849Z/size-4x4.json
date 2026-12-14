@@ -1,0 +1,249 @@
+{
+  "size": [
+    4,
+    4
+  ],
+  "status": "ok",
+  "n_switches": 8,
+  "n_hosts": 4,
+  "free_mib_before": {
+    "total": 15757,
+    "free": 11486,
+    "available": 12890
+  },
+  "host_before": {
+    "mem_total_mib": 15757,
+    "mem_available_mib": 12890,
+    "swap_used_mib": 195,
+    "host_used_mib": 2866
+  },
+  "ram_need_mb": 2816,
+  "ram_have_mb": 12885,
+  "deploy": {
+    "destroy_s": 1.14850418001879,
+    "links_s": 0.3939211539691314,
+    "nodes_s": 91.01659020700026,
+    "ready_s": 85.05073325696867,
+    "total_s": 91.4105113609694
+  },
+  "bgp_timeout": false,
+  "bgp_up_s": 8.1,
+  "bgp_wait_s": 8.1,
+  "ping_s": 3.2,
+  "idle_stats": [
+    {
+      "fab-vs-spine1": {
+        "cpu_pct": 1.18,
+        "mem_mib": 236.5
+      },
+      "fab-vs-spine2": {
+        "cpu_pct": 1.28,
+        "mem_mib": 236.3
+      },
+      "fab-vs-spine3": {
+        "cpu_pct": 1.09,
+        "mem_mib": 236.4
+      },
+      "fab-vs-spine4": {
+        "cpu_pct": 0.9,
+        "mem_mib": 234.6
+      },
+      "fab-vs-leaf1": {
+        "cpu_pct": 0.94,
+        "mem_mib": 235.2
+      },
+      "fab-vs-leaf2": {
+        "cpu_pct": 0.81,
+        "mem_mib": 236.9
+      },
+      "fab-vs-leaf3": {
+        "cpu_pct": 1.52,
+        "mem_mib": 235.7
+      },
+      "fab-vs-leaf4": {
+        "cpu_pct": 0.98,
+        "mem_mib": 237.5
+      }
+    },
+    {
+      "fab-vs-spine1": {
+        "cpu_pct": 0.71,
+        "mem_mib": 236.5
+      },
+      "fab-vs-spine2": {
+        "cpu_pct": 0.67,
+        "mem_mib": 236.3
+      },
+      "fab-vs-spine3": {
+        "cpu_pct": 0.83,
+        "mem_mib": 236.4
+      },
+      "fab-vs-spine4": {
+        "cpu_pct": 1.63,
+        "mem_mib": 234.7
+      },
+      "fab-vs-leaf1": {
+        "cpu_pct": 0.82,
+        "mem_mib": 235.5
+      },
+      "fab-vs-leaf2": {
+        "cpu_pct": 0.94,
+        "mem_mib": 237.0
+      },
+      "fab-vs-leaf3": {
+        "cpu_pct": 0.64,
+        "mem_mib": 235.2
+      },
+      "fab-vs-leaf4": {
+        "cpu_pct": 3.19,
+        "mem_mib": 238.1
+      }
+    },
+    {
+      "fab-vs-spine1": {
+        "cpu_pct": 0.84,
+        "mem_mib": 236.5
+      },
+      "fab-vs-spine2": {
+        "cpu_pct": 0.72,
+        "mem_mib": 236.3
+      },
+      "fab-vs-spine3": {
+        "cpu_pct": 0.67,
+        "mem_mib": 236.5
+      },
+      "fab-vs-spine4": {
+        "cpu_pct": 0.98,
+        "mem_mib": 234.7
+      },
+      "fab-vs-leaf1": {
+        "cpu_pct": 1.05,
+        "mem_mib": 235.2
+      },
+      "fab-vs-leaf2": {
+        "cpu_pct": 1.37,
+        "mem_mib": 237.0
+      },
+      "fab-vs-leaf3": {
+        "cpu_pct": 3.39,
+        "mem_mib": 235.2
+      },
+      "fab-vs-leaf4": {
+        "cpu_pct": 0.72,
+        "mem_mib": 237.2
+      }
+    }
+  ],
+  "idle_mean": {
+    "cpu_pct": 1.16,
+    "mem_mib": 236.1
+  },
+  "flow": {
+    "seconds": 30,
+    "length": 128,
+    "bitrate": "20M",
+    "from": "h1",
+    "to": "h4",
+    "rx_pps": 19530.4,
+    "lost_pct": 0.0
+  },
+  "load_stats": {
+    "fab-vs-spine1": {
+      "cpu_pct": 55.48,
+      "mem_mib": 236.5
+    },
+    "fab-vs-spine2": {
+      "cpu_pct": 2.67,
+      "mem_mib": 236.3
+    },
+    "fab-vs-spine3": {
+      "cpu_pct": 0.46,
+      "mem_mib": 236.6
+    },
+    "fab-vs-spine4": {
+      "cpu_pct": 0.54,
+      "mem_mib": 234.8
+    },
+    "fab-vs-leaf1": {
+      "cpu_pct": 64.78,
+      "mem_mib": 235.3
+    },
+    "fab-vs-leaf2": {
+      "cpu_pct": 0.42,
+      "mem_mib": 237.0
+    },
+    "fab-vs-leaf3": {
+      "cpu_pct": 0.55,
+      "mem_mib": 235.2
+    },
+    "fab-vs-leaf4": {
+      "cpu_pct": 53.96,
+      "mem_mib": 237.1
+    }
+  },
+  "load_mean": {
+    "cpu_pct": 22.36,
+    "mem_mib": 236.1
+  },
+  "stats_at_s": 15,
+  "load_mean_path": {
+    "switches": [
+      "fab-vs-leaf1",
+      "fab-vs-spine1",
+      "fab-vs-leaf4"
+    ],
+    "spine_basis": "busiest_spine_cpu",
+    "cpu_pct": 58.07,
+    "mem_mib": 236.3
+  },
+  "host": {
+    "after_deploy": {
+      "mem_total_mib": 15757,
+      "mem_available_mib": 10732,
+      "swap_used_mib": 195,
+      "host_used_mib": 5025
+    },
+    "after_bgp": {
+      "mem_total_mib": 15757,
+      "mem_available_mib": 10756,
+      "swap_used_mib": 195,
+      "host_used_mib": 5001
+    },
+    "idle": [
+      {
+        "mem_total_mib": 15757,
+        "mem_available_mib": 10798,
+        "swap_used_mib": 195,
+        "host_used_mib": 4959
+      },
+      {
+        "mem_total_mib": 15757,
+        "mem_available_mib": 10789,
+        "swap_used_mib": 195,
+        "host_used_mib": 4968
+      },
+      {
+        "mem_total_mib": 15757,
+        "mem_available_mib": 10764,
+        "swap_used_mib": 195,
+        "host_used_mib": 4992
+      }
+    ],
+    "load": {
+      "mem_total_mib": 15757,
+      "mem_available_mib": 10776,
+      "swap_used_mib": 195,
+      "host_used_mib": 4981
+    }
+  },
+  "host_used_mib": {
+    "before": 2866,
+    "idle_median": 4968,
+    "load": 4981,
+    "idle_median_delta": 2102,
+    "load_delta": 2115
+  },
+  "swap_used_mib_before": 195,
+  "swap_growth_mib": 0,
+  "mem_available_mib_min": 10732
+}

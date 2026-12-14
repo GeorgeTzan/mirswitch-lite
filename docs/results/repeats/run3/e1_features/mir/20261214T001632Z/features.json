@@ -1,0 +1,86 @@
+[
+ {
+  "name": "BGP",
+  "pass": true,
+  "evidence": "Established (IPv4+IPv6 sessions): spine1 4/4, spine2 4/4, leaf1 4/4, leaf2 4/4",
+  "paper_row": "Table 2 / Table 5 \"BGP\"",
+  "seconds": 3.8
+ },
+ {
+  "name": "BFD",
+  "pass": true,
+  "evidence": "BFD 100 ms x 3, up: spine1 4/4, spine2 4/4, leaf1 4/4, leaf2 4/4",
+  "paper_row": "Table 5 \"BFD\"",
+  "seconds": 5.8
+ },
+ {
+  "name": "IPv4/IPv6",
+  "pass": true,
+  "evidence": "IPv4 h1->h2 ok (192.168.12.10: 3 packets transmitted, 3 received, 0% packet loss, time 2004ms); IPv6 h1->h2 ok (fd00:12::10: 3 packets transmitted, 3 received, 0% packet loss, time 2003ms)",
+  "paper_row": "Table 2 / Table 7 \"IPv4/IPv6\"",
+  "seconds": 4.9
+ },
+ {
+  "name": "VLAN/VLANIF",
+  "pass": true,
+  "evidence": "case 1 (Vlan1002/1003 with IPs) ok; case 2 (h1<->h2 L2 ok, FDB both MACs ok); case 3 (h1->h3 routed) ok",
+  "paper_row": "Table 7 \"VLAN\"",
+  "seconds": 13.7
+ },
+ {
+  "name": "Faithful ECMP",
+  "pass": true,
+  "evidence": "E5 rate 1.0 (200/200 flows on the predicted spine), docs/results/repeats/run3/e5_paths/mir/20261213T235129Z/summary.json",
+  "paper_row": "Table 2 \"Faithful ECMP\" / Table 7 \"ECMP\"",
+  "seconds": 0.0
+ },
+ {
+  "name": "Platform-specific commands",
+  "pass": true,
+  "evidence": "Platform: x86_64-mirlab_alpha32-r0; HwSKU: MirLab-Alpha32",
+  "paper_row": "Table 2 / Table 6 \"Platform(-)specific commands\"",
+  "seconds": 0.4
+ },
+ {
+  "name": "Syseeprom",
+  "pass": true,
+  "evidence": "CRC-32            0xFE        4  0xDA5ACE06; (checksum valid)",
+  "paper_row": "no row",
+  "seconds": 0.6
+ },
+ {
+  "name": "SFP utilities",
+  "pass": true,
+  "evidence": "configured ports Present: spine1 2/2, spine2 2/2, leaf1 3/3, leaf2 3/3",
+  "paper_row": "Table 2 / Table 6 \"SFP utilities\"",
+  "seconds": 1.8
+ },
+ {
+  "name": "Fan/PSU status",
+  "pass": true,
+  "evidence": "fans 4/4 OK, PSUs 2/2 OK",
+  "paper_row": "no row",
+  "seconds": 1.1
+ },
+ {
+  "name": "Port breakout",
+  "pass": true,
+  "evidence": "32/32 ports list platform.json's modes (x86_64-mirlab_alpha32-r0), e.g. Ethernet0: 1x100G",
+  "paper_row": "no row",
+  "seconds": 0.8
+ },
+ {
+  "name": "Drop counters",
+  "pass": false,
+  "evidence": "counts runs; RX_DROPS on Ethernet8: idle +0, after 50 TTL=1 packets +0; h1 got 7 ICMP time-exceeded replies (port ingress drop reasons offered: SIP_LINK_LOCAL,DIP_LINK_LOCAL,SIP_UNSPECIFIED,SIP_CLASS_E,SIP_MC,SIP_LOOPBACK,DIP_LOOPBACK,UC_DIP_MC_DMAC)",
+  "paper_row": "Table 2 / Table 7 \"Drop counter\"",
+  "seconds": 17.7
+ },
+ {
+  "name": "Warm reboot",
+  "pass": null,
+  "evidence": "not attempted: warm reboot was skipped (see docs/results/README.md)",
+  "paper_row": "Table 2 / Table 5 \"Warm reboot\"",
+  "seconds": 0.0
+ }
+]

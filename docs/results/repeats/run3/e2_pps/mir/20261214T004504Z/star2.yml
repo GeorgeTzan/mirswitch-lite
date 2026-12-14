@@ -1,0 +1,36 @@
+name: star
+switches:
+- name: leaf1
+  role: leaf
+  asn: 65001
+  loopback: 10.255.1.1/32
+  hardware:
+    platform: x86_64-mirlab_alpha32-r0
+    serial: MLA32-0001
+    base_mac: 52:54:00:aa:01:01
+hosts:
+- name: s1
+  ip: 192.168.101.10/24
+  gateway: 192.168.101.1
+- name: s2
+  ip: 192.168.102.10/24
+  gateway: 192.168.102.1
+- name: r1
+  ip: 192.168.103.10/24
+  gateway: 192.168.103.1
+- name: r2
+  ip: 192.168.104.10/24
+  gateway: 192.168.104.1
+links:
+- a: leaf1:0
+  b: s1:0
+  subnet: 192.168.101.0/24
+- a: leaf1:1
+  b: s2:0
+  subnet: 192.168.102.0/24
+- a: leaf1:2
+  b: r1:0
+  subnet: 192.168.103.0/24
+- a: leaf1:3
+  b: r2:0
+  subnet: 192.168.104.0/24

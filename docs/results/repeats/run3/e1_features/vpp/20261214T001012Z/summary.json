@@ -1,0 +1,123 @@
+{
+  "complete": true,
+  "deploy": {
+    "fabric": {
+      "bfd_s": 28.2232912479667,
+      "destroy_s": 0.548921353998594,
+      "links_s": 0.12549154600128531,
+      "nodes_s": 33.56428969197441,
+      "ready_s": 30.900704900966957,
+      "total_s": 33.689781237975694
+    },
+    "vlan": {
+      "destroy_s": 0.38775660400278866,
+      "links_s": 0.060057563008740544,
+      "nodes_s": 10.208878151024692,
+      "ready_s": 7.218029084964655,
+      "total_s": 10.268935714033432
+    }
+  },
+  "exp": "e1_features",
+  "failed": 7,
+  "features": [
+    {
+      "evidence": "Established (IPv4+IPv6 sessions): spine1 4/4, spine2 4/4, leaf1 4/4, leaf2 4/4",
+      "name": "BGP",
+      "paper_row": "Table 2 / Table 5 \"BGP\"",
+      "pass": true,
+      "seconds": 3.7
+    },
+    {
+      "evidence": "BFD 100 ms x 3, up: spine1 4/4, spine2 4/4, leaf1 4/4, leaf2 4/4",
+      "name": "BFD",
+      "paper_row": "Table 5 \"BFD\"",
+      "pass": true,
+      "seconds": 5.7
+    },
+    {
+      "evidence": "IPv4 h1->h2 ok (192.168.12.10: 3 packets transmitted, 3 received, 0% packet loss, time 2002ms); IPv6 h1->h2 ok (fd00:12::10: 3 packets transmitted, 3 received, 0% packet loss, time 2002ms)",
+      "name": "IPv4/IPv6",
+      "paper_row": "Table 2 / Table 7 \"IPv4/IPv6\"",
+      "pass": true,
+      "seconds": 5.3
+    },
+    {
+      "evidence": "case 1 (Vlan1002/1003 with IPs) ok; case 2 (h1<->h2 L2 ok, FDB both MACs ok); case 3 (h1->h3 routed) ok",
+      "name": "VLAN/VLANIF",
+      "paper_row": "Table 7 \"VLAN\"",
+      "pass": true,
+      "seconds": 20.1
+    },
+    {
+      "evidence": "E5 rate 0.525 (105/200 flows on the predicted spine), docs/results/repeats/run3/e5_paths/vpp/20261213T233836Z/summary.json",
+      "name": "Faithful ECMP",
+      "paper_row": "Table 2 \"Faithful ECMP\" / Table 7 \"ECMP\"",
+      "pass": false,
+      "seconds": 0.0
+    },
+    {
+      "evidence": "Platform: x86_64-kvm_x86_64-r0; HwSKU: None",
+      "name": "Platform-specific commands",
+      "paper_row": "Table 2 / Table 6 \"Platform(-)specific commands\"",
+      "pass": false,
+      "seconds": 0.4
+    },
+    {
+      "evidence": "rc=1: Traceback (most recent call last): / File \"/usr/local/bin/decode-syseeprom\", line 271, in <module> / sys.exit(main())",
+      "name": "Syseeprom",
+      "paper_row": "no row",
+      "pass": false,
+      "seconds": 123.9
+    },
+    {
+      "evidence": "configured ports Present: spine1 0/2, spine2 0/2, leaf1 0/3, leaf2 0/3; {'spine1': 'rc=1: Traceback (most recent call last): / File \"/usr/local/bin/sfputil\", line 5, in <module>', 'spine2': 'rc=1: Traceback (most recent call last): / File \"/usr/local/bin/sfputil\", line 5, in <module>', 'leaf1': 'rc=1: Traceback (most recent call last): / File \"/usr/local/bin/sfputil\", line 5, in <module>', 'leaf2': 'rc=1: Traceback (most recent call last): / File \"/usr/local/bin/sfputil\", line 5, in <module>'}",
+      "name": "SFP utilities",
+      "paper_row": "Table 2 / Table 6 \"SFP utilities\"",
+      "pass": false,
+      "seconds": 1.1
+    },
+    {
+      "evidence": "fan: Fan Not detected; psustatus: 0 PSU rows",
+      "name": "Fan/PSU status",
+      "paper_row": "no row",
+      "pass": false,
+      "seconds": 122.9
+    },
+    {
+      "evidence": "rc=1: no breakout list (Traceback (most recent call last):\n  File \"/usr/local/bin/show\", line 8, in <module>\n    sys.exit(cli())\n             ~~)",
+      "name": "Port breakout",
+      "paper_row": "no row",
+      "pass": false,
+      "seconds": 0.4
+    },
+    {
+      "evidence": "counts runs; RX_DROPS on Ethernet2: idle +0, after 50 TTL=1 packets +0; h1 got 7 ICMP time-exceeded replies (port ingress drop reasons offered: SIP_LINK_LOCAL,DIP_LINK_LOCAL,SIP_UNSPECIFIED,SIP_CLASS_E,SIP_MC,SIP_LOOPBACK,DIP_LOOPBACK,UC_DIP_MC_DMAC)",
+      "name": "Drop counters",
+      "paper_row": "Table 2 / Table 7 \"Drop counter\"",
+      "pass": false,
+      "seconds": 17.6
+    },
+    {
+      "evidence": "not attempted: warm reboot was skipped (see docs/results/README.md)",
+      "name": "Warm reboot",
+      "paper_row": "Table 2 / Table 5 \"Warm reboot\"",
+      "pass": null,
+      "seconds": 0.0
+    }
+  ],
+  "finished": "2026-12-14T00:16:32Z",
+  "git_dirty": false,
+  "git_rev": "13ab48b",
+  "not_attempted": 1,
+  "passed": 4,
+  "platform": "vpp",
+  "poll_sleep_usec": 100,
+  "quick": false,
+  "run_id": "20261214T001012Z",
+  "started": "2026-12-14T00:10:12Z",
+  "status": "ok",
+  "topologies": {
+    "fabric": "lab/topo/e1.yml",
+    "vlan": "lab/topo/vlan.yml"
+  }
+}

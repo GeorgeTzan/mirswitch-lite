@@ -1,0 +1,72 @@
+$ sysctl net.ipv4.fib_multipath_hash_policy net.ipv4.fib_multipath_hash_fields
+net.ipv4.fib_multipath_hash_policy = 0
+net.ipv4.fib_multipath_hash_fields = 7
+rc=0
+
+$ ip route show 192.168.12.0/24
+192.168.12.0/24 nhid 36 proto bgp src 10.255.1.1 metric 20 
+	nexthop via 10.0.0.4 dev Ethernet4 weight 1 
+	nexthop via 10.0.0.0 dev Ethernet0 weight 1 
+rc=0
+
+$ vppctl show ip fib 192.168.12.0/24
+sh: 1: vppctl: not found
+rc=127
+
+$ vppctl show ip fib table 0 summary
+sh: 1: vppctl: not found
+rc=127
+
+$ vppctl show mirsw flow-hash
+sh: 1: vppctl: not found
+rc=127
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 27806 dport 21961
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 52932 dport 63371
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 53542 dport 43438
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 26726 dport 58965
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 34633 dport 59666
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 59389 dport 41753
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 56474 dport 28589
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 57523 dport 36925
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 52171 dport 50243
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0
+
+$ ip route get 192.168.12.10 from 192.168.11.10 iif Vlan1002 ipproto udp sport 58438 dport 29931
+192.168.12.10 from 192.168.11.10 via 10.0.0.4 dev Ethernet4 
+    cache iif Vlan1002 
+rc=0

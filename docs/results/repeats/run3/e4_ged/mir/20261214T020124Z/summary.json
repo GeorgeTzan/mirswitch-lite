@@ -1,0 +1,114 @@
+{
+  "bgp_unready": {
+    "leaf1": {
+      "not_established": {
+        "10.1.0.0": "Active"
+      }
+    },
+    "leaf2": {
+      "not_established": {
+        "10.1.0.2": "Active"
+      }
+    },
+    "leaf3": {
+      "not_established": {
+        "10.1.0.4": "Active"
+      }
+    },
+    "leaf4": {
+      "not_established": {
+        "10.1.0.6": "Connect"
+      }
+    },
+    "spine1": {
+      "not_established": {
+        "10.1.0.1": "Active",
+        "10.1.0.3": "Active",
+        "10.1.0.5": "Active",
+        "10.1.0.7": "Active"
+      }
+    }
+  },
+  "bgp_up_s": null,
+  "by_name": {
+    "all": 4,
+    "mac": 4,
+    "ports": 4,
+    "speed": 4
+  },
+  "complete": true,
+  "deploy": {
+    "destroy_s": 0.9091552729951218,
+    "links_s": 0.25094969500787556,
+    "nodes_s": 62.72383792907931,
+    "ready_s": 58.92517745902296,
+    "total_s": 62.974787624087185
+  },
+  "ee": 4,
+  "ep": 8,
+  "exp": "e4_ged",
+  "finished": "2026-12-14T02:16:04Z",
+  "ged": 4,
+  "ged_seconds": 0.5,
+  "git_dirty": false,
+  "git_rev": "13ab48b",
+  "graphs": {
+    "observed": "graph-observed.json",
+    "reference": "graph-reference.json"
+  },
+  "neighbors_missing": {
+    "leaf1": [
+      "10.1.0.0"
+    ],
+    "leaf2": [
+      "10.1.0.2"
+    ],
+    "leaf3": [
+      "10.1.0.4"
+    ],
+    "leaf4": [
+      "10.1.0.6"
+    ],
+    "spine1": [
+      "10.1.0.1",
+      "10.1.0.3",
+      "10.1.0.5",
+      "10.1.0.7"
+    ]
+  },
+  "neighbors_s": null,
+  "norm": 14,
+  "paper_comparable": {
+    "ee": 4,
+    "ep": 8,
+    "ged": 4,
+    "measure": "structure (GED with no attributes)",
+    "similarity": 0.7143,
+    "timeout_hit": false,
+    "variant": "production",
+    "ve": 6,
+    "vp": 6
+  },
+  "platform": "mir",
+  "poll_sleep_usec": 100,
+  "quick": false,
+  "reference": "lab/topo/production-ref.yml",
+  "run_id": "20261214T020124Z",
+  "similarity": 0.7143,
+  "started": "2026-12-14T02:01:24Z",
+  "status": "partial",
+  "structure": {
+    "ged": 4,
+    "seconds": 0.002,
+    "similarity": 0.7143,
+    "timeout_hit": false,
+    "timeout_s": 300
+  },
+  "timeout_hit": false,
+  "timeout_s": 300,
+  "topo": "production-ref",
+  "unmatched": [],
+  "variant": "production",
+  "ve": 6,
+  "vp": 6
+}

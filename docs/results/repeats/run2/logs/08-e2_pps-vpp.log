@@ -1,0 +1,6 @@
+mlab: removing containers: fab-vpp-spine1, fab-vpp-spine2, fab-vpp-leaf1, fab-vpp-leaf2, fab-vpp-h1, fab-vpp-h2; veths: none
+mlab: removing containers: star-vpp-leaf1, star-vpp-s1, star-vpp-r1; veths: none
+mlab: removing containers: star-vpp-leaf1, star-vpp-s1, star-vpp-s2, star-vpp-r1, star-vpp-r2; veths: none
+mlab: removing containers: star-vpp-leaf1, star-vpp-s1, star-vpp-s2, star-vpp-s3, star-vpp-s4, star-vpp-r1, star-vpp-r2, star-vpp-r3, star-vpp-r4; veths: none
+mlab: removing containers: star-vpp-leaf1, star-vpp-s1, star-vpp-s2, star-vpp-s3, star-vpp-s4, star-vpp-s5, star-vpp-s6, star-vpp-s7, star-vpp-s8, star-vpp-r1, star-vpp-r2, star-vpp-r3, star-vpp-r4, star-vpp-r5, star-vpp-r6, star-vpp-r7, star-vpp-r8; veths: none
+docs/results/repeats/run2/e2_pps/vpp/20261213T202309Z

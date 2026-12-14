@@ -1,0 +1,68 @@
+{
+  "bgp_up_s": 30.7,
+  "complete": true,
+  "consistent": 200,
+  "counters": {
+    "command": "portstat -j",
+    "counterpoll": "port enable (1000 ms)",
+    "field": "TX_OK",
+    "settle_s": 2.5
+  },
+  "deploy": {
+    "destroy_s": 0.5676362990634516,
+    "links_s": 0.13532172003760934,
+    "nodes_s": 39.01008587901015,
+    "ready_s": 36.74296614609193,
+    "total_s": 39.14540759904776
+  },
+  "exp": "e5_paths",
+  "finished": "2026-12-14T00:04:21Z",
+  "flow_seed": 2026,
+  "git_dirty": false,
+  "git_rev": "13ab48b",
+  "hash_platform": "x86_64-mirlab_alpha32-r0",
+  "hash_platform_source": "fab:leaf1 hardware.platform",
+  "idle": {
+    "after_flows": {
+      "Ethernet0": 0,
+      "Ethernet4": 0
+    },
+    "before_flows": {
+      "Ethernet0": 2,
+      "Ethernet4": 2
+    },
+    "seconds": 2.0
+  },
+  "idle_delta_max": 2,
+  "members": {
+    "10.0.0.0": "Ethernet0",
+    "10.0.0.4": "Ethernet4"
+  },
+  "n": 200,
+  "per_spine": {
+    "actual": {
+      "10.0.0.0": 103,
+      "10.0.0.4": 97
+    },
+    "predicted": {
+      "10.0.0.0": 103,
+      "10.0.0.4": 97
+    }
+  },
+  "pkts_per_flow": 200,
+  "platform": "mir",
+  "poll_sleep_usec": 100,
+  "prefix": "192.168.12.0/24",
+  "quick": false,
+  "rate": 1.0,
+  "run_id": "20261213T235129Z",
+  "started": "2026-12-13T23:51:29Z",
+  "status": "ok",
+  "switch_hash_log": [
+    "Dec 13 23:51:59.636617 leaf1 NOTICE #syncd: :- mirswHashInit: mirsw-hash: platform x86_64-mirlab_alpha32-r0 algo crc32c seed 0x5a5a5a5a",
+    "Dec 13 23:52:10.899037 leaf1 NOTICE #syncd: :- mirswHashVrfCreated: mirsw-hash: VRF table 0: algo crc32c"
+  ],
+  "threshold": 150,
+  "topo": "fab",
+  "unattributed": 0
+}

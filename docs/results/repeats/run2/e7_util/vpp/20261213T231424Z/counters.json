@@ -1,0 +1,57 @@
+{
+ "counter": "SAI_PORT_STAT_IF_OUT_OCTETS",
+ "before": {
+  "leaf1": {
+   "Ethernet0": 3112,
+   "Ethernet1": 3254
+  },
+  "spine1": {
+   "Ethernet0": 3437,
+   "Ethernet1": 2759
+  },
+  "leaf2": {
+   "Ethernet0": 2874,
+   "Ethernet1": 2678
+  },
+  "spine2": {
+   "Ethernet0": 2927,
+   "Ethernet1": 2961
+  }
+ },
+ "after_h1_h2": {
+  "leaf1": {
+   "Ethernet0": 37939819,
+   "Ethernet1": 30111941
+  },
+  "spine1": {
+   "Ethernet0": 93550,
+   "Ethernet1": 37936364
+  },
+  "leaf2": {
+   "Ethernet0": 93779,
+   "Ethernet1": 9775
+  },
+  "spine2": {
+   "Ethernet0": 6922,
+   "Ethernet1": 30109536
+  }
+ },
+ "after_h2_h1": {
+  "leaf1": {
+   "Ethernet0": 37946463,
+   "Ethernet1": 30196573
+  },
+  "spine1": {
+   "Ethernet0": 30807200,
+   "Ethernet1": 37940019
+  },
+  "leaf2": {
+   "Ethernet0": 30807938,
+   "Ethernet1": 32233584
+  },
+  "spine2": {
+   "Ethernet0": 32227978,
+   "Ethernet1": 30191179
+  }
+ }
+}

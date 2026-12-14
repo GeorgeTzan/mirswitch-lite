@@ -1,0 +1,197 @@
+{
+  "started": "2026-12-13T23:26:09Z",
+  "finished": "2026-12-14T03:16:31Z",
+  "git_rev": "13ab48b",
+  "quick": false,
+  "runs": [
+    {
+      "exp": "e5_paths",
+      "platform": "vs",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e5_paths/vs/20261213T232610Z",
+      "log": "docs/results/repeats/run3/logs/01-e5-vs.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e5_paths",
+      "platform": "vpp",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e5_paths/vpp/20261213T233836Z",
+      "log": "docs/results/repeats/run3/logs/02-e5-vpp.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e5_paths",
+      "platform": "mir",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e5_paths/mir/20261213T235129Z",
+      "log": "docs/results/repeats/run3/logs/03-e5-mir.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e1_features",
+      "platform": "vs",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e1_features/vs/20261214T000422Z",
+      "log": "docs/results/repeats/run3/logs/04-e1-vs.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e1_features",
+      "platform": "vpp",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e1_features/vpp/20261214T001012Z",
+      "log": "docs/results/repeats/run3/logs/05-e1-vpp.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e1_features",
+      "platform": "mir",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e1_features/mir/20261214T001632Z",
+      "log": "docs/results/repeats/run3/logs/06-e1-mir.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e2_pps",
+      "platform": "vs",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e2_pps/vs/20261214T001850Z",
+      "log": "docs/results/repeats/run3/logs/07-e2_pps-vs.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e2_pps",
+      "platform": "vpp",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e2_pps/vpp/20261214T003120Z",
+      "log": "docs/results/repeats/run3/logs/08-e2_pps-vpp.log",
+      "status": "partial",
+      "quick": false
+    },
+    {
+      "exp": "e2_pps",
+      "platform": "mir",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e2_pps/mir/20261214T004504Z",
+      "log": "docs/results/repeats/run3/logs/09-e2_pps-mir.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e3_scale",
+      "platform": "vs",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e3_scale/vs/20261214T005849Z",
+      "log": "docs/results/repeats/run3/logs/10-e3_scale-vs.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e3_scale",
+      "platform": "vpp",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e3_scale/vpp/20261214T012152Z",
+      "log": "docs/results/repeats/run3/logs/11-e3_scale-vpp.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e3_scale",
+      "platform": "mir",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e3_scale/mir/20261214T013754Z",
+      "log": "docs/results/repeats/run3/logs/12-e3_scale-mir.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e4_ged",
+      "platform": "vs",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e4_ged/vs/20261214T015422Z",
+      "log": "docs/results/repeats/run3/logs/13-e4_ged-vs.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e4_ged",
+      "platform": "vpp",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e4_ged/vpp/20261214T015740Z",
+      "log": "docs/results/repeats/run3/logs/14-e4_ged-vpp.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e4_ged",
+      "platform": "mir",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e4_ged/mir/20261214T020124Z",
+      "log": "docs/results/repeats/run3/logs/15-e4_ged-mir.log",
+      "status": "partial",
+      "quick": false
+    },
+    {
+      "exp": "e6_bfd",
+      "platform": "vs",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e6_bfd/vs/20261214T021604Z",
+      "log": "docs/results/repeats/run3/logs/16-e6_bfd-vs.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e6_bfd",
+      "platform": "vpp",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e6_bfd/vpp/20261214T023016Z",
+      "log": "docs/results/repeats/run3/logs/17-e6_bfd-vpp.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e6_bfd",
+      "platform": "mir",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e6_bfd/mir/20261214T024441Z",
+      "log": "docs/results/repeats/run3/logs/18-e6_bfd-mir.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e7_util",
+      "platform": "vs",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e7_util/vs/20261214T025908Z",
+      "log": "docs/results/repeats/run3/logs/19-e7-vs.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e7_util",
+      "platform": "vpp",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e7_util/vpp/20261214T030452Z",
+      "log": "docs/results/repeats/run3/logs/20-e7-vpp.log",
+      "status": "ok",
+      "quick": false
+    },
+    {
+      "exp": "e7_util",
+      "platform": "mir",
+      "rc": 0,
+      "dir": "docs/results/repeats/run3/e7_util/mir/20261214T031042Z",
+      "log": "docs/results/repeats/run3/logs/21-e7-mir.log",
+      "status": "ok",
+      "quick": false
+    }
+  ]
+}

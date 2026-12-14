@@ -1,0 +1,281 @@
+{
+  "bfd": {
+    "interval_ms": 100,
+    "multiplier": 3,
+    "path": "frr_fragment"
+  },
+  "bfd_up_s": 1.19,
+  "bgp_up_s": 0.3,
+  "complete": true,
+  "deploy": {
+    "bfd_s": 9.50873003108427,
+    "destroy_s": 0.5537312530213967,
+    "links_s": 0.12962974107358605,
+    "nodes_s": 40.57780649594497,
+    "ready_s": 37.38850571506191,
+    "total_s": 40.707436237018555
+  },
+  "exp": "e6_bfd",
+  "failover": {
+    "detection_ms": {
+      "max": 314.9,
+      "median": 263.9,
+      "n": 10
+    },
+    "leaf": "leaf1",
+    "poll_period_ms_median": 27.9,
+    "reroute_gap_ms": {
+      "max": 441.0,
+      "median": 381.1,
+      "n": 10
+    },
+    "reroute_status_counts": {
+      "recovered": 10
+    },
+    "trials": [
+      {
+        "bfd_up_again_s": 1.18,
+        "bgp_up_again_s": 0.3,
+        "detection_ms": 291.8,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth2",
+        "n_samples": 194,
+        "peer": "10.0.0.4",
+        "ping_replies": 687,
+        "poll_period_ms": 27.2,
+        "reroute_gap_ms": 368.2,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 27.5,
+        "t_down": 1797215252.705738,
+        "trial": 1
+      },
+      {
+        "bfd_up_again_s": 1.19,
+        "bgp_up_again_s": 0.3,
+        "detection_ms": 314.9,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth1",
+        "n_samples": 192,
+        "peer": "10.0.0.0",
+        "ping_replies": 682,
+        "poll_period_ms": 27.3,
+        "reroute_gap_ms": 427.1,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 27.3,
+        "t_down": 1797215268.7447264,
+        "trial": 2
+      },
+      {
+        "bfd_up_again_s": 1.19,
+        "bgp_up_again_s": 0.3,
+        "detection_ms": 227.6,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth2",
+        "n_samples": 185,
+        "peer": "10.0.0.4",
+        "ping_replies": 692,
+        "poll_period_ms": 28.0,
+        "reroute_gap_ms": 294.0,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 27.3,
+        "t_down": 1797215284.7901783,
+        "trial": 3
+      },
+      {
+        "bfd_up_again_s": 1.2,
+        "bgp_up_again_s": 0.3,
+        "detection_ms": 273.4,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth1",
+        "n_samples": 186,
+        "peer": "10.0.0.0",
+        "ping_replies": 680,
+        "poll_period_ms": 27.5,
+        "reroute_gap_ms": 418.9,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 27.6,
+        "t_down": 1797215300.8194933,
+        "trial": 4
+      },
+      {
+        "bfd_up_again_s": 1.2,
+        "bgp_up_again_s": 0.4,
+        "detection_ms": 296.9,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth2",
+        "n_samples": 184,
+        "peer": "10.0.0.4",
+        "ping_replies": 688,
+        "poll_period_ms": 27.7,
+        "reroute_gap_ms": 358.1,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 27.4,
+        "t_down": 1797215316.8912716,
+        "trial": 5
+      },
+      {
+        "bfd_up_again_s": 1.2,
+        "bgp_up_again_s": 0.3,
+        "detection_ms": 258.7,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth1",
+        "n_samples": 180,
+        "peer": "10.0.0.0",
+        "ping_replies": 680,
+        "poll_period_ms": 27.9,
+        "reroute_gap_ms": 428.0,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 28.0,
+        "t_down": 1797215332.9421477,
+        "trial": 6
+      },
+      {
+        "bfd_up_again_s": 1.2,
+        "bgp_up_again_s": 0.3,
+        "detection_ms": 231.0,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth2",
+        "n_samples": 179,
+        "peer": "10.0.0.4",
+        "ping_replies": 692,
+        "poll_period_ms": 27.9,
+        "reroute_gap_ms": 302.0,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 28.6,
+        "t_down": 1797215348.9994442,
+        "trial": 7
+      },
+      {
+        "bfd_up_again_s": 1.2,
+        "bgp_up_again_s": 0.4,
+        "detection_ms": 248.5,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth1",
+        "n_samples": 211,
+        "peer": "10.0.0.0",
+        "ping_replies": 678,
+        "poll_period_ms": 27.9,
+        "reroute_gap_ms": 441.0,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 28.1,
+        "t_down": 1797215365.056928,
+        "trial": 8
+      },
+      {
+        "bfd_up_again_s": 1.19,
+        "bgp_up_again_s": 0.3,
+        "detection_ms": 250.9,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth2",
+        "n_samples": 206,
+        "peer": "10.0.0.4",
+        "ping_replies": 691,
+        "poll_period_ms": 28.3,
+        "reroute_gap_ms": 314.2,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 29.3,
+        "t_down": 1797215381.1443737,
+        "trial": 9
+      },
+      {
+        "bfd_up_again_s": 1.21,
+        "bgp_up_again_s": 0.4,
+        "detection_ms": 269.2,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth1",
+        "n_samples": 206,
+        "peer": "10.0.0.0",
+        "ping_replies": 681,
+        "poll_period_ms": 28.0,
+        "reroute_gap_ms": 394.1,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 27.7,
+        "t_down": 1797215397.1830635,
+        "trial": 10
+      }
+    ]
+  },
+  "finished": "2026-12-14T02:30:15Z",
+  "git_dirty": false,
+  "git_rev": "13ab48b",
+  "phases": {
+    "idle": {
+      "counter_events": 0,
+      "counter_events_per_switch": {
+        "leaf1": 0,
+        "leaf2": 0,
+        "spine1": 0,
+        "spine2": 0
+      },
+      "failed_samples": {
+        "leaf1": 0,
+        "leaf2": 0,
+        "spine1": 0,
+        "spine2": 0
+      },
+      "n_samples": {
+        "leaf1": 291,
+        "leaf2": 291,
+        "spine1": 291,
+        "spine2": 291
+      },
+      "poll_interval_s": 1,
+      "seconds": 300,
+      "state_changes": 0,
+      "state_changes_per_switch": {
+        "leaf1": 0,
+        "leaf2": 0,
+        "spine1": 0,
+        "spine2": 0
+      }
+    },
+    "load": {
+      "counter_events": 56,
+      "counter_events_per_switch": {
+        "leaf1": 26,
+        "leaf2": 2,
+        "spine1": 14,
+        "spine2": 14
+      },
+      "failed_samples": {
+        "leaf1": 0,
+        "leaf2": 0,
+        "spine1": 0,
+        "spine2": 0
+      },
+      "load": {
+        "bitrate": "0",
+        "from": "h1",
+        "length": 128,
+        "lost_pct": 82.14,
+        "rx_pps": 63403.8,
+        "to": "h2"
+      },
+      "n_samples": {
+        "leaf1": 287,
+        "leaf2": 287,
+        "spine1": 289,
+        "spine2": 289
+      },
+      "poll_interval_s": 1,
+      "seconds": 300,
+      "state_changes": 42,
+      "state_changes_per_switch": {
+        "leaf1": 16,
+        "leaf2": 2,
+        "spine1": 10,
+        "spine2": 14
+      }
+    }
+  },
+  "platform": "vs",
+  "poll": {
+    "failover": "back-to-back vtysh in one in-container sh loop",
+    "stable_interval_s": 1
+  },
+  "quick": false,
+  "run_id": "20261214T021604Z",
+  "started": "2026-12-14T02:16:04Z",
+  "status": "ok",
+  "topo": "fab"
+}

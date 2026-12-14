@@ -1,0 +1,288 @@
+{
+  "bfd": {
+    "interval_ms": 100,
+    "multiplier": 3,
+    "path": "frr_fragment"
+  },
+  "bfd_offload": {
+    "appl_db_bfd_session_keys": 0,
+    "offloaded": false,
+    "switch": "fab-mir-leaf1",
+    "vpp_bfd_sessions": 0
+  },
+  "bfd_up_s": 2.11,
+  "bgp_up_s": 3.8,
+  "complete": true,
+  "deploy": {
+    "bfd_s": 26.11537669203244,
+    "destroy_s": 0.5818818330299109,
+    "links_s": 0.10352213797159493,
+    "nodes_s": 35.85675422998611,
+    "ready_s": 33.5608475219924,
+    "total_s": 35.960276367957704
+  },
+  "exp": "e6_bfd",
+  "failover": {
+    "detection_ms": {
+      "max": 324.4,
+      "median": 287.7,
+      "n": 10
+    },
+    "leaf": "leaf1",
+    "poll_period_ms_median": 28.7,
+    "reroute_gap_ms": {
+      "max": 380.0,
+      "median": 340.0,
+      "n": 10
+    },
+    "reroute_status_counts": {
+      "recovered": 10
+    },
+    "trials": [
+      {
+        "bfd_up_again_s": 1.28,
+        "bgp_up_again_s": 0.4,
+        "detection_ms": 301.3,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth2",
+        "n_samples": 187,
+        "peer": "10.0.0.4",
+        "ping_replies": 741,
+        "poll_period_ms": 28.3,
+        "reroute_gap_ms": 363.9,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 29.8,
+        "t_down": 1797216986.6330032,
+        "trial": 1
+      },
+      {
+        "bfd_up_again_s": 1.23,
+        "bgp_up_again_s": 0.4,
+        "detection_ms": 261.2,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth2",
+        "n_samples": 177,
+        "peer": "10.0.0.4",
+        "ping_replies": 743,
+        "poll_period_ms": 28.6,
+        "reroute_gap_ms": 330.1,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 29.3,
+        "t_down": 1797217002.7492945,
+        "trial": 2
+      },
+      {
+        "bfd_up_again_s": 1.22,
+        "bgp_up_again_s": 0.4,
+        "detection_ms": 276.9,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth2",
+        "n_samples": 177,
+        "peer": "10.0.0.4",
+        "ping_replies": 740,
+        "poll_period_ms": 28.7,
+        "reroute_gap_ms": 365.8,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 29.0,
+        "t_down": 1797217018.815666,
+        "trial": 3
+      },
+      {
+        "bfd_up_again_s": 1.24,
+        "bgp_up_again_s": 0.4,
+        "detection_ms": 301.7,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth2",
+        "n_samples": 174,
+        "peer": "10.0.0.4",
+        "ping_replies": 745,
+        "poll_period_ms": 28.9,
+        "reroute_gap_ms": 305.5,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 28.5,
+        "t_down": 1797217034.87574,
+        "trial": 4
+      },
+      {
+        "bfd_up_again_s": 1.3,
+        "bgp_up_again_s": 0.4,
+        "detection_ms": 254.8,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth2",
+        "n_samples": 173,
+        "peer": "10.0.0.4",
+        "ping_replies": 755,
+        "poll_period_ms": 28.6,
+        "reroute_gap_ms": 212.0,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 28.4,
+        "t_down": 1797217050.9729786,
+        "trial": 5
+      },
+      {
+        "bfd_up_again_s": 1.23,
+        "bgp_up_again_s": 0.4,
+        "detection_ms": 298.8,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth2",
+        "n_samples": 201,
+        "peer": "10.0.0.4",
+        "ping_replies": 768,
+        "poll_period_ms": 28.8,
+        "reroute_gap_ms": 31.9,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 29.7,
+        "t_down": 1797217067.1507099,
+        "trial": 6
+      },
+      {
+        "bfd_up_again_s": 1.22,
+        "bgp_up_again_s": 0.4,
+        "detection_ms": 276.4,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth2",
+        "n_samples": 196,
+        "peer": "10.0.0.4",
+        "ping_replies": 741,
+        "poll_period_ms": 29.0,
+        "reroute_gap_ms": 347.1,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 29.1,
+        "t_down": 1797217083.2334557,
+        "trial": 7
+      },
+      {
+        "bfd_up_again_s": 1.24,
+        "bgp_up_again_s": 0.4,
+        "detection_ms": 324.4,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth2",
+        "n_samples": 199,
+        "peer": "10.0.0.4",
+        "ping_replies": 739,
+        "poll_period_ms": 28.6,
+        "reroute_gap_ms": 380.0,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 28.2,
+        "t_down": 1797217099.27995,
+        "trial": 8
+      },
+      {
+        "bfd_up_again_s": 1.25,
+        "bgp_up_again_s": 0.4,
+        "detection_ms": 298.5,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth2",
+        "n_samples": 192,
+        "peer": "10.0.0.4",
+        "ping_replies": 736,
+        "poll_period_ms": 28.7,
+        "reroute_gap_ms": 362.1,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 28.3,
+        "t_down": 1797217115.3930848,
+        "trial": 9
+      },
+      {
+        "bfd_up_again_s": 1.28,
+        "bgp_up_again_s": 0.4,
+        "detection_ms": 255.0,
+        "diagnostic_after": "control detection time expired",
+        "eth": "eth2",
+        "n_samples": 188,
+        "peer": "10.0.0.4",
+        "ping_replies": 733,
+        "poll_period_ms": 28.8,
+        "reroute_gap_ms": 332.9,
+        "reroute_status": "recovered",
+        "sample_gap_ms": 28.0,
+        "t_down": 1797217131.4819508,
+        "trial": 10
+      }
+    ]
+  },
+  "finished": "2026-12-14T02:59:07Z",
+  "git_dirty": false,
+  "git_rev": "13ab48b",
+  "phases": {
+    "idle": {
+      "counter_events": 0,
+      "counter_events_per_switch": {
+        "leaf1": 0,
+        "leaf2": 0,
+        "spine1": 0,
+        "spine2": 0
+      },
+      "failed_samples": {
+        "leaf1": 0,
+        "leaf2": 0,
+        "spine1": 0,
+        "spine2": 0
+      },
+      "n_samples": {
+        "leaf1": 291,
+        "leaf2": 291,
+        "spine1": 291,
+        "spine2": 291
+      },
+      "poll_interval_s": 1,
+      "seconds": 300,
+      "state_changes": 0,
+      "state_changes_per_switch": {
+        "leaf1": 0,
+        "leaf2": 0,
+        "spine1": 0,
+        "spine2": 0
+      }
+    },
+    "load": {
+      "counter_events": 378,
+      "counter_events_per_switch": {
+        "leaf1": 64,
+        "leaf2": 123,
+        "spine1": 105,
+        "spine2": 86
+      },
+      "failed_samples": {
+        "leaf1": 0,
+        "leaf2": 0,
+        "spine1": 0,
+        "spine2": 0
+      },
+      "load": {
+        "bitrate": "0",
+        "from": "h1",
+        "length": 128,
+        "lost_pct": 14.78,
+        "rx_pps": 229245.7,
+        "to": "h2"
+      },
+      "n_samples": {
+        "leaf1": 290,
+        "leaf2": 290,
+        "spine1": 290,
+        "spine2": 290
+      },
+      "poll_interval_s": 1,
+      "seconds": 300,
+      "state_changes": 334,
+      "state_changes_per_switch": {
+        "leaf1": 54,
+        "leaf2": 116,
+        "spine1": 87,
+        "spine2": 77
+      }
+    }
+  },
+  "platform": "mir",
+  "poll": {
+    "failover": "back-to-back vtysh in one in-container sh loop",
+    "stable_interval_s": 1
+  },
+  "poll_sleep_usec": 100,
+  "quick": false,
+  "run_id": "20261214T024441Z",
+  "started": "2026-12-14T02:44:41Z",
+  "status": "ok",
+  "topo": "fab"
+}

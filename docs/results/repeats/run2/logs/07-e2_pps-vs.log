@@ -1,0 +1,6 @@
+mlab: removing containers: fab-vs-spine1, fab-vs-spine2, fab-vs-leaf1, fab-vs-leaf2, fab-vs-h1, fab-vs-h2; veths: none
+mlab: removing containers: star-vs-leaf1, star-vs-s1, star-vs-r1; veths: none
+mlab: removing containers: star-vs-leaf1, star-vs-s1, star-vs-s2, star-vs-r1, star-vs-r2; veths: none
+mlab: removing containers: star-vs-leaf1, star-vs-s1, star-vs-s2, star-vs-s3, star-vs-s4, star-vs-r1, star-vs-r2, star-vs-r3, star-vs-r4; veths: none
+mlab: removing containers: star-vs-leaf1, star-vs-s1, star-vs-s2, star-vs-s3, star-vs-s4, star-vs-s5, star-vs-s6, star-vs-s7, star-vs-s8, star-vs-r1, star-vs-r2, star-vs-r3, star-vs-r4, star-vs-r5, star-vs-r6, star-vs-r7, star-vs-r8; veths: none
+docs/results/repeats/run2/e2_pps/vs/20261213T201050Z

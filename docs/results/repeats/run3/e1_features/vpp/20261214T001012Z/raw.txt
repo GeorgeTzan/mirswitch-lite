@@ -1,0 +1,2027 @@
+BGP Established per switch: {'spine1': '4/4', 'spine2': '4/4', 'leaf1': '4/4', 'leaf2': '4/4'}; problems: {}
+
+$ [e1-vpp-spine1] vtysh -c show bfd peers json
+[
+  {
+    "multihop":false,
+    "peer":"10.0.0.1",
+    "local":"10.0.0.0",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":3533356003,
+    "remote-id":145053189,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":8,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":88,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:1::1",
+    "local":"fd00:0:0:1::",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":1418281867,
+    "remote-id":1475600493,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":8,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":89,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.3",
+    "local":"10.0.0.2",
+    "vrf":"default",
+    "interface":"Ethernet1",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":1995002668,
+    "remote-id":3115393652,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"init",
+    "diagnostic":"ok",
+    "remote-diagnostic":"neighbor signaled session down",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":820,
+    "detection-timeout":3000,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":1000,
+    "remote-transmit-interval":1000,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:2::1",
+    "local":"fd00:0:0:2::",
+    "vrf":"default",
+    "interface":"Ethernet1",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":394257436,
+    "remote-id":352204560,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"init",
+    "diagnostic":"ok",
+    "remote-diagnostic":"neighbor signaled session down",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":940,
+    "detection-timeout":3000,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":1000,
+    "remote-transmit-interval":1000,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  }
+]
+(rc=0)
+
+$ [e1-vpp-spine2] vtysh -c show bfd peers json
+[
+  {
+    "multihop":false,
+    "peer":"10.0.0.5",
+    "local":"10.0.0.4",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":670910914,
+    "remote-id":2978307369,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":8,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":96,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:4::1",
+    "local":"fd00:0:0:4::",
+    "vrf":"default",
+    "interface":"Ethernet1",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":3221409451,
+    "remote-id":2437959640,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"init",
+    "diagnostic":"ok",
+    "remote-diagnostic":"neighbor signaled session down",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":850,
+    "detection-timeout":3000,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":1000,
+    "remote-transmit-interval":1000,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:3::1",
+    "local":"fd00:0:0:3::",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":2572829594,
+    "remote-id":1420054416,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":8,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":93,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.7",
+    "local":"10.0.0.6",
+    "vrf":"default",
+    "interface":"Ethernet1",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":1249380477,
+    "remote-id":642215023,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"init",
+    "diagnostic":"ok",
+    "remote-diagnostic":"neighbor signaled session down",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":870,
+    "detection-timeout":3000,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":1000,
+    "remote-transmit-interval":1000,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  }
+]
+(rc=0)
+
+$ [e1-vpp-leaf1] vtysh -c show bfd peers json
+[
+  {
+    "multihop":false,
+    "peer":"10.0.0.4",
+    "local":"10.0.0.5",
+    "vrf":"default",
+    "interface":"Ethernet1",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":2978307369,
+    "remote-id":670910914,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":8,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":87,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.0",
+    "local":"10.0.0.1",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":145053189,
+    "remote-id":3533356003,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":8,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":100,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:3::",
+    "local":"fd00:0:0:3::1",
+    "vrf":"default",
+    "interface":"Ethernet1",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":1420054416,
+    "remote-id":2572829594,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":8,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":85,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:1::",
+    "local":"fd00:0:0:1::1",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":1475600493,
+    "remote-id":1418281867,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":8,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":100,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  }
+]
+(rc=0)
+
+$ [e1-vpp-leaf2] vtysh -c show bfd peers json
+[
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:4::",
+    "local":"fd00:0:0:4::1",
+    "vrf":"default",
+    "interface":"Ethernet1",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":1852282324,
+    "remote-id":3221409451,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"init",
+    "diagnostic":"ok",
+    "remote-diagnostic":"control detection time expired",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":900,
+    "detection-timeout":3000,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":1000,
+    "remote-transmit-interval":1000,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:2::",
+    "local":"fd00:0:0:2::1",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":175724953,
+    "remote-id":394257436,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"init",
+    "diagnostic":"ok",
+    "remote-diagnostic":"control detection time expired",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":890,
+    "detection-timeout":3000,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":1000,
+    "remote-transmit-interval":1000,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.2",
+    "local":"10.0.0.3",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":4208166095,
+    "remote-id":1995002668,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"init",
+    "diagnostic":"ok",
+    "remote-diagnostic":"control detection time expired",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":950,
+    "detection-timeout":3000,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":1000,
+    "remote-transmit-interval":1000,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.6",
+    "local":"10.0.0.7",
+    "vrf":"default",
+    "interface":"Ethernet1",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":2758867614,
+    "remote-id":1249380477,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"init",
+    "diagnostic":"ok",
+    "remote-diagnostic":"control detection time expired",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":770,
+    "detection-timeout":3000,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":1000,
+    "remote-transmit-interval":1000,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  }
+]
+(rc=0)
+
+$ [e1-vpp-spine1] vtysh -c show bfd peers json
+[
+  {
+    "multihop":false,
+    "peer":"10.0.0.1",
+    "local":"10.0.0.0",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":3533356003,
+    "remote-id":145053189,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":14,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":76,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:1::1",
+    "local":"fd00:0:0:1::",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":1418281867,
+    "remote-id":1475600493,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":14,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":83,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.3",
+    "local":"10.0.0.2",
+    "vrf":"default",
+    "interface":"Ethernet1",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":1995002668,
+    "remote-id":4208166095,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":5,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":80,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:2::1",
+    "local":"fd00:0:0:2::",
+    "vrf":"default",
+    "interface":"Ethernet1",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":394257436,
+    "remote-id":175724953,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":5,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":94,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  }
+]
+(rc=0)
+
+$ [e1-vpp-spine2] vtysh -c show bfd peers json
+[
+  {
+    "multihop":false,
+    "peer":"10.0.0.5",
+    "local":"10.0.0.4",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":670910914,
+    "remote-id":2978307369,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":14,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":97,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:4::1",
+    "local":"fd00:0:0:4::",
+    "vrf":"default",
+    "interface":"Ethernet1",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":3221409451,
+    "remote-id":1852282324,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":5,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":99,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:3::1",
+    "local":"fd00:0:0:3::",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":2572829594,
+    "remote-id":1420054416,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":14,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":80,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.7",
+    "local":"10.0.0.6",
+    "vrf":"default",
+    "interface":"Ethernet1",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":1249380477,
+    "remote-id":2758867614,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":5,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":92,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  }
+]
+(rc=0)
+
+$ [e1-vpp-leaf1] vtysh -c show bfd peers json
+[
+  {
+    "multihop":false,
+    "peer":"10.0.0.4",
+    "local":"10.0.0.5",
+    "vrf":"default",
+    "interface":"Ethernet1",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":2978307369,
+    "remote-id":670910914,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":14,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":96,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.0",
+    "local":"10.0.0.1",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":145053189,
+    "remote-id":3533356003,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":14,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":94,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:3::",
+    "local":"fd00:0:0:3::1",
+    "vrf":"default",
+    "interface":"Ethernet1",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":1420054416,
+    "remote-id":2572829594,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":14,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":97,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:1::",
+    "local":"fd00:0:0:1::1",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":1475600493,
+    "remote-id":1418281867,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":14,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":85,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  }
+]
+(rc=0)
+
+$ [e1-vpp-leaf2] vtysh -c show bfd peers json
+[
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:4::",
+    "local":"fd00:0:0:4::1",
+    "vrf":"default",
+    "interface":"Ethernet1",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":1852282324,
+    "remote-id":3221409451,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":5,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":95,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"fd00:0:0:2::",
+    "local":"fd00:0:0:2::1",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":175724953,
+    "remote-id":394257436,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":5,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":87,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.2",
+    "local":"10.0.0.3",
+    "vrf":"default",
+    "interface":"Ethernet0",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":4208166095,
+    "remote-id":1995002668,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":5,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":96,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  },
+  {
+    "multihop":false,
+    "peer":"10.0.0.6",
+    "local":"10.0.0.7",
+    "vrf":"default",
+    "interface":"Ethernet1",
+    "authentication":{
+      "enabled":false,
+      "configured":false
+    },
+    "id":2758867614,
+    "remote-id":1249380477,
+    "passive-mode":false,
+    "log-session-changes":false,
+    "status":"up",
+    "uptime":5,
+    "diagnostic":"ok",
+    "remote-diagnostic":"ok",
+    "type":"dynamic",
+    "profile":"mlab",
+    "receive-interval":100,
+    "transmit-interval":100,
+    "transmit-interval-actual":80,
+    "detection-timeout":300,
+    "echo-receive-interval":50,
+    "echo-transmit-interval":0,
+    "detect-multiplier":3,
+    "remote-receive-interval":100,
+    "remote-transmit-interval":100,
+    "remote-echo-receive-interval":50,
+    "remote-detect-multiplier":3,
+    "rtt-min":0,
+    "rtt-avg":0,
+    "rtt-max":0
+  }
+]
+(rc=0)
+
+$ [e1-vpp-h1] ping -c 3 -W 2 192.168.12.10
+PING 192.168.12.10 (192.168.12.10) 56(84) bytes of data.
+64 bytes from 192.168.12.10: icmp_seq=1 ttl=61 time=13.9 ms
+64 bytes from 192.168.12.10: icmp_seq=2 ttl=61 time=13.0 ms
+64 bytes from 192.168.12.10: icmp_seq=3 ttl=61 time=11.9 ms
+
+--- 192.168.12.10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 11.938/12.944/13.940/0.817 ms
+(rc=0)
+
+$ [e1-vpp-h1] ping -6 -c 3 -W 2 fd00:12::10
+PING fd00:12::10(fd00:12::10) 56 data bytes
+64 bytes from fd00:12::10: icmp_seq=1 ttl=61 time=19.2 ms
+64 bytes from fd00:12::10: icmp_seq=2 ttl=61 time=9.94 ms
+64 bytes from fd00:12::10: icmp_seq=3 ttl=61 time=11.1 ms
+
+--- fd00:12::10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 9.936/13.421/19.240/4.141 ms
+(rc=0)
+
+$ [e1-vpp-leaf1] show ipv6 route fd00:12::10
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Routing entry for fd00:12::/64
+  Known via "bgp", distance 20, metric 0, best
+  Last update 00:00:13 ago
+  * fd00:0:0:1::, via Ethernet0
+  * fd00:0:0:3::, via Ethernet1
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform summary
+Platform: x86_64-kvm_x86_64-r0
+HwSKU: None
+ASIC: vpp
+ASIC Count: 1
+Serial Number: N/A
+Model Number: N/A
+Hardware Revision: N/A
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform syseeprom
+sudo: unable to resolve host leaf1: Temporary failure in name resolution
+Traceback (most recent call last):
+  File "/usr/local/bin/decode-syseeprom", line 271, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in main
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/bin/decode-syseeprom", line 239, in <genexpr>
+    if any(re.match(p, platform) for p in platforms_without_eeprom_db):
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/re/__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+(rc=1)
+
+$ [e1-vpp-spine1] sfputil show presence
+Traceback (most recent call last):
+  File "/usr/local/bin/sfputil", line 5, in <module>
+    from sfputil.main import cli
+  File "/usr/local/lib/python3.13/dist-packages/sfputil/main.py", line 18, in <module>
+    import sonic_platform
+ModuleNotFoundError: No module named 'sonic_platform'
+(rc=1)
+
+$ [e1-vpp-spine2] sfputil show presence
+Traceback (most recent call last):
+  File "/usr/local/bin/sfputil", line 5, in <module>
+    from sfputil.main import cli
+  File "/usr/local/lib/python3.13/dist-packages/sfputil/main.py", line 18, in <module>
+    import sonic_platform
+ModuleNotFoundError: No module named 'sonic_platform'
+(rc=1)
+
+$ [e1-vpp-leaf1] sfputil show presence
+Traceback (most recent call last):
+  File "/usr/local/bin/sfputil", line 5, in <module>
+    from sfputil.main import cli
+  File "/usr/local/lib/python3.13/dist-packages/sfputil/main.py", line 18, in <module>
+    import sonic_platform
+ModuleNotFoundError: No module named 'sonic_platform'
+(rc=1)
+
+$ [e1-vpp-leaf2] sfputil show presence
+Traceback (most recent call last):
+  File "/usr/local/bin/sfputil", line 5, in <module>
+    from sfputil.main import cli
+  File "/usr/local/lib/python3.13/dist-packages/sfputil/main.py", line 18, in <module>
+    import sonic_platform
+ModuleNotFoundError: No module named 'sonic_platform'
+(rc=1)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform fan
+Fan Not detected
+(rc=0)
+
+$ [e1-vpp-leaf1] show platform psustatus
+PSU    Model    Serial    HW Rev    Voltage (V)    Current (A)    Power (W)    Status    LED
+-----  -------  --------  --------  -------------  -------------  -----------  --------  -----
+(rc=0)
+
+$ [e1-vpp-leaf1] show interfaces breakout
+Traceback (most recent call last):
+  File "/usr/local/bin/show", line 8, in <module>
+    sys.exit(cli())
+             ~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1161, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1082, in main
+    rv = self.invoke(ctx)
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1675, in invoke
+    rv = super().invoke(ctx)
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1443, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 788, in invoke
+    return __callback(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/click/decorators.py", line 33, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/show/interfaces/__init__.py", line 370, in breakout
+    hwsku_path = device_info.get_path_to_hwsku_dir()
+  File "/usr/local/lib/python3.13/dist-packages/sonic_py_common/device_info.py", line 433, in get_path_to_hwsku_dir
+    hwsku_path = os.path.join(platform_path, hwsku)
+  File "<frozen posixpath>", line 90, in join
+  File "<frozen genericpath>", line 188, in _check_arg_types
+TypeError: join() argument must be str, bytes, or os.PathLike object, not 'NoneType'
+(rc=1)
+
+$ [e1-vpp-leaf1] show dropcounters counts
+    IFACE    STATE    RX_ERR    RX_DROPS    TX_ERR    TX_DROPS
+---------  -------  --------  ----------  --------  ----------
+Ethernet0        U         0           9         0           0
+Ethernet1        U         0           7         0           0
+Ethernet2        U         0           5         0           0
+(rc=0)
+
+$ [e1-vpp-leaf1] show dropcounters capabilities
+Counter Type            Total
+--------------------  -------
+PORT_INGRESS_DROPS          3
+SWITCH_INGRESS_DROPS        3
+
+PORT_INGRESS_DROPS
+        SIP_LINK_LOCAL
+        DIP_LINK_LOCAL
+        SIP_UNSPECIFIED
+        SIP_CLASS_E
+        SIP_MC
+        SIP_LOOPBACK
+        DIP_LOOPBACK
+        UC_DIP_MC_DMAC
+
+SWITCH_INGRESS_DROPS
+        SIP_LINK_LOCAL
+        DIP_LINK_LOCAL
+        SIP_UNSPECIFIED
+        SIP_CLASS_E
+        SIP_MC
+        SIP_LOOPBACK
+        DIP_LOOPBACK
+        UC_DIP_MC_DMAC
+(rc=0)
+
+$ [e1-vpp-leaf1] counterpoll port enable
+
+(rc=0)
+
+$ [e1-vpp-leaf1] show dropcounters counts
+    IFACE    STATE    RX_ERR    RX_DROPS    TX_ERR    TX_DROPS
+---------  -------  --------  ----------  --------  ----------
+Ethernet0        U         0           9         0           0
+Ethernet1        U         0           7         0           0
+Ethernet2        U         0           5         0           0
+(rc=0)
+
+$ [e1-vpp-leaf1] show dropcounters counts
+    IFACE    STATE    RX_ERR    RX_DROPS    TX_ERR    TX_DROPS
+---------  -------  --------  ----------  --------  ----------
+Ethernet0        U         0           9         0           0
+Ethernet1        U         0           7         0           0
+Ethernet2        U         0           5         0           0
+(rc=0)
+
+$ [e1-vpp-h1] ping -t 1 -c 50 -i 0.02 -W 1 192.168.12.10
+PING 192.168.12.10 (192.168.12.10) 56(84) bytes of data.
+From 192.168.11.1 icmp_seq=1 Time to live exceeded
+From 192.168.11.1 icmp_seq=2 Time to live exceeded
+From 192.168.11.1 icmp_seq=3 Time to live exceeded
+From 192.168.11.1 icmp_seq=4 Time to live exceeded
+From 192.168.11.1 icmp_seq=5 Time to live exceeded
+From 192.168.11.1 icmp_seq=6 Time to live exceeded
+From 192.168.11.1 icmp_seq=49 Time to live exceeded
+
+--- 192.168.12.10 ping statistics ---
+50 packets transmitted, 0 received, +7 errors, 100% packet loss, time 1030ms
+(rc=1)
+
+$ [e1-vpp-leaf1] show dropcounters counts
+    IFACE    STATE    RX_ERR    RX_DROPS    TX_ERR    TX_DROPS
+---------  -------  --------  ----------  --------  ----------
+Ethernet0        U         0           9         0           0
+Ethernet1        U         0           7         0           0
+Ethernet2        U         0           5         0           0
+(rc=0)
+
+$ [vlan-vpp-leaf1] show vlan brief
++-----------+-----------------+-----------+----------------+-------------+--------------------------+
+|   VLAN ID | IP Address      | Ports     | Port Tagging   | Proxy ARP   | Static Anycast Gateway   |
++===========+=================+===========+================+=============+==========================+
+|      1002 | 192.168.12.1/24 | Ethernet0 | untagged       | disabled    | disabled                 |
+|           |                 | Ethernet1 | untagged       |             |                          |
++-----------+-----------------+-----------+----------------+-------------+--------------------------+
+|      1003 | 192.168.13.1/24 | Ethernet2 | untagged       | disabled    | disabled                 |
++-----------+-----------------+-----------+----------------+-------------+--------------------------+
+(rc=0)
+
+$ [vlan-vpp-h1] ping -c 3 -W 2 192.168.12.11
+PING 192.168.12.11 (192.168.12.11) 56(84) bytes of data.
+From 192.168.12.10 icmp_seq=1 Destination Host Unreachable
+From 192.168.12.10 icmp_seq=2 Destination Host Unreachable
+From 192.168.12.10 icmp_seq=3 Destination Host Unreachable
+
+--- 192.168.12.11 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2075ms
+pipe 3
+(rc=1)
+
+$ [vlan-vpp-h1] ping -c 3 -W 2 192.168.12.11
+PING 192.168.12.11 (192.168.12.11) 56(84) bytes of data.
+From 192.168.12.10 icmp_seq=1 Destination Host Unreachable
+From 192.168.12.10 icmp_seq=2 Destination Host Unreachable
+From 192.168.12.10 icmp_seq=3 Destination Host Unreachable
+
+--- 192.168.12.11 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2057ms
+pipe 3
+(rc=1)
+
+$ [vlan-vpp-h1] ping -c 3 -W 2 192.168.12.11
+PING 192.168.12.11 (192.168.12.11) 56(84) bytes of data.
+64 bytes from 192.168.12.11: icmp_seq=1 ttl=64 time=6.64 ms
+64 bytes from 192.168.12.11: icmp_seq=2 ttl=64 time=2.93 ms
+64 bytes from 192.168.12.11: icmp_seq=3 ttl=64 time=3.78 ms
+
+--- 192.168.12.11 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.934/4.451/6.643/1.587 ms
+(rc=0)
+
+$ [vlan-vpp-h2] ping -c 3 -W 2 192.168.12.10
+PING 192.168.12.10 (192.168.12.10) 56(84) bytes of data.
+64 bytes from 192.168.12.10: icmp_seq=1 ttl=64 time=2.28 ms
+64 bytes from 192.168.12.10: icmp_seq=2 ttl=64 time=2.99 ms
+64 bytes from 192.168.12.10: icmp_seq=3 ttl=64 time=2.77 ms
+
+--- 192.168.12.10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 2.284/2.680/2.990/0.294 ms
+(rc=0)
+
+$ [vlan-vpp-h1] cat /sys/class/net/eth0/address
+06:b4:9f:b7:0d:37
+(rc=0)
+
+$ [vlan-vpp-h2] cat /sys/class/net/eth0/address
+36:7c:11:e4:9c:5c
+(rc=0)
+
+$ [vlan-vpp-leaf1] show mac
+  No.    Vlan  MacAddress         Port       Type
+-----  ------  -----------------  ---------  -------
+    1    1002  06:B4:9F:B7:0D:37  Ethernet0  Dynamic
+    2    1002  36:7C:11:E4:9C:5C  Ethernet1  Dynamic
+    3    1003  76:56:31:0F:5E:73  Ethernet2  Dynamic
+Total number of entries 3
+(rc=0)
+
+$ [vlan-vpp-h1] ping -c 3 -W 2 192.168.13.10
+PING 192.168.13.10 (192.168.13.10) 56(84) bytes of data.
+64 bytes from 192.168.13.10: icmp_seq=1 ttl=63 time=5.67 ms
+64 bytes from 192.168.13.10: icmp_seq=2 ttl=63 time=1.69 ms
+64 bytes from 192.168.13.10: icmp_seq=3 ttl=63 time=2.06 ms
+
+--- 192.168.13.10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 1.694/3.142/5.669/1.793 ms
+(rc=0)

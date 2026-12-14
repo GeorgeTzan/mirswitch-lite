@@ -1,0 +1,86 @@
+[
+ {
+  "name": "BGP",
+  "pass": true,
+  "evidence": "Established (IPv4+IPv6 sessions): spine1 4/4, spine2 4/4, leaf1 4/4, leaf2 4/4",
+  "paper_row": "Table 2 / Table 5 \"BGP\"",
+  "seconds": 3.7
+ },
+ {
+  "name": "BFD",
+  "pass": true,
+  "evidence": "BFD 100 ms x 3, up: spine1 4/4, spine2 4/4, leaf1 4/4, leaf2 4/4",
+  "paper_row": "Table 5 \"BFD\"",
+  "seconds": 5.7
+ },
+ {
+  "name": "IPv4/IPv6",
+  "pass": true,
+  "evidence": "IPv4 h1->h2 ok (192.168.12.10: 3 packets transmitted, 3 received, 0% packet loss, time 2003ms); IPv6 h1->h2 ok (fd00:12::10: 3 packets transmitted, 3 received, 0% packet loss, time 2003ms)",
+  "paper_row": "Table 2 / Table 7 \"IPv4/IPv6\"",
+  "seconds": 5.2
+ },
+ {
+  "name": "VLAN/VLANIF",
+  "pass": true,
+  "evidence": "case 1 (Vlan1002/1003 with IPs) ok; case 2 (h1<->h2 L2 ok, FDB both MACs ok); case 3 (h1->h3 routed) ok",
+  "paper_row": "Table 7 \"VLAN\"",
+  "seconds": 20.1
+ },
+ {
+  "name": "Faithful ECMP",
+  "pass": false,
+  "evidence": "E5 rate 0.525 (105/200 flows on the predicted spine), docs/results/repeats/run2/e5_paths/vpp/20261213T193023Z/summary.json",
+  "paper_row": "Table 2 \"Faithful ECMP\" / Table 7 \"ECMP\"",
+  "seconds": 0.0
+ },
+ {
+  "name": "Platform-specific commands",
+  "pass": false,
+  "evidence": "Platform: x86_64-kvm_x86_64-r0; HwSKU: None",
+  "paper_row": "Table 2 / Table 6 \"Platform(-)specific commands\"",
+  "seconds": 0.4
+ },
+ {
+  "name": "Syseeprom",
+  "pass": false,
+  "evidence": "rc=1: Traceback (most recent call last): / File \"/usr/local/bin/decode-syseeprom\", line 271, in <module> / sys.exit(main())",
+  "paper_row": "no row",
+  "seconds": 123.9
+ },
+ {
+  "name": "SFP utilities",
+  "pass": false,
+  "evidence": "configured ports Present: spine1 0/2, spine2 0/2, leaf1 0/3, leaf2 0/3; {'spine1': 'rc=1: Traceback (most recent call last): / File \"/usr/local/bin/sfputil\", line 5, in <module>', 'spine2': 'rc=1: Traceback (most recent call last): / File \"/usr/local/bin/sfputil\", line 5, in <module>', 'leaf1': 'rc=1: Traceback (most recent call last): / File \"/usr/local/bin/sfputil\", line 5, in <module>', 'leaf2': 'rc=1: Traceback (most recent call last): / File \"/usr/local/bin/sfputil\", line 5, in <module>'}",
+  "paper_row": "Table 2 / Table 6 \"SFP utilities\"",
+  "seconds": 1.0
+ },
+ {
+  "name": "Fan/PSU status",
+  "pass": false,
+  "evidence": "fan: Fan Not detected; psustatus: 0 PSU rows",
+  "paper_row": "no row",
+  "seconds": 123.5
+ },
+ {
+  "name": "Port breakout",
+  "pass": false,
+  "evidence": "rc=1: no breakout list (Traceback (most recent call last):\n  File \"/usr/local/bin/show\", line 8, in <module>\n    sys.exit(cli())\n             ~~)",
+  "paper_row": "no row",
+  "seconds": 0.4
+ },
+ {
+  "name": "Drop counters",
+  "pass": false,
+  "evidence": "counts runs; RX_DROPS on Ethernet2: idle +0, after 50 TTL=1 packets +0; h1 got 7 ICMP time-exceeded replies (port ingress drop reasons offered: SIP_LINK_LOCAL,DIP_LINK_LOCAL,SIP_UNSPECIFIED,SIP_CLASS_E,SIP_MC,SIP_LOOPBACK,DIP_LOOPBACK,UC_DIP_MC_DMAC)",
+  "paper_row": "Table 2 / Table 7 \"Drop counter\"",
+  "seconds": 17.8
+ },
+ {
+  "name": "Warm reboot",
+  "pass": null,
+  "evidence": "not attempted: warm reboot was skipped (see docs/results/README.md)",
+  "paper_row": "Table 2 / Table 5 \"Warm reboot\"",
+  "seconds": 0.0
+ }
+]
